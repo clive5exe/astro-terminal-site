@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Astrowerk</title>
+<meta name="claude:search" content="Support page for Astrowerk, an iPad SSH terminal: how to write in with questions, bugs or security problems, and answers to common questions about tmux sessions, changed host keys, existing keys and the built-in demo server. A plain FAQ page in the site’s black style.">
+<meta name="description" content="Help with Astrowerk, the SSH terminal for iPad: how to reach us, how to report a security problem, and answers to common questions.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astrowerk/support.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astrowerk/de/support.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astrowerk/support.html">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="./" aria-label="Astrowerk, home"><img class="wordmark" src="img/wordmark.svg" alt="" width="118" height="17"></a>
+        <nav aria-label="Sections">
+            <a href="./#servers">Servers</a>
+            <a href="./#sessions">Sessions</a>
+            <a href="./#ai">Ask AI</a>
+            <a href="./#features">Features</a>
+            <a href="./#security">Security</a>
+            <a href="developer.html">Developer</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language"><a href="support.html" aria-current="page">EN</a><a href="de/support.html" hreflang="de" lang="de">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+    </div>
+</header>
+
+<main id="main" class="page">
+    <h1>Support</h1>
+    <p class="lead">Something not working, or not clear? Write to us and a person reads it.</p>
+
+    <div class="doc">
+        <h2>Questions and bugs</h2>
+        <p>Write to <!-- TODO(owner): a support address on the product domain, not a personal email. --><span class="todo">[support address, set up with the domain]</span>. It helps to include your iPad model, the iPadOS version, the app version and what you expected to happen.</p>
+        <p>Never send a private key, a password or a passphrase. Hostnames and addresses are worth redacting too.</p>
+
+        <h2>Security problems</h2>
+        <p>Write to the same address with “Security” in the subject. We’ll reply before anything about it is made public.</p>
+
+        <h2>Common questions</h2>
+        <h3>A session ended when I closed its tab.</h3>
+        <p>Closing a tab should only detach it, because every tab is a tmux session on the server. If the session ended, check that tmux is installed there: <code>tmux -V</code> prints its version.</p>
+        <h3>It won’t connect, and says the host key changed.</h3>
+        <p>That stop is deliberate, and there’s no way past it from the connection itself. Check the key on the server’s own console, for example with <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. If the change is expected, say after reinstalling the server, forget the saved key in the server’s settings and connect again.</p>
+        <h3>Can I use a key I already have?</h3>
+        <p>Yes: Ed25519 and ECDSA (P-256, P-384 and P-521) keys in OpenSSH format. Import one and it’s kept in the iPad’s Keychain. Or create a new key in the Secure Enclave, where it can never be copied.</p>
+        <h3>Which cloud providers does it work with?</h3>
+        <p>AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE and Tailscale. Every account starts read-only; you choose which ones can start, stop or reboot machines.</p>
+        <h3>Can I connect to Windows?</h3>
+        <p>Yes. Turn on OpenSSH Server on the Windows machine and add it like any other server. Sessions that keep running need tmux, so a Windows tab is a regular SSH shell.</p>
+        <h3>Does Ask need an account or an internet connection?</h3>
+        <p>No. It uses Apple’s on-device model, so it needs an iPad that supports Apple Intelligence, with it turned on.</p>
+        <h3>Can I try it without a server?</h3>
+        <p>Yes. A demo server is built in and works offline, with nothing to set up.</p>
+        <h3>Is there an iPhone or Mac version?</h3>
+        <p>No. It’s made for iPad.</p>
+        <h3>Does it cost anything?</h3>
+        <p>No. It’s free on the App Store, with nothing to buy inside it.</p>
+        <h3>Is it open source?</h3>
+        <p>Yes, under the GNU General Public License, version 3 or later, with an exception that allows App Store distribution. <a href="#" data-source>Read the source code</a>.</p>
+    </div>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="img/wordmark.svg" alt="" width="91" height="13"></span>
+        <span>© 2026</span>
+        <nav aria-label="Footer">
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="./#security">Security</a>
+            <a href="developer.html">Developer</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>Astrowerk is free and open source under the GNU General Public License, version 3 or later, with an exception that allows App Store distribution. <a href="#" data-source>Source code and licence</a></p>
+        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+    </div>
+</footer>
+</body>
+</html>

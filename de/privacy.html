@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz · Astrowerk</title>
+<meta name="claude:search" content="German version. Draft privacy policy for Astrowerk, an iPad SSH terminal. It lists what stays on the iPad, what leaves it and when, what is never collected, and how this website handles visitors. A plain text page in the site’s black style.">
+<meta name="description" content="Astrowerk hat kein Konto, keine Analyse und kein Tracking. Was du hinzufügst, bleibt auf deinem iPad, und deine privaten Schlüssel bleiben in seinem Schlüsselbund.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astrowerk/privacy.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astrowerk/de/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astrowerk/privacy.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=14">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="./" aria-label="Astrowerk, Startseite"><img class="wordmark" src="../img/wordmark.svg" alt="" width="118" height="17"></a>
+        <nav aria-label="Bereiche">
+            <a href="./#servers">Server</a>
+            <a href="./#sessions">Sessions</a>
+            <a href="./#ai">KI fragen</a>
+            <a href="./#features">Funktionen</a>
+            <a href="./#security">Sicherheit</a>
+            <a href="developer.html">Entwickler</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../privacy.html" hreflang="en" lang="en">EN</a><a href="privacy.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="page">
+    <h1>Datenschutz</h1>
+    <p class="lead">Astrowerk hat kein Konto, keine Analyse und kein Tracking. Was du hinzufügst, bleibt auf deinem iPad, und deine privaten Schlüssel bleiben im Schlüsselbund des iPad.</p>
+    <p class="meta">Entwurf vom 13. Dezember 2026. Nichts davon gilt, bevor die App erscheint.</p>
+
+    <div class="doc">
+        <h2>Was auf deinem iPad bleibt</h2>
+        <ul>
+            <li>Die Server, die du hinzufügst: ihre Namen, Adressen, Benutzernamen, Ports und Jump-Hosts.</li>
+            <li>Deine Einstellungen und die Host-Schlüssel der Server, denen du vertraust, damit ein geänderter Schlüssel auffällt.</li>
+            <li>Deine privaten Schlüssel, auf dem iPad erzeugt oder importiert, im Schlüsselbund. Ein in der Secure Enclave erzeugter Schlüssel lässt sich überhaupt nicht exportieren.</li>
+            <li>Die Anmeldedaten für Cloud-Konten, Tailscale oder GitHub, die du verbindest, im Schlüsselbund des iPad.</li>
+            <li><span class="todo">Noch zu klären: ob Passwörter und Passphrasen gespeichert werden und, falls ja, wo.</span></li>
+        </ul>
+
+        <h2>Was dein iPad verlässt, und nur dann</h2>
+        <ul>
+            <li>Dein SSH-Verkehr zu den Servern, die du hinzufügst. Was du tippst, geht an deinen Server, und was er ausgibt, kommt zurück. Kein Dienst von uns sitzt dazwischen.</li>
+            <li>Anfragen an die Cloud-Anbieter, die du verbindest (AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE oder Tailscale): die Liste deiner Maschinen, und ein Start, Stopp oder Neustart nur, wenn du das für dieses Konto erlaubt hast. Das iPad spricht direkt mit jedem Anbieter.</li>
+            <li>Ein öffentlicher Schlüssel, wenn du ihn zu GitHub hinzufügst. Du bestätigst die Anmeldung bei GitHub; der private Schlüssel bleibt auf dem iPad.</li>
+            <li>Ein Schlüssel, wenn du ihn für den iCloud-Schlüsselbund freigibst. Apples iCloud-Schlüsselbund bringt ihn dann Ende-zu-Ende-verschlüsselt auf deine anderen Geräte. Secure-Enclave-Schlüssel werden nie synchronisiert.</li>
+            <li>Deine Server und Einstellungen, wenn du die iCloud-Synchronisierung einschaltest. Sie liegen in deinem eigenen iCloud-Account, wo wir sie nicht lesen können.</li>
+            <li>Absturzberichte, wenn du in den Analyse-Einstellungen deines iPad „Mit App-Entwicklern teilen“ eingeschaltet hast. Apple sammelt sie und gibt sie eventuell an uns weiter; die App selbst sendet nichts.</li>
+        </ul>
+
+        <h2>KI fragen</h2>
+        <p>„Ask“ nutzt Apples On-Device-Modell. Deine Frage und die markierte Ausgabe werden auf dem iPad verarbeitet und weder an uns noch an sonst jemanden gesendet.</p>
+
+        <h2>Was wir nie sammeln</h2>
+        <p>Es gibt kein Konto, keine Analyse und kein Tracking. Abgesehen von Absturzberichten, die du über Apple teilst, erreicht uns nichts über dich oder deine Nutzung der App.</p>
+
+        <h2>Diese Website</h2>
+        <p>Diese Website setzt keine Cookies, nutzt keine Analyse und lädt nichts von anderen Servern; selbst die Schriften kommen von hier. Sie liegt auf GitHub Pages, und GitHub speichert die IP-Adressen der Besucher aus Sicherheitsgründen, wie die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a> erklärt.</p>
+
+        <h2>Änderungen</h2>
+        <p>Ändert sich diese Erklärung, steht die neue Fassung mit Datum auf dieser Seite.</p>
+
+        <h2>Fragen</h2>
+        <p>Schreib an <!-- TODO(owner): eine Support-Adresse auf der Produkt-Domain, keine private E-Mail. --><span class="todo">[Support-Adresse, wird mit der Domain eingerichtet]</span>.</p>
+    </div>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../img/wordmark.svg" alt="" width="91" height="13"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Datenschutz</a>
+            <a href="./#security">Sicherheit</a>
+            <a href="developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>Astrowerk ist kostenlos und Open Source unter der GNU General Public License, Version 3 oder später, mit einer Ausnahme, die den Vertrieb über den App Store erlaubt. <a href="#" data-source>Quellcode und Lizenz</a></p>
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+</body>
+</html>

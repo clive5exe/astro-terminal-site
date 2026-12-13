@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrowerk — SSH terminal for iPad</title>
+<meta name="claude:search" content="Product landing page for Astrowerk, an SSH terminal for iPad, on a black page. Covers on-prem and cloud servers in one sidebar (Proxmox VE, Hetzner Cloud, Azure, AWS, Google Cloud, DigitalOcean, Tailscale), tmux sessions that keep running, on-device AI that explains a selected line, everyday terminal features, security, and a note from the developer. App screens sit on black star-field cards; the hero is an iPad Pro.">
+<meta name="description" content="Manage your on-prem and cloud servers from iPad. Connect over SSH, resume tmux sessions, transfer files, and ask on-device AI about terminal output.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="One terminal for everything you run.">
+<meta property="og:description" content="From Proxmox at home to a VM in Azure, open a shell or pick up a running session from your iPad.">
+<meta name="theme-color" content="#000000">
+<!-- TODO(owner): og:image and canonical link once the domain is fixed. -->
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astrowerk/">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astrowerk/de/">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astrowerk/">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=14">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-drive" viewBox="0 0 24 24"><rect x="3.5" y="13" width="17" height="6.5" rx="2"></rect><path d="M5.5 13l2.2-7.2A1.5 1.5 0 0 1 9.1 4.8h5.8a1.5 1.5 0 0 1 1.4 1L18.5 13"></path><circle cx="16.5" cy="16.25" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"></path><path d="M13.5 3.5V8H18"></path></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2.5"></rect><path d="M9 4.5v-.7a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8v.7M9 10h6M9 13.5h6M9 17h3.5"></path></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4"></path><path d="M4.5 14.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"></path></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.3 1.3"></path><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.3-1.3"></path></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="3.6"></circle><path d="M10.6 12.9L19 4.5M15.8 7.7l2.4 2.4M13.6 9.9l1.7 1.7"></path></symbol><symbol id="i-cloud-check" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6a4.5 4.5 0 0 0 .4 8.9z"></path><path d="M9.8 13.8l1.8 1.8 3.2-3.3"></path></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="5" width="13" height="11" rx="2"></rect><path d="M7.5 19.2h11a2 2 0 0 0 2-2V9.5"></path></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol><symbol id="i-textformat" viewBox="0 0 24 24"><path d="M3.5 18l4.5-12 4.5 12M5.2 14h5.6"></path><path d="M14 18l3.2-8.5 3.3 8.5M15 15.4h4.4"></path></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 12V6.5a1.5 1.5 0 0 1 3 0V11M11.5 10.5V5a1.5 1.5 0 0 1 3 0v6M14.5 11V7a1.5 1.5 0 0 1 3 0v6.5a6.5 6.5 0 0 1-6.5 6.5h-.6a5 5 0 0 1-3.9-1.9l-2.8-3.6a1.5 1.5 0 0 1 2.3-1.9l2 2.2"></path></symbol><symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.8v10.7M8.2 7.4L12 3.6l3.8 3.8"></path><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"></path></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M7 10.5l5-5 5 5"></path></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"></rect><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"></path></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6a4.5 4.5 0 0 0 .4 8.9z"></path></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4l1.7 5.3L19 11l-5.3 1.7L12 18l-1.7-5.3L5 11l5.3-1.7z"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.5c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.2z"></path><path d="M9 12.2l2.1 2.1 4-4.1"></path></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.5c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.2z"></path></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6.5" rx="2"></rect><rect x="4" y="13" width="16" height="6.5" rx="2"></rect><circle cx="7.8" cy="7.75" r="0.95" fill="currentColor" stroke="none"></circle><circle cx="7.8" cy="16.25" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 5.2a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"></path><path d="M12 10v4"></path><circle cx="12" cy="17" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-return" viewBox="0 0 24 24"><path d="M19 6v5a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"></path></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"></path></symbol><symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"></rect><path d="M9.5 4.5v15"></path></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="./" aria-label="Astrowerk, home"><img class="wordmark" src="img/wordmark.svg" alt="" width="118" height="17"></a>
+        <nav aria-label="Sections">
+            <a href="#servers">Servers</a>
+            <a href="#sessions">Sessions</a>
+            <a href="#ai">Ask AI</a>
+            <a href="#features">Features</a>
+            <a href="#security">Security</a>
+            <a href="developer.html">Developer</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language"><a href="./" aria-current="page">EN</a><a href="de/" hreflang="de" lang="de">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero" aria-labelledby="title">
+        <h1 id="title"><span class="sr">Astrowerk: </span>One terminal for everything you run.</h1>
+        <p class="sub">Your on-prem and cloud servers in one SSH terminal for iPad. Tap a machine to open a shell, or pick up a tmux session right where you left off.</p>
+        <div class="ctas">
+            <a class="btn primary" href="#" data-app-store>Download for iPad <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m0 0 3.2-3.2M8 10.5 4.8 7.3M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn quiet" href="#servers">See how it works</a>
+        </div>
+        <p class="avail">Free on the App Store · No account · Nothing collected</p>
+        <figure class="device reveal" data-clip="hero">
+            <img class="device-img" src="img/screens/hero-ipad.webp" alt="Astrowerk on an iPad: a sidebar of sessions and servers, each with its OS logo, tabs for infra, logs, htop, deploy and backup, and an Ansible run in the green Phosphor theme." width="2400" height="1840" decoding="async" fetchpriority="high">
+        </figure>
+    </section>
+
+    <section class="pillars" aria-label="What it does">
+        <div class="pillars-in">
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Your servers, by name</h3><p>Import your SSH config or connect a cloud account. Find the machine you want without looking up its IP.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-stack"></use></svg><h3>Sessions that stay open</h3><p>Lock your iPad or lose Wi-Fi. Your tmux session keeps running on the server.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Answers beside the error</h3><p>Select a line of output and ask what it means. The answer appears right there, from your iPad.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Keys you control</h3><p>Create a key on your iPad or bring your own. You choose which keys sync.</p></div>
+        </div>
+    </section>
+
+    <section class="story" id="servers" aria-labelledby="servers-title">
+        <header class="story-head reveal">
+            <p class="kicker">Servers</p>
+            <h2 id="servers-title">On-prem and cloud, side by side.</h2>
+            <p>Your database runs on Proxmox in your own server room. Your app lives on Hetzner. You spun up an Azure VM this morning. Open the sidebar and they’re all there.</p>
+        </header>
+        <!-- AWS and Azure show their names until their official logo files are added -->
+        <div class="cl-row reveal" aria-label="Works with">
+            <ul class="cl-track"><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/proxmox.svg);mask-image:url(img/cloud/proxmox.svg)"></i><span>Proxmox VE</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/hetzner.svg);mask-image:url(img/cloud/hetzner.svg)"></i><span>Hetzner Cloud</span></li><li class="cl-tile"><span>Azure</span></li><li class="cl-tile"><span>AWS</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/googlecloud.svg);mask-image:url(img/cloud/googlecloud.svg)"></i><span>Google Cloud</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/digitalocean.svg);mask-image:url(img/cloud/digitalocean.svg)"></i><span>DigitalOcean</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/tailscale.svg);mask-image:url(img/cloud/tailscale.svg)"></i><span>Tailscale</span></li></ul>
+            <ul class="cl-track" aria-hidden="true"><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/proxmox.svg);mask-image:url(img/cloud/proxmox.svg)"></i><span>Proxmox VE</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/hetzner.svg);mask-image:url(img/cloud/hetzner.svg)"></i><span>Hetzner Cloud</span></li><li class="cl-tile"><span>Azure</span></li><li class="cl-tile"><span>AWS</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/googlecloud.svg);mask-image:url(img/cloud/googlecloud.svg)"></i><span>Google Cloud</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/digitalocean.svg);mask-image:url(img/cloud/digitalocean.svg)"></i><span>DigitalOcean</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(img/cloud/tailscale.svg);mask-image:url(img/cloud/tailscale.svg)"></i><span>Tailscale</span></li></ul>
+        </div>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s4.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="img/screens/cloud-sidebar.webp" alt="The sidebar with servers grouped by account: AWS acme-prod, Azure Staging, Hetzner tools, Proxmox pve-01 and Office, each machine with its OS logo and state, such as Starting, Stopped or Gone." width="1600" height="1640" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Bring in the machines you use.</h3>
+                <p>Connect an account, choose your machines, and group them by account, region or tag. When a public IP changes, Astrowerk updates the address for you.</p>
+            </div>
+        </div>
+        <div class="row flip">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="img/screens/connect-ssh.webp" alt="Connecting to web-01 on AWS after starting it: Account, Start and Running are ticked, the new address 203.0.113.24 is saved, and it is waiting for SSH on port 22, try 3, with Stop waiting." width="1272" height="840" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>From a stopped VM to a live shell.</h3>
+                <p>Tap a stopped VM and Astrowerk asks whether to start it. Confirm once. Astrowerk waits for SSH to come up, then connects you.</p>
+                <p class="note">Cloud accounts start with read-only access. You decide which accounts can start, stop or reboot machines.</p>
+            </div>
+        </div>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="img/screens/paste.webp" alt="The ⌘K palette with deploy@web-03.example.net pasted in, offering to add it as a server." width="1456" height="366" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Already have an SSH config?</h3>
+                <p>Import it and choose the hosts you want. Or paste a command like <code>ssh -p 2222 admin@db.example.com</code>, and Astrowerk fills in the user, host and port.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story" id="sessions" aria-labelledby="sessions-title">
+        <header class="story-head reveal">
+            <p class="kicker">Sessions</p>
+            <h2 id="sessions-title">Close the tab. The job keeps running.</h2>
+            <p>Start a long job, like a backup, in a tmux session. Close the tab or lock your iPad. The job keeps running on the server.</p>
+        </header>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s5.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen" src="img/screens/reconnect.webp" alt="The deploy tab on web-02 after the connection dropped: the last screen stays where it was, and one line at the bottom says attempt 2 of 5, with Retry now." width="1376" height="1032" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Did it finish?</h3>
+                <p>Later, open the server in the sidebar and tap the session. You’re back in the same shell with all the output, even if your connection dropped in between.</p>
+            </div>
+        </div>
+        <div class="row flip">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="img/screens/sessions.webp" alt="The sidebar: sessions infra, logs, htop, deploy, backup, scratch and psql, each with its server and state, such as attached, new output, reconnecting or detached with nvim running." width="1240" height="930" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Start on your laptop. Pick up on your iPad.</h3>
+                <p>Astrowerk also finds the tmux sessions already on your server. Attach to the one you started at your desk and carry on in the same directory, with your editor still open.</p>
+                <p class="note">Persistent sessions use tmux on the server. You can also open a regular SSH shell.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story" id="ai" aria-labelledby="ai-title">
+        <header class="story-head reveal">
+            <p class="kicker">Ask AI</p>
+            <h2 id="ai-title">Ask about the line that stopped you.</h2>
+            <p>The backup failed. Select the error and tap Ask. Get an explanation beside the line, ask a follow-up, or have Astrowerk suggest a command.</p>
+        </header>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="img/screens/ai-select.webp" alt="A tar backup that failed with “No space left on device”. The error line is highlighted, and the edit menu above it shows Copy, Paste and Ask." width="1476" height="360" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Select it. Tap Ask.</h3>
+                <p>Ask sits in the edit menu next to Copy and Paste, and <kbd>⌘L</kbd> does it from the keyboard.</p>
+            </div>
+        </div>
+        <div class="row flip">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s5.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="img/screens/ai.webp" alt="A panel under the error line: the disk that holds /mnt/backups is full and may be a different disk from the rest of the system, the command df -h /mnt/backups, and Insert at prompt." width="1160" height="740" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>You press Return.</h3>
+                <p>Tap Insert to put a suggestion at the prompt. Read it, change it or clear it. Astrowerk never runs a suggestion for you.</p>
+            </div>
+        </div>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="img/screens/ai-danger.webp" alt="Asked how to free up space, the panel suggests rm -rf /mnt/backups/old in red, with a warning that it deletes files for good, and Insert anyway." width="1112" height="740" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Flagged before you press it.</h3>
+                <p>A command that deletes or overwrites comes in red with a warning and no default button, so nothing irreversible happens by accident.</p>
+            </div>
+        </div>
+        <div class="aside reveal">
+            <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+            <div>
+                <h3>The conversation stays on your iPad.</h3>
+                <p>Apple’s on-device model reads your question and the selected output on the iPad. No API key, no AI subscription, and it works offline.</p>
+                <p class="note">Needs an iPad that supports Apple Intelligence, with it turned on.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="feats" id="features" aria-labelledby="features-title">
+        <header class="story-head reveal">
+            <p class="kicker">Features</p>
+            <h2 id="features-title">A quick check can turn into an hour in Vim.</h2>
+            <p>Use the shell, editor and dotfiles you already have on the server. Work by touch or bring a keyboard.</p>
+        </header>
+        <div class="feats-in">
+            <div class="feat-list reveal">
+                <details name="feat" data-icon="i-terminal" open><summary><svg aria-hidden="true"><use href="#i-terminal"></use></svg>Esc, Ctrl and Tab within reach</summary><p>The key bar puts terminal keys above the onscreen keyboard. Tap Ctrl, then C, to stop a command. Use the arrow pad to bring back the last one.</p></details>
+                <details name="feat" data-icon="i-window"><summary><svg aria-hidden="true"><use href="#i-window"></use></svg>Two windows, side by side</summary><p>Keep a config open in one window and the service logs in another. Drag tabs into order, or move a tmux session into its own window.</p></details>
+                <details name="feat" data-icon="i-search"><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Your keyboard shortcuts</summary><p>Press <kbd>⌘T</kbd> to find a server, <kbd>⌘K</kbd> for the command palette, and <kbd>⌘1</kbd> to <kbd>⌘9</kbd> to switch tabs.</p></details>
+                <details name="feat" data-icon="i-arrow-up"><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Files go where you’re working</summary><p>Drag an Ansible inventory from Files onto the terminal. Check where it’s going and confirm. If the name already exists, replace the file or keep both.</p></details>
+                <details name="feat" data-icon="i-folder"><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Remote folders in Files</summary><p>Open a saved server in the Files app. Browse a folder, edit a file in another app, and save it back to the server over SFTP.</p></details>
+                <details name="feat" data-icon="i-link"><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump hosts and port forwarding</summary><p>Reach a private server through a jump host. Forward a remote port to your iPad and open the service in Safari.</p></details>
+                <details name="feat" data-icon="i-server"><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server over SSH</summary><p>With OpenSSH Server turned on, save a Windows host alongside your Linux machines and open a command line from the same sidebar.</p></details>
+                <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp" data-alt="Settings, Appearance: a live preview and the terminal themes, with Phosphor picked."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Your terminal, your setup</summary><p>Choose a font, size and colour scheme. Preview each change against real terminal output.</p></details>
+            </div>
+            <figure class="shot feat-shot no-img reveal">
+                <img class="space" src="img/space/hero.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen" src="img/screens/themes.webp" alt="" width="1376" height="1032" loading="lazy" decoding="async">
+                <svg class="glyph" aria-hidden="true"><use href="#i-terminal"></use></svg>
+            </figure>
+        </div>
+    </section>
+
+    <section class="sec" id="security" aria-labelledby="sec-title">
+        <header class="story-head reveal">
+            <p class="kicker">Security</p>
+            <h2 id="sec-title">Know what you’re connecting to.</h2>
+        </header>
+        <div class="sec-list">
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-shield-check"></use></svg><h3>A fingerprint you can check</h3><p>Check a server’s host key the first time you connect. If the key changes, Astrowerk stops the connection so you can find out why.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Keys that stay on your iPad</h3><p>Generate a P-256 key in the Secure Enclave and the private key never leaves this iPad. You can also import an Ed25519 or ECDSA key.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-cloud"></use></svg><h3>Sync is your choice</h3><p>Keys stay on the iPad by default. Turn on iCloud Keychain for the ones you want on your other devices. Secure Enclave keys never leave the iPad that made them.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-lock"></use></svg><h3>A direct connection</h3><p>Your iPad talks straight to your servers and cloud providers. Nothing passes through an Astrowerk server, and nothing about you is collected.</p></div>
+        </div>
+    </section>
+
+
+    <section class="cta" aria-labelledby="final-title">
+        <div class="cta-card reveal">
+            <p class="kicker">Get started</p>
+            <h2 id="final-title">Which server do you want to open first?</h2>
+            <p>Bring in your SSH config, connect a cloud account, or try the built-in demo.</p>
+            <div class="ctas"><a class="btn primary" href="#" data-app-store>Download for iPad <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m0 0 3.2-3.2M8 10.5 4.8 7.3M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            <p class="avail">Free on the App Store.</p>
+        </div>
+        <figure class="shot cta-shot reveal">
+            <img class="space" src="img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+            <img class="cta-icon" src="img/icon-512.png" alt="" width="160" height="160" loading="lazy" decoding="async">
+        </figure>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="img/wordmark.svg" alt="" width="91" height="13"></span>
+        <span>© 2026</span>
+        <nav aria-label="Footer">
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="./#security">Security</a>
+            <a href="developer.html">Developer</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>Astrowerk is free and open source under the GNU General Public License, version 3 or later, with an exception that allows App Store distribution. <a href="#" data-source>Source code and licence</a></p>
+        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+    </div>
+</footer>
+
+<script src="site.js?v=4" defer></script>
+</body>
+</html>
