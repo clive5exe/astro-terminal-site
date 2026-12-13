@@ -57,7 +57,7 @@
         <div class="pillars-in">
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Deine Server, beim Namen</h3><p>Importiere deine SSH-Konfiguration oder verbinde ein Cloud-Konto. Finde die richtige Maschine, ohne ihre IP nachzuschlagen.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-stack"></use></svg><h3>Sessions, die offen bleiben</h3><p>Sperr dein iPad oder verlier das WLAN. Deine tmux-Session läuft auf dem Server weiter.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Antworten direkt am Fehler</h3><p>Markiere eine Zeile der Ausgabe und frag, was sie bedeutet. Die Antwort erscheint gleich daneben, von deinem iPad.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Antworten direkt am Fehler</h3><p>Markiere eine Zeile der Ausgabe und frag, was sie bedeutet. Die Antwort erscheint direkt daneben.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel unter deiner Kontrolle</h3><p>Erstelle einen Schlüssel auf deinem iPad oder bring deinen eigenen mit. Du entscheidest, welche Schlüssel synchronisiert werden.</p></div>
         </div>
     </section>
@@ -66,7 +66,7 @@
         <header class="story-head reveal">
             <p class="kicker">Server</p>
             <h2 id="servers-title">On-Prem und Cloud, Seite an Seite.</h2>
-            <p>Deine Datenbank läuft auf Proxmox im eigenen Serverraum. Deine App liegt bei Hetzner. Heute Morgen hast du eine VM in Azure gestartet. Öffne die Seitenleiste, und alles ist da.</p>
+            <p>Deine eigenen Server und deine Cloud-VMs erscheinen zusammen in einer Seitenleiste. Du musst dir nicht merken, wo was läuft.</p>
         </header>
         <!-- AWS and Azure show their names until their official logo files are added -->
         <div class="cl-row reveal" aria-label="Funktioniert mit">
@@ -129,7 +129,7 @@
             </figure>
             <div class="row-copy reveal">
                 <h3>Am Laptop anfangen. Am iPad weitermachen.</h3>
-                <p>Astrowerk findet auch die tmux-Sessions, die schon auf deinem Server laufen. Häng dich an die, die du am Schreibtisch gestartet hast, und mach im selben Verzeichnis weiter, mit noch offenem Editor.</p>
+                <p>Astrowerk findet auch tmux-Sessions, die schon auf deinem Server laufen, etwa eine, die du am Laptop gestartet hast. Öffne sie und mach da weiter, wo du aufgehört hast.</p>
                 <p class="note">Dauerhafte Sessions nutzen tmux auf dem Server. Du kannst auch eine normale SSH-Shell öffnen.</p>
             </div>
         </div>
@@ -138,8 +138,8 @@
     <section class="story" id="ai" aria-labelledby="ai-title">
         <header class="story-head reveal">
             <p class="kicker">KI fragen</p>
-            <h2 id="ai-title">Frag nach der Zeile, an der du hängst.</h2>
-            <p>Das Backup ist fehlgeschlagen. Markiere den Fehler und tippe auf „Ask“. Lass dir die Zeile direkt daneben erklären, stell eine Rückfrage oder lass Astrowerk einen Befehl vorschlagen.</p>
+            <h2 id="ai-title">Frag, was ein Fehler bedeutet.</h2>
+            <p>Markiere einen Fehler im Terminal und tippe auf „Ask“. Astrowerk erklärt ihn direkt neben der Zeile. Du kannst nachfragen oder dir einen Befehl vorschlagen lassen.</p>
         </header>
         <div class="row">
             <figure class="shot reveal">
@@ -157,8 +157,8 @@
                 <img class="screen snip" src="../img/screens/ai.webp" alt="Ein Panel unter der Fehlerzeile: Die Platte mit /mnt/backups ist voll und ist vielleicht eine andere als der Rest des Systems, dazu der Befehl df -h /mnt/backups und Insert at prompt." width="1160" height="740" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
-                <h3>Return drückst du.</h3>
-                <p>Tippe auf „Insert“, um einen Vorschlag an den Prompt zu setzen. Lies ihn, ändere ihn oder lösch ihn. Astrowerk führt nie selbst einen Vorschlag aus.</p>
+                <h3>Vorschläge laufen nie von selbst.</h3>
+                <p>Tippe auf „Insert“, um einen vorgeschlagenen Befehl an den Prompt zu setzen. Lies ihn, ändere ihn oder lösch ihn. Er läuft erst, wenn du Return drückst.</p>
             </div>
         </div>
         <div class="row">
@@ -167,15 +167,15 @@
                 <img class="screen snip" src="../img/screens/ai-danger.webp" alt="Auf die Frage, wie sich Platz schaffen lässt, schlägt das Panel rm -rf /mnt/backups/old in Rot vor, mit der Warnung, dass Dateien endgültig gelöscht werden, und Insert anyway." width="1112" height="740" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
-                <h3>Gewarnt, bevor du drückst.</h3>
-                <p>Ein Befehl, der löscht oder überschreibt, erscheint rot, mit Warnung und ohne Standard-Button. So passiert nichts Unumkehrbares aus Versehen.</p>
+                <h3>Riskante Befehle werden markiert.</h3>
+                <p>Ein Vorschlag, der etwas löscht oder überschreibt, erscheint rot und mit Warnung, damit du ihn nicht aus Versehen ausführst.</p>
             </div>
         </div>
         <div class="aside reveal">
             <svg aria-hidden="true"><use href="#i-shield"></use></svg>
             <div>
                 <h3>Das Gespräch bleibt auf deinem iPad.</h3>
-                <p>Apples On-Device-Modell liest deine Frage und die markierte Ausgabe direkt auf dem iPad. Kein API-Schlüssel, kein KI-Abo, und es funktioniert offline.</p>
+                <p>Apples On-Device-Modell antwortet direkt auf dem iPad. Deine Frage und die Ausgabe verlassen es nicht. Kein API-Schlüssel, kein KI-Abo, und es funktioniert offline.</p>
                 <p class="note">Erfordert ein iPad, das Apple Intelligence unterstützt, mit eingeschaltetem Apple Intelligence.</p>
             </div>
         </div>
@@ -184,19 +184,19 @@
     <section class="feats" id="features" aria-labelledby="features-title">
         <header class="story-head reveal">
             <p class="kicker">Funktionen</p>
-            <h2 id="features-title">Aus einem kurzen Check wird schnell eine Stunde in Vim.</h2>
+            <h2 id="features-title">Für lange Sessions, nicht nur kurze Checks.</h2>
             <p>Nutze die Shell, den Editor und die Dotfiles, die du schon auf dem Server hast. Per Touch oder mit Tastatur.</p>
         </header>
         <div class="feats-in">
             <div class="feat-list reveal">
                 <details name="feat" data-icon="i-terminal" open><summary><svg aria-hidden="true"><use href="#i-terminal"></use></svg>Esc, Ctrl und Tab griffbereit</summary><p>Die Tastenleiste legt Terminaltasten über die Bildschirmtastatur. Tippe Ctrl und dann C, um einen Befehl abzubrechen. Mit dem Pfeilfeld holst du den letzten zurück.</p></details>
                 <details name="feat" data-icon="i-window"><summary><svg aria-hidden="true"><use href="#i-window"></use></svg>Zwei Fenster nebeneinander</summary><p>Lass eine Konfiguration in einem Fenster offen und die Service-Logs im anderen. Ordne Tabs per Drag-and-drop oder verschieb eine tmux-Session in ein eigenes Fenster.</p></details>
-                <details name="feat" data-icon="i-search"><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Deine Tastaturkürzel</summary><p><kbd>⌘T</kbd> sucht einen Server, <kbd>⌘K</kbd> öffnet die Befehlspalette, und <kbd>⌘1</kbd> bis <kbd>⌘9</kbd> wechseln die Tabs.</p></details>
-                <details name="feat" data-icon="i-arrow-up"><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Dateien landen, wo du arbeitest</summary><p>Zieh ein Ansible-Inventory aus der Dateien-App aufs Terminal. Prüf das Ziel und bestätige. Gibt es den Namen schon, ersetzt du die Datei oder behältst beide.</p></details>
+                <details name="feat" data-icon="i-search"><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Tastaturkürzel</summary><p><kbd>⌘T</kbd> sucht einen Server, <kbd>⌘K</kbd> öffnet die Befehlspalette, und <kbd>⌘1</kbd> bis <kbd>⌘9</kbd> wechseln die Tabs.</p></details>
+                <details name="feat" data-icon="i-arrow-up"><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Hochladen per Drag-and-drop</summary><p>Zieh eine Datei aus der Dateien-App aufs Terminal, um sie auf den Server hochzuladen. Prüf das Ziel und bestätige. Gibt es schon eine Datei mit dem Namen, ersetzt du sie oder behältst beide.</p></details>
                 <details name="feat" data-icon="i-folder"><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Server-Ordner in der Dateien-App</summary><p>Öffne einen gespeicherten Server in der Dateien-App. Durchsuche einen Ordner, bearbeite eine Datei in einer anderen App und sichere sie per SFTP zurück auf den Server.</p></details>
                 <details name="feat" data-icon="i-link"><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein iPad weiter und öffne den Dienst in Safari.</p></details>
                 <details name="feat" data-icon="i-server"><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
-                <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp" data-alt="Einstellungen, Darstellung: eine Live-Vorschau und die Terminal-Themes, Phosphor ist ausgewählt."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Dein Terminal, wie du es willst</summary><p>Wähle Schrift, Größe und Farbschema. Jede Änderung siehst du sofort an echter Terminalausgabe.</p></details>
+                <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp" data-alt="Einstellungen, Darstellung: eine Live-Vorschau und die Terminal-Themes, Phosphor ist ausgewählt."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Schriften und Farben</summary><p>Wähle Schrift, Größe und Farbschema. Jede Änderung siehst du sofort an echter Terminalausgabe.</p></details>
             </div>
             <figure class="shot feat-shot no-img reveal">
                 <img class="space" src="../img/space/hero.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">

@@ -57,7 +57,7 @@
         <div class="pillars-in">
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Your servers, by name</h3><p>Import your SSH config or connect a cloud account. Find the machine you want without looking up its IP.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-stack"></use></svg><h3>Sessions that stay open</h3><p>Lock your iPad or lose Wi-Fi. Your tmux session keeps running on the server.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Answers beside the error</h3><p>Select a line of output and ask what it means. The answer appears right there, from your iPad.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Answers beside the error</h3><p>Select a line of output and ask what it means. The answer appears right next to it.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Keys you control</h3><p>Create a key on your iPad or bring your own. You choose which keys sync.</p></div>
         </div>
     </section>
@@ -66,7 +66,7 @@
         <header class="story-head reveal">
             <p class="kicker">Servers</p>
             <h2 id="servers-title">On-prem and cloud, side by side.</h2>
-            <p>Your database runs on Proxmox in your own server room. Your app lives on Hetzner. You spun up an Azure VM this morning. Open the sidebar and they’re all there.</p>
+            <p>Your own servers and your cloud VMs appear together in one sidebar. You don’t have to remember where each one runs.</p>
         </header>
         <!-- AWS and Azure show their names until their official logo files are added -->
         <div class="cl-row reveal" aria-label="Works with">
@@ -129,7 +129,7 @@
             </figure>
             <div class="row-copy reveal">
                 <h3>Start on your laptop. Pick up on your iPad.</h3>
-                <p>Astrowerk also finds the tmux sessions already on your server. Attach to the one you started at your desk and carry on in the same directory, with your editor still open.</p>
+                <p>Astrowerk also finds tmux sessions already running on your server, like one you started on your laptop. Open it and carry on where you left off.</p>
                 <p class="note">Persistent sessions use tmux on the server. You can also open a regular SSH shell.</p>
             </div>
         </div>
@@ -138,8 +138,8 @@
     <section class="story" id="ai" aria-labelledby="ai-title">
         <header class="story-head reveal">
             <p class="kicker">Ask AI</p>
-            <h2 id="ai-title">Ask about the line that stopped you.</h2>
-            <p>The backup failed. Select the error and tap Ask. Get an explanation beside the line, ask a follow-up, or have Astrowerk suggest a command.</p>
+            <h2 id="ai-title">Ask what an error means.</h2>
+            <p>Select an error in the terminal and tap Ask. Astrowerk explains it next to the line. You can ask a follow-up, or ask Astrowerk to suggest a command.</p>
         </header>
         <div class="row">
             <figure class="shot reveal">
@@ -157,8 +157,8 @@
                 <img class="screen snip" src="img/screens/ai.webp" alt="A panel under the error line: the disk that holds /mnt/backups is full and may be a different disk from the rest of the system, the command df -h /mnt/backups, and Insert at prompt." width="1160" height="740" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
-                <h3>You press Return.</h3>
-                <p>Tap Insert to put a suggestion at the prompt. Read it, change it or clear it. Astrowerk never runs a suggestion for you.</p>
+                <h3>Suggestions never run by themselves.</h3>
+                <p>Tap Insert to put a suggested command at the prompt. Read it, change it or clear it. It runs only when you press Return.</p>
             </div>
         </div>
         <div class="row">
@@ -167,15 +167,15 @@
                 <img class="screen snip" src="img/screens/ai-danger.webp" alt="Asked how to free up space, the panel suggests rm -rf /mnt/backups/old in red, with a warning that it deletes files for good, and Insert anyway." width="1112" height="740" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
-                <h3>Flagged before you press it.</h3>
-                <p>A command that deletes or overwrites comes in red with a warning and no default button, so nothing irreversible happens by accident.</p>
+                <h3>Risky commands are flagged.</h3>
+                <p>A suggestion that deletes or overwrites something is shown in red with a warning, so you don’t run it by accident.</p>
             </div>
         </div>
         <div class="aside reveal">
             <svg aria-hidden="true"><use href="#i-shield"></use></svg>
             <div>
                 <h3>The conversation stays on your iPad.</h3>
-                <p>Apple’s on-device model reads your question and the selected output on the iPad. No API key, no AI subscription, and it works offline.</p>
+                <p>Apple’s on-device model answers on the iPad itself. Your question and the output never leave it. No API key, no AI subscription, and it works offline.</p>
                 <p class="note">Needs an iPad that supports Apple Intelligence, with it turned on.</p>
             </div>
         </div>
@@ -184,19 +184,19 @@
     <section class="feats" id="features" aria-labelledby="features-title">
         <header class="story-head reveal">
             <p class="kicker">Features</p>
-            <h2 id="features-title">A quick check can turn into an hour in Vim.</h2>
-            <p>Use the shell, editor and dotfiles you already have on the server. Work by touch or bring a keyboard.</p>
+            <h2 id="features-title">For long sessions, not just quick checks.</h2>
+            <p>Use the shell, editor and dotfiles you already have on the server. Work by touch or with a keyboard.</p>
         </header>
         <div class="feats-in">
             <div class="feat-list reveal">
                 <details name="feat" data-icon="i-terminal" open><summary><svg aria-hidden="true"><use href="#i-terminal"></use></svg>Esc, Ctrl and Tab within reach</summary><p>The key bar puts terminal keys above the onscreen keyboard. Tap Ctrl, then C, to stop a command. Use the arrow pad to bring back the last one.</p></details>
                 <details name="feat" data-icon="i-window"><summary><svg aria-hidden="true"><use href="#i-window"></use></svg>Two windows, side by side</summary><p>Keep a config open in one window and the service logs in another. Drag tabs into order, or move a tmux session into its own window.</p></details>
-                <details name="feat" data-icon="i-search"><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Your keyboard shortcuts</summary><p>Press <kbd>⌘T</kbd> to find a server, <kbd>⌘K</kbd> for the command palette, and <kbd>⌘1</kbd> to <kbd>⌘9</kbd> to switch tabs.</p></details>
-                <details name="feat" data-icon="i-arrow-up"><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Files go where you’re working</summary><p>Drag an Ansible inventory from Files onto the terminal. Check where it’s going and confirm. If the name already exists, replace the file or keep both.</p></details>
+                <details name="feat" data-icon="i-search"><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Keyboard shortcuts</summary><p>Press <kbd>⌘T</kbd> to find a server, <kbd>⌘K</kbd> for the command palette, and <kbd>⌘1</kbd> to <kbd>⌘9</kbd> to switch tabs.</p></details>
+                <details name="feat" data-icon="i-arrow-up"><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Upload by drag and drop</summary><p>Drag a file from the Files app onto the terminal to upload it to the server. Check where it goes and confirm. If a file with that name already exists, replace it or keep both.</p></details>
                 <details name="feat" data-icon="i-folder"><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Remote folders in Files</summary><p>Open a saved server in the Files app. Browse a folder, edit a file in another app, and save it back to the server over SFTP.</p></details>
                 <details name="feat" data-icon="i-link"><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump hosts and port forwarding</summary><p>Reach a private server through a jump host. Forward a remote port to your iPad and open the service in Safari.</p></details>
                 <details name="feat" data-icon="i-server"><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server over SSH</summary><p>With OpenSSH Server turned on, save a Windows host alongside your Linux machines and open a command line from the same sidebar.</p></details>
-                <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp" data-alt="Settings, Appearance: a live preview and the terminal themes, with Phosphor picked."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Your terminal, your setup</summary><p>Choose a font, size and colour scheme. Preview each change against real terminal output.</p></details>
+                <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp" data-alt="Settings, Appearance: a live preview and the terminal themes, with Phosphor picked."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Fonts and colours</summary><p>Choose a font, size and colour scheme. Preview each change against real terminal output.</p></details>
             </div>
             <figure class="shot feat-shot no-img reveal">
                 <img class="space" src="img/space/hero.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
