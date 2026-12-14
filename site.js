@@ -102,14 +102,14 @@
     if (document.documentElement.lang !== "en" || !document.querySelector(".hero")) return;
     const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).map((l) => l.toLowerCase());
     if (!langs.some((l) => l === "de" || l.startsWith("de-"))) return;
-    try { if (sessionStorage.getItem("astrowerk-de-hint") === "closed") return; } catch (e) { /* storage blocked: show it */ }
+    try { if (sessionStorage.getItem("astro-terminal-de-hint") === "closed") return; } catch (e) { /* storage blocked: show it */ }
     const hint = document.createElement("div");
     hint.className = "lang-hint";
     hint.lang = "de";
-    hint.innerHTML = '<span>Astrowerk gibt es auch auf Deutsch.</span><a href="de/">Zur deutschen Seite</a><button type="button" aria-label="Schließen">×</button>';
+    hint.innerHTML = '<span>Astro Terminal gibt es auch auf Deutsch.</span><a href="de/">Zur deutschen Seite</a><button type="button" aria-label="Schließen">×</button>';
     hint.querySelector("button").addEventListener("click", () => {
         hint.remove();
-        try { sessionStorage.setItem("astrowerk-de-hint", "closed"); } catch (e) { /* fine */ }
+        try { sessionStorage.setItem("astro-terminal-de-hint", "closed"); } catch (e) { /* fine */ }
     });
     document.querySelector(".bar").after(hint);
 })();
