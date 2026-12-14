@@ -17,7 +17,7 @@
     --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
     --mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --wide: 1180px;
+    --wide: 1240px;
     color-scheme: light;
 }
 
@@ -48,7 +48,7 @@ h1, h2, h3, p { margin: 0; }
 .app-icon.big { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 18px 44px rgba(0, 0, 0, 0.2); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand .app-icon { width: 28px; height: 28px; }
-.brand .wordmark { display: block; height: 17px; width: auto; }
+.brand .wordmark { display: block; height: 20px; width: auto; }
 /* The big wordmark: an image, so the welcome animation slices it into eight bands. */
 .wm { position: relative; display: block; aspect-ratio: 2000 / 287; }
 .wm img { display: block; width: 100%; height: 100%; }
@@ -70,6 +70,8 @@ h1, h2, h3, p { margin: 0; }
 .bar nav a { color: var(--text-2); text-decoration: none; transition: color 0.2s; }
 .bar nav a:hover { color: var(--text); }
 .bar .btn.small { height: 34px; padding: 0 16px; font-size: 14px; }
+.store-badge { display: inline-flex; border-radius: 8px; }
+.store-badge img { display: block; height: 46px; width: auto; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; padding: 96px 24px 40px; text-align: center; overflow: hidden; }
@@ -91,7 +93,7 @@ h1, h2, h3, p { margin: 0; }
     position: relative;
     margin: 0;
     aspect-ratio: 5 / 4;
-    border-radius: 22px;
+    border-radius: 0;
     overflow: hidden;
     background: #050506;
     display: grid;
@@ -263,7 +265,7 @@ kbd { font: 500 0.88em/1 var(--mono); padding: 3px 6px; border-radius: 6px; back
     .cl-tile { height: 72px; font-size: 20px; }
     .cl-mark { width: 28px; height: 28px; }
     .feature.flip .copy { order: 0; }
-    .shot { border-radius: 16px; }
+    .shot { border-radius: 0; }
     .shot .screen { width: 86%; border-radius: 8px; }
     .shot.wide .screen { width: 82%; }
     .device { margin-top: 48px; padding: 0; }
@@ -331,8 +333,8 @@ html.black { --row: #111113; }
 .sec-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
 .sec-list .pl h3 { font-size: 18px; }
 
-.cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-bottom: 150px; }
-.cta-card { border-radius: 22px; background: var(--row); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding-bottom: 150px; }
+.cta-card { border-radius: 0; background: var(--row); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
 .cta-card h2 { margin-top: 12px; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; font-weight: 650; letter-spacing: -0.025em; }
 .cta-card > p:not(.kicker) { margin-top: 16px; color: var(--text-2); font-size: 15px; }
 .cta-card .ctas { justify-content: flex-start; margin-top: 28px; }
@@ -422,3 +424,82 @@ h1, h2, h3 { text-wrap: balance; }
     .lang { margin-left: auto; }
     .bar .btn.small { margin-left: 0; }
 }
+
+/* ---------- hero: the iPad's screen, live (hero-live.js; without JS the still image shows) ---------- */
+.ipad { position: relative; }
+.live { display: none; }
+.js .live { display: block; text-align: left; position: absolute; left: 4.1333%; top: 5.1304%; width: 91.7333%; height: 89.7391%; border-radius: 2.253% / 3.004%; overflow: hidden; background: #0a0a0a; }
+.lv-app { position: absolute; left: 0; top: 0; width: 1376px; height: 1032px; transform-origin: 0 0; background: #0a0a0a; color: #f5f5f5; font: 400 15px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; transition: opacity 0.4s; }
+.lv-app.fade { opacity: 0; }
+.lv-app code, .lv-term { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Geist Mono", monospace; letter-spacing: 0; }
+.lv-ic { display: inline-flex; width: 18px; height: 18px; flex: none; color: #8a8a8a; }
+.lv-ic svg, .lv-os svg { width: 100%; height: 100%; }
+.lv-ic svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lv-ic svg.fill { fill: currentColor; stroke: none; }
+.lv-os svg { fill: currentColor; }
+.lv-side { position: absolute; left: 0; top: 0; bottom: 0; width: 284px; }
+.lv-top { position: absolute; left: 12px; right: 14px; top: 36px; height: 34px; display: flex; align-items: center; gap: 14px; }
+.lv-search { flex: 1; height: 34px; border-radius: 12px; background: #181818; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #8a8a8a; font-size: 16px; }
+.lv-app .lv-search kbd { margin-left: auto; padding: 0; border-radius: 0; background: none; font-family: inherit; font-size: 13px; font-weight: 400; color: #6b6b6b; }
+.lv-tool { width: 20px; height: 20px; color: #bdbdbd; }
+.lv-list { position: absolute; left: 8px; right: 8px; top: 84px; }
+.lv-h { height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 13.5px; font-weight: 600; color: #8a8a8a; }
+.lv-h .lv-ic { width: 16px; height: 16px; }
+.lv-files { margin-top: 14px; }
+.lv-grp { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 10px 0 6px; font-size: 14.5px; color: #c8c8c8; }
+.lv-chev { width: 14px; height: 14px; color: #6b6b6b; }
+.lv-grp i { font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0; color: #9a9a9a; background: #1b1b1d; padding: 2px 5px; border-radius: 4px; }
+.lv-n { margin-left: auto; font-size: 13px; color: #6b6b6b; }
+.lv-srv { height: 30px; display: flex; align-items: center; padding: 0 10px 0 14px; }
+.lv-srv .lv-os { width: 22px; height: 22px; flex: none; border-radius: 6px; background: #1b1b1d; display: grid; place-items: center; color: #d6d6d6; }
+.lv-srv .lv-os svg { width: 13px; height: 13px; }
+.lv-srv b { margin-left: 10px; font-size: 15px; font-weight: 500; color: #f5f5f5; white-space: nowrap; }
+.lv-state { margin-left: auto; padding-left: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #8a8a8a; white-space: nowrap; }
+.lv-srv.off b, .lv-srv.off .lv-os { color: #6b6b6b; }
+.lv-spin { width: 11px; height: 11px; border-radius: 50%; border: 1.6px solid #8a8a8a; border-top-color: transparent; animation: lv-spin 0.9s linear infinite; }
+@keyframes lv-spin { to { transform: rotate(360deg); } }
+.lv-ses { height: 28px; margin-left: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 8px; border-radius: 8px; font-size: 14px; color: #d6d6d6; }
+.lv-ses .lv-ic { width: 15px; height: 15px; }
+.lv-ses.on { background: #1c1c1c; color: #fff; }
+.lv-note { margin-left: auto; font-size: 12.5px; color: #6b6b6b; }
+.lv-file { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-top: 1px solid #161616; font-size: 15px; color: #d6d6d6; }
+.lv-file code { margin-left: auto; font-size: 12.5px; color: #6b6b6b; }
+.lv-foot { position: absolute; left: 22px; right: 22px; bottom: 18px; height: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #8a8a8a; }
+.lv-foot > span:not(.lv-ic) { color: #6b6b6b; }
+.lv-foot .lv-r { margin-left: auto; margin-right: 10px; }
+.lv-card { position: absolute; left: 287px; top: 28px; width: 1082px; height: 996px; border-radius: 16px; background: #000; overflow: hidden; }
+.lv-tabs { height: 48px; display: flex; align-items: center; gap: 4px; padding: 0 10px; background: #060606; border-bottom: 1px solid #161616; }
+.lv-tab { height: 32px; display: flex; transition: background 0.2s; align-items: center; gap: 7px; padding: 0 12px; border-radius: 16px; font-size: 15px; color: #9a9a9a; white-space: nowrap; }
+.lv-tab .lv-os { display: inline-flex; width: 15px; height: 15px; color: #bdbdbd; }
+.lv-tab b { font-weight: 600; color: #d6d6d6; }
+.lv-tab > span:not(.lv-os):not(.lv-ic) { font-size: 14px; color: #6b6b6b; }
+.lv-x { display: none; width: 14px; height: 14px; }
+.lv-tab.on { background: #212121; }
+.lv-tab.on b { color: #fff; }
+.lv-tab.on .lv-x { display: inline-flex; }
+.lv-add { width: 18px; height: 18px; margin-left: 8px; color: #bdbdbd; }
+.lv-conn { margin-left: auto; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 16px; background: #141415; font-size: 14px; color: #8a8a8a; }
+.lv-conn .lv-ic { width: 15px; height: 15px; color: #d6d6d6; }
+.lv-conn b { font-weight: 500; color: #f5f5f5; }
+.lv-term { position: absolute; left: 15px; right: 15px; top: 60px; bottom: 10px; font-size: 14px; line-height: 18px; color: #28fe14; white-space: pre; overflow: hidden; }
+.t-dg { color: #1f8f12; } .t-w { color: #bfbfbf; } .t-W { color: #fff; font-weight: 600; } .t-y { color: #cdcd00; } .t-c { color: #00cdcd; }
+.t-g { color: #28fe14; } .t-r { color: #ff5f56; } .t-b { font-weight: 700; }
+.t-head { background: #28fe14; color: #000; } .t-sel, .t-key { background: #00cdcd; color: #000; }
+.lv-side { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s; }
+.lv-card { transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lv-app.full .lv-side { transform: translateX(-290px); opacity: 0; }
+.lv-app.full .lv-card { left: 7px; width: 1362px; }
+.lv-show { width: 0; margin-right: 0; opacity: 0; overflow: hidden; color: #bdbdbd; transition: width 0.45s, margin 0.45s, opacity 0.3s; }
+.lv-app.full .lv-show { width: 20px; margin-right: 8px; opacity: 1; }
+.lv-later { display: none !important; }
+.lv-later.shown { display: flex !important; }
+.lv-srv.press, .lv-ses.press { background: #232325; border-radius: 8px; }
+.lv-tab.press { background: #2a2a2c; }
+.lv-tool.press, .lv-show.press { color: #fff; }
+.lv-touch { position: absolute; left: 0; top: 0; z-index: 5; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, 0.26); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 4px 16px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; }
+.lv-touch.on { animation: lv-touch 0.65s ease-out forwards; }
+@keyframes lv-touch { 0% { opacity: 0; transform: scale(0.6); } 18% { opacity: 1; transform: scale(1); } 55% { opacity: 1; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.2); } }
+.t-G { color: #5ffa68; }
+.t-cur { background: #38fe27; }
+.t-cur.blink { animation: lv-blink 1.06s steps(1) infinite; }
+@keyframes lv-blink { 50% { background: transparent; } }
