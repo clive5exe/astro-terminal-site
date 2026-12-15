@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astro Terminal – SSH-Terminal für iPad</title>
 <meta name="claude:search" content="German version. Product landing page for Astro Terminal, an SSH terminal for iPad, on a black page. Covers on-prem and cloud servers in one sidebar (Proxmox VE, Hetzner Cloud, Azure, AWS, Google Cloud, DigitalOcean, Tailscale), tmux sessions that keep running, on-device AI that explains a selected line, everyday terminal features, security, and a note from the developer. App screens sit on black star-field cards; the hero is an iPad Pro.">
-<meta name="description" content="Verwalte deine On-Prem- und Cloud-Server vom iPad aus. Verbinde dich per SSH, nimm tmux-Sessions wieder auf, übertrage Dateien und frag die KI auf dem iPad, was eine Terminalausgabe bedeutet.">
+<meta name="description" content="Verwalte deine On-Prem- und Cloud-Server vom iPad aus. Verbinde dich per SSH, nimm tmux-Sessions wieder auf, übertrage Dateien und frag Apple Intelligence, was eine Terminalausgabe bedeutet.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ein Terminal für alles, was bei dir läuft.">
 <meta property="og:description" content="Vom Proxmox-Server im eigenen Serverraum bis zur VM in Azure: Öffne eine Shell oder mach in einer laufenden Session weiter, direkt vom iPad.">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/">
 <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=23">
+<link rel="stylesheet" href="../styles.css?v=36">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -32,6 +32,7 @@
             <a href="#ai">KI fragen</a>
             <a href="#features">Funktionen</a>
             <a href="#security">Sicherheit</a>
+            <a href="compare.html">Vergleich</a>
             <a href="developer.html">Entwickler</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../" hreflang="en" lang="en">EN</a><a href="./" aria-current="page">DE</a></div>
@@ -49,7 +50,7 @@
         </div>
         <p class="avail">Kostenlos im App Store · Kein Konto · Keine Datensammlung</p>
         <figure class="device reveal" data-clip="hero">
-            <img class="device-img" src="../img/screens/hero-ipad.webp" alt="Astro Terminal auf einem iPad: Server nach Cloud-Konto gruppiert in der Seitenleiste, jeweils mit OS-Logo, Tabs für deploy, htop und logs und ein Ansible-Lauf im grünen Phosphor-Theme." width="2400" height="1840" decoding="async" fetchpriority="high">
+            <img class="device-img" src="../img/screens/hero-ipad.webp" alt="Astro Terminal auf einem iPad: Server nach Cloud-Konto gruppiert in der Seitenleiste, jeweils mit OS-Logo, Tabs für deploy, htop und logs und ein Ansible-Lauf, im Theme Plain und in IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
         </figure>
     </section>
 
@@ -76,7 +77,7 @@
         <div class="row">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s4.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/cloud-sidebar.webp" alt="Die Seitenleiste mit Servern nach Konto gruppiert: AWS acme-prod, Azure Staging, Hetzner tools, Proxmox pve-01 und Office, jede Maschine mit OS-Logo und Status wie Starting, Stopped oder Gone." width="1600" height="1640" loading="lazy" decoding="async">
+                <img class="screen tall" src="../img/screens/cloud-sidebar.webp?v=3" alt="Die Seitenleiste mit Servern nach Cloud-Konto gruppiert: AWS shop-prod, Azure shop-staging, Google Cloud analytics, Hetzner tools, DigitalOcean edge und Proxmox office, jede Maschine mit OS-Logo oder Status: api-2 Starting mit Spinner, staging-db und build-vm Stopped, edge-nyc Gone." width="568" height="1600" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Hol dir die Maschinen, die du nutzt.</h3>
@@ -86,7 +87,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/connect-ssh.webp" alt="Verbindung zu web-01 auf AWS nach dem Start: Account, Start und Running sind abgehakt, die neue Adresse 203.0.113.24 ist gespeichert, und Astro Terminal wartet auf SSH an Port 22, Versuch 3, mit Stop waiting." width="1272" height="840" loading="lazy" decoding="async">
+                <img class="screen snip" src="../img/screens/connect-ssh.webp?v=2" alt="Verbindung zu api-2 in AWS shop-prod nach dem Starten: Account und Start sind abgehakt, Astro Terminal wartet auf SSH an Port 22 unter 203.0.113.24, und die Zeile unten zeigt 0:52 von bis zu 3:00, mit Stop waiting." width="1280" height="800" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Von der gestoppten VM zur laufenden Shell.</h3>
@@ -97,11 +98,11 @@
         <div class="row">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip wide" src="../img/screens/paste.webp" alt="Die ⌘K-Palette mit eingefügtem deploy@web-03.example.net, die anbietet, ihn als Server hinzuzufügen." width="1456" height="366" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/paste.webp?v=2" alt="Die ⌘K-Palette mit eingefügtem ssh -p 2222 deploy@ci.example.net: Nichts passt, also bietet sie an, es als Server hinzuzufügen." width="1800" height="452" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Schon eine SSH-Konfiguration?</h3>
-                <p>Importiere sie und wähle die Hosts aus, die du brauchst. Oder füg einen Befehl wie <code>ssh -p 2222 admin@db.example.com</code> ein, und Astro Terminal übernimmt Benutzer, Host und Port.</p>
+                <p>Importiere sie und wähle die Hosts aus, die du brauchst. Oder füg einen Befehl wie <code>ssh -p 2222 deploy@ci.example.net</code> ein, und Astro Terminal übernimmt Benutzer, Host und Port.</p>
             </div>
         </div>
     </section>
@@ -115,7 +116,7 @@
         <div class="row">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s5.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen" src="../img/screens/reconnect.webp" alt="Der Tab deploy auf web-02 nach einem Verbindungsabbruch: Der letzte Bildschirm bleibt stehen, und eine Zeile unten zeigt Versuch 2 von 5 mit Retry now." width="1376" height="1032" loading="lazy" decoding="async">
+                <img class="screen" src="../img/screens/reconnect.webp?v=3" alt="Der Tab deploy auf api-1 nach einem Verbindungsabbruch: Der letzte Bildschirm eines Ansible-Laufs bleibt grau stehen, und eine Zeile unten zeigt Versuch 5 von 12, nächster Versuch in 3 s, tmux lässt deploy weiterlaufen, mit Retry now." width="2724" height="1992" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Ist es durch?</h3>
@@ -125,7 +126,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/sessions.webp" alt="Die Seitenleiste: Sessions infra, logs, htop, deploy, backup, scratch und psql, jeweils mit Server und Status, etwa attached, new output, reconnecting oder detached mit laufendem nvim." width="1240" height="930" loading="lazy" decoding="async">
+                <img class="screen tall" src="../img/screens/sessions.webp?v=3" alt="Die Seitenleiste: Server aufgeklappt mit ihren tmux-Sessions, etwa deploy offen auf api-1, nvim getrennt, logs mit neuer Ausgabe auf worker-1, eine Session work aus deinem eigenen tmux auf pg-primary und migrate beim Wiederverbinden auf staging." width="568" height="1288" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Am Laptop anfangen. Am iPad weitermachen.</h3>
@@ -137,45 +138,26 @@
 
     <section class="story" id="ai" aria-labelledby="ai-title">
         <header class="story-head reveal">
-            <p class="kicker">KI fragen</p>
+            <p class="kicker">KI fragen · Apple Intelligence</p>
             <h2 id="ai-title">Frag, was ein Fehler bedeutet.</h2>
-            <p>Markiere einen Fehler im Terminal und tippe auf „Ask“. Astro Terminal erklärt ihn direkt neben der Zeile. Du kannst nachfragen oder dir einen Befehl vorschlagen lassen.</p>
+            <p>Markiere einen Fehler im Terminal und tippe auf „Ask“. Apple Intelligence erklärt ihn direkt neben der Zeile, auf deinem iPad. Du kannst nachfragen oder dir einen Befehl vorschlagen lassen.</p>
         </header>
-        <div class="row">
-            <figure class="shot reveal">
-                <img class="space" src="../img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip wide" src="../img/screens/ai-select.webp" alt="Ein tar-Backup, das mit „No space left on device“ abgebrochen ist. Die Fehlerzeile ist markiert, darüber das Bearbeiten-Menü mit Copy, Paste und Ask." width="1476" height="360" loading="lazy" decoding="async">
-            </figure>
-            <div class="row-copy reveal">
-                <h3>Markieren. „Ask“ tippen.</h3>
-                <p>„Ask“ steht im Bearbeiten-Menü neben Kopieren und Einsetzen, und mit <kbd>⌘L</kbd> geht es per Tastatur.</p>
-            </div>
-        </div>
-        <div class="row flip">
+        <div class="row ask-live">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s5.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/ai.webp" alt="Ein Panel unter der Fehlerzeile: Die Platte mit /mnt/backups ist voll und ist vielleicht eine andere als der Rest des Systems, dazu der Befehl df -h /mnt/backups und Insert at prompt." width="1160" height="740" loading="lazy" decoding="async">
+                <img class="screen snip ask-still" src="../img/screens/ai.webp?v=2" alt="Unter der markierten Fehlerzeile erklärt ein Panel mit Pfeil, dass die Platte mit /mnt/backups voll ist und vielleicht eine andere als die des restlichen Systems. Es zeigt den Befehl df -h /mnt/backups und Insert at prompt." width="1244" height="790" loading="lazy" decoding="async">
             </figure>
-            <div class="row-copy reveal">
-                <h3>Vorschläge laufen nie von selbst.</h3>
-                <p>Tippe auf „Insert“, um einen vorgeschlagenen Befehl an den Prompt zu setzen. Lies ihn, ändere ihn oder lösch ihn. Er läuft erst, wenn du Return drückst.</p>
-            </div>
-        </div>
-        <div class="row">
-            <figure class="shot reveal">
-                <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/ai-danger.webp" alt="Auf die Frage, wie sich Platz schaffen lässt, schlägt das Panel rm -rf /mnt/backups/old in Rot vor, mit der Warnung, dass Dateien endgültig gelöscht werden, und Insert anyway." width="1112" height="740" loading="lazy" decoding="async">
-            </figure>
-            <div class="row-copy reveal">
-                <h3>Riskante Befehle werden markiert.</h3>
-                <p>Ein Vorschlag, der etwas löscht oder überschreibt, erscheint rot und mit Warnung, damit du ihn nicht aus Versehen ausführst.</p>
+            <div class="row-copy ask-steps reveal">
+                <div class="ask-step" data-step="0"><h3><button type="button">Markieren. „Ask“ tippen.</button></h3><p>„Ask“ steht im Bearbeiten-Menü neben Kopieren und Einsetzen, und mit <kbd>⌘L</kbd> geht es per Tastatur.</p></div>
+                <div class="ask-step" data-step="1"><h3><button type="button">Vorschläge laufen nie von selbst.</button></h3><p>Tippe auf „Insert“, um einen vorgeschlagenen Befehl an den Prompt zu setzen. Lies ihn, ändere ihn oder lösch ihn. Er läuft erst, wenn du Return drückst.</p></div>
+                <div class="ask-step" data-step="2"><h3><button type="button">Riskante Befehle werden markiert.</button></h3><p>Ein Vorschlag, der etwas löscht oder überschreibt, erscheint rot und mit Warnung, damit du ihn nicht aus Versehen ausführst.</p></div>
             </div>
         </div>
         <div class="aside reveal">
             <svg aria-hidden="true"><use href="#i-shield"></use></svg>
             <div>
                 <h3>Das Gespräch bleibt auf deinem iPad.</h3>
-                <p>Apples On-Device-Modell antwortet direkt auf dem iPad. Deine Frage und die Ausgabe verlassen es nicht. Kein API-Schlüssel, kein KI-Abo, und es funktioniert offline.</p>
+                <p>Apple Intelligence antwortet mit Apples On-Device-Modell direkt auf dem iPad. Deine Frage und die Ausgabe verlassen es nicht. Kein API-Schlüssel, kein KI-Abo, und es funktioniert offline.</p>
                 <p class="note">Erfordert ein iPad, das Apple Intelligence unterstützt, mit eingeschaltetem Apple Intelligence.</p>
             </div>
         </div>
@@ -189,18 +171,18 @@
         </header>
         <div class="feats-in">
             <div class="feat-list reveal">
-                <details name="feat" data-icon="i-terminal" open><summary><svg aria-hidden="true"><use href="#i-terminal"></use></svg>Esc, Ctrl und Tab griffbereit</summary><p>Die Tastenleiste legt Terminaltasten über die Bildschirmtastatur. Tippe Ctrl und dann C, um einen Befehl abzubrechen. Mit dem Pfeilfeld holst du den letzten zurück.</p></details>
-                <details name="feat" data-icon="i-window"><summary><svg aria-hidden="true"><use href="#i-window"></use></svg>Zwei Fenster nebeneinander</summary><p>Lass eine Konfiguration in einem Fenster offen und die Service-Logs im anderen. Ordne Tabs per Drag-and-drop oder verschieb eine tmux-Session in ein eigenes Fenster.</p></details>
-                <details name="feat" data-icon="i-search"><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Tastaturkürzel</summary><p><kbd>⌘T</kbd> sucht einen Server, <kbd>⌘K</kbd> öffnet die Befehlspalette, und <kbd>⌘1</kbd> bis <kbd>⌘9</kbd> wechseln die Tabs.</p></details>
-                <details name="feat" data-icon="i-arrow-up"><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Hochladen per Drag-and-drop</summary><p>Zieh eine Datei aus der Dateien-App aufs Terminal, um sie auf den Server hochzuladen. Prüf das Ziel und bestätige. Gibt es schon eine Datei mit dem Namen, ersetzt du sie oder behältst beide.</p></details>
-                <details name="feat" data-icon="i-folder"><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Server-Ordner in der Dateien-App</summary><p>Öffne einen gespeicherten Server in der Dateien-App. Durchsuche einen Ordner, bearbeite eine Datei in einer anderen App und sichere sie per SFTP zurück auf den Server.</p></details>
-                <details name="feat" data-icon="i-link"><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein iPad weiter und öffne den Dienst in Safari.</p></details>
-                <details name="feat" data-icon="i-server"><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
-                <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp" data-alt="Einstellungen, Darstellung: eine Live-Vorschau und die Terminal-Themes, Phosphor ist ausgewählt."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Schriften und Farben</summary><p>Wähle Schrift, Größe und Farbschema. Jede Änderung siehst du sofort an echter Terminalausgabe.</p></details>
+                <details name="feat" data-icon="i-terminal" data-img="../img/screens/keybar.webp?v=3" data-alt="Die Tastenleiste über der Bildschirmtastatur: esc, ctrl nach einem Tippen hervorgehoben, ⌥, tab, das Pfeilfeld und Symboltasten, rechts Tasten zum Anhängen einer Datei, zum Einfügen und zum Ausblenden der Tastatur." open><summary><svg aria-hidden="true"><use href="#i-terminal"></use></svg>Esc, Ctrl und Tab griffbereit</summary><p>Die Tastenleiste legt Terminaltasten über die Bildschirmtastatur. Tippe Ctrl und dann C, um einen Befehl abzubrechen. Mit dem Pfeilfeld holst du den letzten zurück.</p></details>
+                <details name="feat" data-icon="i-window" data-img="../img/screens/split.webp?v=4" data-alt="Zwei Fenster von Astro Terminal nebeneinander in Split View: links bearbeitet nvim die nginx-Konfiguration des Shops auf api-1, rechts laufen ein Konfigurationstest, ein Reload und das Access-Log des Shops."><summary><svg aria-hidden="true"><use href="#i-window"></use></svg>Zwei Fenster nebeneinander</summary><p>Lass eine Konfiguration in einem Fenster offen und die Service-Logs im anderen. Ordne Tabs per Drag-and-drop oder verschieb eine tmux-Session in ein eigenes Fenster.</p></details>
+                <details name="feat" data-icon="i-search" data-img="../img/screens/shortcuts.webp?v=3" data-alt="Hältst du ⌘ gedrückt, zeigt Astro Terminal seine Kurzbefehle, darunter New Session ⌘T, Search ⌘K, Add Server ⇧⌘N, Ask About Selection ⌘L, Toggle Sidebar ⌘\ und Tab 1 bis Tab 9 auf ⌘1 bis ⌘9."><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Tastaturkürzel</summary><p><kbd>⌘T</kbd> sucht einen Server, <kbd>⌘K</kbd> öffnet die Befehlspalette, und <kbd>⌘1</kbd> bis <kbd>⌘9</kbd> wechseln die Tabs.</p></details>
+                <details name="feat" data-icon="i-arrow-up" data-img="../img/screens/upload.webp?v=3" data-alt="Der Ordner infra aus iCloud Drive in der Dateien-App, inventory.ini ist ausgewählt, um sie auf einen Terminal-Tab zu ziehen."><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Hochladen per Drag-and-drop</summary><p>Zieh eine Datei aus der Dateien-App aufs Terminal, um sie auf den Server hochzuladen. Prüf das Ziel und bestätige. Gibt es schon eine Datei mit dem Namen, ersetzt du sie oder behältst beide.</p></details>
+                <details name="feat" data-icon="i-folder" data-img="../img/screens/files.webp" data-alt="Die Dateien-App mit einem Ort für jeden gespeicherten Server: api-1 ist im Ordner app geöffnet und zeigt config, deploy, public, scripts, src und tests sowie docker-compose.yml, Dockerfile und weitere Dateien."><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Server-Ordner in der Dateien-App</summary><p>Öffne einen gespeicherten Server in der Dateien-App. Durchsuche einen Ordner, bearbeite eine Datei in einer anderen App und sichere sie per SFTP zurück auf den Server.</p></details>
+                <details name="feat" data-icon="i-link" data-img="../img/screens/jump.webp?v=3" data-alt="worker-1 bearbeiten: Die Adresse admin@10.0.2.15 läuft über den Jump-Host ubuntu@bastion.example.net, und unter Details steht eine Port-Weiterleitung von lokalem Port 8080 auf localhost:8080, die auf dem iPad lauscht, solange ein Tab verbunden ist."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein iPad weiter und öffne den Dienst in Safari.</p></details>
+                <details name="feat" data-icon="i-server" data-img="../img/screens/windows.webp?v=4" data-alt="Die Seitenleiste mit einem Windows-Host, staging-win, in Azure shop-staging neben den Linux-Maschinen, und sein Tab mit einer PowerShell-Eingabe, die die laufenden IIS-Dienste und die Dateien in C:\inetpub\wwwroot zeigt."><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
+                <details name="feat" data-icon="i-textformat" data-img="../img/screens/themes.webp?v=3" data-alt="Einstellungen, Darstellung: eine Live-Vorschau von Terminal-Ausgabe in IBM Plex Mono mit 14 pt und die zwölf Terminal-Themes, Plain ist ausgewählt."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Schriften und Farben</summary><p>Wähle Schrift, Größe und Farbschema. Jede Änderung siehst du sofort an echter Terminalausgabe.</p></details>
             </div>
-            <figure class="shot feat-shot no-img reveal">
+            <figure class="shot feat-shot reveal">
                 <img class="space" src="../img/space/hero.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen" src="../img/screens/themes.webp" alt="" width="1376" height="1032" loading="lazy" decoding="async">
+                <img class="screen" src="../img/screens/keybar.webp?v=3" alt="Die Tastenleiste über der Bildschirmtastatur: esc, ctrl nach einem Tippen hervorgehoben, ⌥, tab, das Pfeilfeld und Symboltasten, rechts Tasten zum Anhängen einer Datei, zum Einfügen und zum Ausblenden der Tastatur." width="2752" height="896" loading="lazy" decoding="async">
                 <svg class="glyph" aria-hidden="true"><use href="#i-terminal"></use></svg>
             </figure>
         </div>
@@ -216,6 +198,16 @@
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel, die auf dem iPad bleiben</h3><p>Erzeuge einen P-256-Schlüssel in der Secure Enclave, und der private Schlüssel verlässt dieses iPad nie. Du kannst auch Ed25519- oder ECDSA-Schlüssel importieren.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-cloud"></use></svg><h3>Sync nach deiner Wahl</h3><p>Schlüssel bleiben standardmäßig auf dem iPad. Schalte den iCloud-Schlüsselbund für die ein, die du auf deinen anderen Geräten willst. Secure-Enclave-Schlüssel verlassen nie das iPad, auf dem sie entstanden sind.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-lock"></use></svg><h3>Eine direkte Verbindung</h3><p>Dein iPad spricht direkt mit deinen Servern und Cloud-Anbietern. Nichts läuft über einen Astro-Terminal-Server, und über dich wird nichts gesammelt.</p></div>
+        </div>
+        <div class="sec-shots">
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s5.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/hostkey.webp" alt="Der Host-Schlüssel von gitlab hat sich geändert: Astro Terminal hat vor der Anmeldung angehalten und zeigt den gespeicherten und den neuen SHA256-Fingerabdruck sowie den Befehl, mit dem du den Schlüssel an der Konsole des Servers prüfst." width="1520" height="1040" loading="lazy" decoding="async">
+            </figure>
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/keys.webp" alt="Einstellungen, Sicherheit, Schlüssel: ein auf diesem iPad erzeugter Secure-Enclave-Schlüssel (P-256), der es nicht verlassen kann, und ein importierter Ed25519-Schlüssel mit eingeschalteter Synchronisierung über den iCloud-Schlüsselbund." width="1488" height="1400" loading="lazy" decoding="async">
+            </figure>
         </div>
     </section>
 
@@ -243,6 +235,7 @@
             <a href="support.html">Support</a>
             <a href="privacy.html">Datenschutz</a>
             <a href="./#security">Sicherheit</a>
+            <a href="compare.html">Vergleich</a>
             <a href="developer.html">Entwickler</a>
         </nav>
     </div>
@@ -252,7 +245,8 @@
     </div>
 </footer>
 
-<script src="../hero-live.js?v=4" defer></script>
+<script src="../hero-live.js?v=7" defer></script>
+<script src="ask-live.js?v=2" defer></script>
 <script src="../site.js?v=4" defer></script>
 </body>
 </html>

@@ -3,6 +3,8 @@
 /* Geist (headings) and Geist Mono (body), by Vercel, SIL Open Font License 1.1: fonts/OFL-Geist.txt */
 @font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
     --bg: #ffffff;
@@ -99,6 +101,8 @@ h1, h2, h3, p { margin: 0; }
     display: grid;
     place-items: center;
     isolation: isolate;
+    grid-template-rows: 100%;
+    grid-template-columns: 100%;
 }
 .shot .space { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .shot .screen {
@@ -326,12 +330,16 @@ html.black { --row: #111113; }
 .feat-list details[open] summary svg { color: var(--text); }
 .feat-list details p { padding: 0 18px 18px 48px; margin-top: -4px; color: var(--text-2); font-size: 14px; line-height: 1.6; }
 .feat-shot { position: sticky; top: 96px; }
+.feat-shot .screen { width: auto; max-width: 90%; max-height: 88%; }
+.shot .screen.tall { width: auto; height: 90%; border-radius: 14px; }
 .feat-shot .glyph { display: none; width: 96px; height: 96px; color: #fff; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6)); }
 .feat-shot.no-img .glyph { display: block; }
 .feat-shot.no-img .screen { display: none; }
 
 .sec-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
 .sec-list .pl h3 { font-size: 18px; }
+.sec-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+.sec-shots .screen.snip.wide { width: auto; max-width: 90%; max-height: 86%; }
 
 .cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding-bottom: 150px; }
 .cta-card { border-radius: 0; background: var(--row); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
@@ -350,6 +358,7 @@ html.black { --row: #111113; }
     .feats-in { grid-template-columns: 1fr; }
     .feat-shot { position: relative; top: 0; order: -1; }
     .sec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+    .sec-shots { grid-template-columns: 1fr; margin-top: 48px; }
     .cta-card { padding: 40px 28px; }
 }
 @media (max-width: 560px) {
@@ -467,12 +476,16 @@ h1, h2, h3 { text-wrap: balance; }
 .lv-foot { position: absolute; left: 22px; right: 22px; bottom: 18px; height: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #8a8a8a; }
 .lv-foot > span:not(.lv-ic) { color: #6b6b6b; }
 .lv-foot .lv-r { margin-left: auto; margin-right: 10px; }
-.lv-card { position: absolute; left: 287px; top: 28px; width: 1082px; height: 996px; border-radius: 16px; background: #000; overflow: hidden; }
+.lv-card { position: absolute; left: 287px; top: 28px; width: 1082px; height: 996px; border-radius: 16px; background: var(--tb, #000); overflow: hidden; }
 .lv-tabs { height: 48px; display: flex; align-items: center; gap: 4px; padding: 0 10px; background: #060606; border-bottom: 1px solid #161616; }
 .lv-tab { height: 32px; display: flex; transition: background 0.2s; align-items: center; gap: 7px; padding: 0 12px; border-radius: 16px; font-size: 15px; color: #9a9a9a; white-space: nowrap; }
 .lv-tab .lv-os { display: inline-flex; width: 15px; height: 15px; color: #bdbdbd; }
 .lv-tab b { font-weight: 600; color: #d6d6d6; }
 .lv-tab > span:not(.lv-os):not(.lv-ic) { font-size: 14px; color: #6b6b6b; }
+/* name and server share one baseline */
+.lv-tab { align-items: baseline; }
+.lv-tab b, .lv-tab > span:not(.lv-os):not(.lv-ic) { line-height: 32px; }
+.lv-tab .lv-os, .lv-tab .lv-ic { align-self: center; }
 .lv-x { display: none; width: 14px; height: 14px; }
 .lv-tab.on { background: #212121; }
 .lv-tab.on b { color: #fff; }
@@ -481,10 +494,10 @@ h1, h2, h3 { text-wrap: balance; }
 .lv-conn { margin-left: auto; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 16px; background: #141415; font-size: 14px; color: #8a8a8a; }
 .lv-conn .lv-ic { width: 15px; height: 15px; color: #d6d6d6; }
 .lv-conn b { font-weight: 500; color: #f5f5f5; }
-.lv-term { position: absolute; left: 15px; right: 15px; top: 60px; bottom: 10px; font-size: 14px; line-height: 18px; color: #28fe14; white-space: pre; overflow: hidden; }
-.t-dg { color: #1f8f12; } .t-w { color: #bfbfbf; } .t-W { color: #fff; font-weight: 600; } .t-y { color: #cdcd00; } .t-c { color: #00cdcd; }
-.t-g { color: #28fe14; } .t-r { color: #ff5f56; } .t-b { font-weight: 700; }
-.t-head { background: #28fe14; color: #000; } .t-sel, .t-key { background: #00cdcd; color: #000; }
+.lv-term { position: absolute; left: 15px; right: 15px; top: 60px; bottom: 10px; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 14px; line-height: 18px; color: var(--tf); white-space: pre; overflow: hidden; }
+.t-dg { color: var(--t8); } .t-w { color: var(--t7); } .t-W { color: var(--t15); font-weight: 700; } .t-y { color: var(--t3); } .t-c { color: var(--t6); }
+.t-g { color: var(--t2); } .t-r { color: var(--t1); } .t-b { font-weight: 700; }
+.t-head { background: var(--t2); color: var(--t0); } .t-sel, .t-key { background: var(--t6); color: var(--t0); }
 .lv-side { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s; }
 .lv-card { transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .lv-app.full .lv-side { transform: translateX(-290px); opacity: 0; }
@@ -499,7 +512,243 @@ h1, h2, h3 { text-wrap: balance; }
 .lv-touch { position: absolute; left: 0; top: 0; z-index: 5; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, 0.26); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 4px 16px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; }
 .lv-touch.on { animation: lv-touch 0.65s ease-out forwards; }
 @keyframes lv-touch { 0% { opacity: 0; transform: scale(0.6); } 18% { opacity: 1; transform: scale(1); } 55% { opacity: 1; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.2); } }
-.t-G { color: #5ffa68; }
-.t-cur { background: #38fe27; }
+.t-G { color: var(--t10); }
+.t-cur { background: var(--tc); }
 .t-cur.blink { animation: lv-blink 1.06s steps(1) infinite; }
 @keyframes lv-blink { 50% { background: transparent; } }
+
+/* ---------- compare page ---------- */
+
+/* ---------- compare.html: Astro Terminal next to the other iPad SSH apps (15 Dec 2026) ---------- */
+/* Our column is a lighter band of tone, top to bottom; the others stay on the page. No outlines. */
+:root { --us: #ececee; }
+html.black { --us: #18181b; }
+
+.cmp-hero { max-width: 900px; margin: 0 auto; padding: 96px 24px 0; text-align: center; }
+.cmp-hero h1 { margin-top: 14px; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.08; font-weight: 650; letter-spacing: -0.028em; }
+.cmp-hero .sub { max-width: 660px; margin: 22px auto 0; text-wrap: pretty; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.65; color: var(--text-2); }
+.cmp-sec { max-width: var(--wide); margin: 0 auto; padding: 130px 24px 0; }
+
+/* "Only here": a solid pill, the inverse of the page */
+.only { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--text); color: var(--bg); font: 600 11.5px/1 var(--sans); letter-spacing: 0; white-space: nowrap; }
+
+/* the four that only Astro Terminal has together */
+.cmp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.cmp-tile { display: flex; flex-direction: column; padding: 24px 22px 26px; border-radius: 18px; background: var(--row); }
+.cmp-tile-top { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
+.cmp-tile-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-tile h3 { margin-top: 20px; font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.012em; }
+.cmp-tile p { margin-top: 10px; color: var(--text-2); font-size: 14px; line-height: 1.6; }
+.cmp-tile .vs { margin-top: auto; padding-top: 22px; color: var(--text-3); font-size: 13px; line-height: 1.55; }
+.cmp-tile .vs b { display: block; margin-bottom: 4px; font: 600 12.5px/1.3 var(--sans); color: var(--text-2); }
+
+/* the key above the table */
+.cmp-key { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 36px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-2); }
+.cmp-key li { display: inline-flex; align-items: center; gap: 9px; }
+.cmp-hint { display: none; margin-top: 14px; font-size: 13px; color: var(--text-3); }
+
+/* the table: sticky header under the bar; on smaller screens it scrolls inside its own box, with the feature and our column pinned */
+.cmp-scroll { margin-top: 24px; }
+.cmp-scroll:focus-visible { outline-offset: 6px; }
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.cmp-table col.c-f { width: 25%; }
+.cmp-table th, .cmp-table td { padding: 13px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: middle; }
+.cmp-table thead th { position: sticky; top: 60px; z-index: 3; padding: 22px 8px 14px; background: var(--bg); border-bottom-color: rgba(255, 255, 255, 0.1); text-align: center; vertical-align: bottom; font: 600 14px/1.25 var(--sans); color: var(--text-2); }
+.cmp-table thead th.us { border-radius: 16px 16px 0 0; color: var(--text); font-size: 15px; }
+.cmp-table thead th.us img { display: block; width: 30px; height: 30px; margin: 0 auto 10px; border-radius: 22.37%; }
+.cmp-table .us { background: var(--us); }
+.cmp-table tbody:last-child tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody:last-child tr:last-child .us { border-radius: 0 0 16px 16px; padding-bottom: 20px; }
+.cmp-table tbody th { padding-left: 0; text-align: left; font: 500 14.5px/1.4 var(--sans); color: var(--text); }
+.cmp-table tbody th small { display: block; font: 400 12px/1.4 var(--mono); color: var(--text-3); }
+.cmp-table tbody th .only { height: 20px; margin-left: 6px; font-size: 11px; vertical-align: 1px; }
+.cmp-table tr.grp > * { padding-top: 44px; padding-bottom: 12px; border-bottom-color: rgba(255, 255, 255, 0.1); }
+.cmp-table tbody:first-of-type tr.grp > * { padding-top: 24px; }
+.cmp-table tr.grp th { font: 600 16px/1.3 var(--sans); letter-spacing: -0.01em; color: var(--text); }
+.cmp-table tbody tr:not(.grp):hover > * { background-image: linear-gradient(rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.035)); }
+.cmp-table td { text-align: center; font-size: 13px; }
+.cmp-table td small { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.35; color: var(--text-3); }
+.cmp-table td.us small { color: var(--text-2); }
+.cmp-table .tx { display: block; font: 500 13px/1.4 var(--mono); color: var(--text-2); }
+.cmp-table .us .tx { font-size: 15px; font-weight: 600; color: var(--text); }
+
+/* the marks: yes is a check (ours a solid disc), no a dash, partly a half-filled circle, couldn't confirm a quiet ? */
+.mk { display: inline-grid; place-items: center; vertical-align: middle; color: var(--text-2); }
+.mk-y svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.us .mk-y { width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg); }
+.us .mk-y svg { width: 15px; height: 15px; stroke-width: 2.6; }
+.mk-n { width: 12px; height: 2px; border-radius: 2px; background: var(--text-3); opacity: 0.7; }
+.mk-p { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px currentColor; }
+.us .mk-p { color: var(--text); }
+.mk-q { font: 500 14px/1 var(--mono); color: var(--text-3); }
+.cmp-key .mk { width: 18px; }
+
+/* yearly price: one bar each, ours free and on the band */
+.cmp-bars { max-width: 900px; margin: 44px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.cmp-bars li { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; gap: 20px; min-height: 58px; padding: 10px 18px; border-radius: 14px; }
+.cmp-bars li.us { background: var(--us); }
+.cmp-bars .nm { font: 600 15px/1.3 var(--sans); color: var(--text-2); }
+.cmp-bars .nm small { display: block; margin-top: 3px; font: 400 12px/1.35 var(--mono); color: var(--text-3); }
+.cmp-bars .us .nm { color: var(--text); }
+.cmp-bars .us .nm small { color: var(--text-2); }
+.cmp-bars .trk { display: flex; align-items: center; gap: 14px; }
+.cmp-bars .fill { flex: none; width: calc(var(--v) * 78%); height: 10px; border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, 0.28); }
+.cmp-bars .val { font: 500 14px/1 var(--mono); color: var(--text-2); white-space: nowrap; }
+.cmp-bars .us .val { font-size: 16px; font-weight: 600; color: var(--text); }
+.cmp-sec > .note { max-width: 640px; }
+
+.cmp-fair .aside { margin-top: 0; }
+.cmp-fair .aside p a { color: var(--text); }
+
+@media (max-width: 960px) {
+    .cmp-hero { padding: 72px 20px 0; }
+    .cmp-sec { padding: 88px 20px 0; }
+    .cmp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cmp-hint { display: block; }
+    .cmp-scroll { --c1: 160px; --cw: 94px; margin: 16px -20px 0; overflow: auto; max-height: calc(100vh - 96px); max-height: calc(100svh - 96px); overscroll-behavior-x: contain; }
+    .cmp-table { width: calc(var(--c1) + 7 * var(--cw)); }
+    .cmp-table col.c-f { width: var(--c1); }
+    .cmp-table col.c-a { width: var(--cw); }
+    .cmp-table thead th { top: 0; }
+    .cmp-table th:first-child { position: sticky; left: 0; z-index: 2; padding-left: 20px; background: var(--bg); }
+    .cmp-table .us { position: sticky; left: var(--c1); z-index: 2; box-shadow: 12px 0 16px -12px rgba(0, 0, 0, 0.95); }
+    .cmp-table thead th:first-child, .cmp-table thead th.us { z-index: 4; }
+    .cmp-table td:last-child { padding-right: 20px; }
+    .cmp-bars li { grid-template-columns: 170px minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+    .cmp-hero { padding-top: 56px; }
+    .cmp-tiles { grid-template-columns: 1fr; }
+    .cmp-scroll { --c1: 132px; --cw: 92px; }
+    .cmp-table th, .cmp-table td { padding: 12px 6px; }
+    .cmp-table thead th { font-size: 12.5px; }
+    .cmp-table thead th.us { font-size: 13px; }
+    .cmp-table tbody th { padding-left: 16px; font-size: 13.5px; }
+    .cmp-table th:first-child { padding-left: 16px; }
+    .cmp-table tr.grp th { font-size: 15px; }
+    .cmp-table .us .tx { font-size: 14px; }
+    .cmp-bars li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 14px; }
+}
+
+/* ---------- Ask AI, live (ask-live.js): one terminal card and three captions that follow it ---------- */
+
+/* The captions. Once the script runs (.al-live), the one playing is full white and the others are dimmed;
+   a click jumps to that part. Without the script they read as plain copy. */
+.ask-steps { display: flex; flex-direction: column; gap: 4px; }
+.ask-step { position: relative; display: block; width: 100%; margin: 0; padding: 16px 0 22px; border: 0; background: none; color: inherit; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+.ask-steps .ask-step h3 { font-size: clamp(20px, 1.9vw, 24px); transition: color 0.35s var(--ease); }
+.ask-steps .ask-step p { margin-top: 8px; transition: color 0.35s var(--ease); }
+.ask-step h3 button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: inherit; }
+.al-live .ask-step { cursor: pointer; }
+.al-live .ask-step h3, .al-live .ask-step p { color: var(--text-3); }
+.al-live .ask-step:not(.on):hover h3 { color: var(--text-2); }
+.al-live .ask-step.on h3 { color: var(--text); }
+.al-live .ask-step.on p { color: var(--text-2); }
+.ask-step:focus-visible, .ask-step h3 button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 4px; border-radius: 6px; }
+html:not(.black) .ask-step:focus-visible, html:not(.black) .ask-step h3 button:focus-visible { outline-color: rgba(0, 0, 0, 0.5); }
+/* The part's progress: a thin line under the caption that's playing. */
+@media (max-width: 960px) { .ask-steps { gap: 0; } .ask-step { padding: 12px 0 18px; } }
+
+/* The figure: the card replaces the still (kept for screen readers). */
+.ask-live .shot.al-on .ask-still { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.al-box { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 8px 22px rgba(0, 0, 0, 0.5); }
+
+/* The card, drawn at 760 x 664 pt and scaled. Dark app colours, the Plain theme, IBM Plex Mono. */
+.al-card { position: absolute; left: 0; top: 0; width: 760px; height: 664px; transform-origin: 0 0; background: #000; color: #f5f5f5; text-align: left;
+    font: 400 15px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+.al-card, .al-card * { box-sizing: border-box; }
+.al-ic { display: inline-flex; flex: none; width: 18px; height: 18px; color: #8a8a8a; }
+.al-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.al-ic svg.fill { fill: currentColor; stroke: none; }
+.al-tabs { position: relative; height: 48px; display: flex; align-items: center; gap: 4px; padding: 0 10px; background: #060606; border-bottom: 1px solid #161616; }
+.al-show { width: 20px; height: 20px; margin-right: 8px; color: #bdbdbd; }
+.al-tab { height: 32px; display: flex; align-items: center; gap: 7px; padding: 0 12px; border-radius: 16px; font-size: 15px; color: #9a9a9a; white-space: nowrap; }
+.al-tab .al-os { display: inline-flex; width: 15px; height: 15px; color: #bdbdbd; }
+.al-tab .al-os svg { width: 100%; height: 100%; fill: currentColor; }
+.al-tab b { font-weight: 600; color: #d6d6d6; }
+.al-tab > span:not(.al-os):not(.al-ic) { font-size: 14px; color: #6b6b6b; }
+/* name and server share one baseline */
+.al-tab { align-items: baseline; }
+.al-tab b, .al-tab > span:not(.al-os):not(.al-ic) { line-height: 32px; }
+.al-tab .al-os, .al-tab .al-ic { align-self: center; }
+.al-tab.on { background: #212121; }
+.al-tab.on b { color: #fff; }
+.al-x { width: 14px; height: 14px; }
+.al-add { width: 18px; height: 18px; margin-left: 8px; color: #bdbdbd; }
+.al-conn { margin-left: auto; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 16px; background: #141415; font-size: 14px; color: #8a8a8a; }
+.al-conn .al-ic { width: 15px; height: 15px; color: #d6d6d6; }
+.al-conn b { font-weight: 500; color: #f5f5f5; }
+.al-stage { position: absolute; inset: 0; pointer-events: none; }
+
+/* The terminal: Plain (docs/design/themes.json), 14 pt Plex Mono on 18 pt rows. */
+.al-term { position: absolute; left: 15px; right: 15px; top: 60px; height: 576px; overflow: hidden; white-space: pre; color: #e5e5e5; font: 400 14px/18px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0; }
+.al-term .t-dg { color: #767676; } .al-term .t-w { color: #bfbfbf; } .al-term .t-y { color: #cdcd00; }
+.al-sel { background: #e5e5e5; color: #000; }
+.al-cur { background: #e5e5e5; }
+.al-cur.hollow { background: none; box-shadow: inset 0 0 0 1.2px #e5e5e5; }
+.al-cur.blink { animation: al-blink 1.06s steps(1) infinite; }
+@keyframes al-blink { 50% { background: transparent; } }
+
+/* Ask's band: the theme's cursor colour at 20 %, with a 3 pt edge. */
+.al-band { position: absolute; left: 0; width: 760px; display: none; background: rgba(229, 229, 229, 0.2); box-shadow: inset 3px 0 0 #e5e5e5; }
+
+/* The system edit menu (a plain iPadOS dark one). */
+.al-menu { position: absolute; display: none; height: 42px; align-items: center; padding: 0 4px; border-radius: 21px; background: rgba(44, 44, 47, 0.9); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.4); font-size: 15px; color: #fff; white-space: nowrap; transform-origin: 50% 100%; }
+.al-menu > span { height: 34px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-radius: 17px; }
+.al-menu > span.press { background: rgba(255, 255, 255, 0.16); }
+.al-menu > span.al-more { padding: 0 11px; }
+.al-menu > i { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.13); }
+.al-menu svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.al-menu .al-more svg { width: 13px; height: 13px; }
+
+/* The Ask panel (AskPopover.swift): solid #161618, 14 pt corners, an 18 x 8 arrow at the band. */
+.al-ask { position: absolute; left: 12px; width: 420px; display: none; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55)); font-size: 13.5px; line-height: 1.3; letter-spacing: -0.005em; transform-origin: 28px 100%; }
+.al-ask.below { transform-origin: 28px 0; }
+.al-arrow { display: none; width: 18px; height: 8px; margin-left: 19px; }
+.al-arrow svg { display: block; width: 18px; height: 8px; fill: #161618; }
+.al-arrow.down svg { transform: rotate(180deg); }
+.al-ask.below .al-arrow.up, .al-ask:not(.below) .al-arrow.down { display: block; }
+.al-body { background: #161618; border-radius: 14px; padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.al-hdr { min-height: 28px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(245, 245, 245, 0.68); }
+.al-hdr > .al-ic { width: 14px; height: 14px; color: inherit; }
+.al-close { margin-left: auto; width: 28px; height: 28px; display: grid; place-items: center; }
+.al-close .al-ic { width: 12px; height: 12px; color: rgba(245, 245, 245, 0.68); }
+.al-quote { padding: 7px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); white-space: pre; overflow: hidden; font: 400 12px/1.3 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0; color: #f5f5f5; }
+.al-chips, .al-ins { min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.al-ins { gap: 10px; }
+.al-ins > span, .al-writing > span { font-size: 12px; color: rgba(245, 245, 245, 0.68); }
+.al-chip { height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(255, 255, 255, 0.08); color: #f5f5f5; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.al-chip .al-ic { width: 15px; height: 15px; color: inherit; }
+.al-chip.press { background: rgba(255, 255, 255, 0.18); }
+.al-chip.primary { background: #fff; color: #0a0a0a; }
+.al-chip.primary.press { background: #d4d4d4; }
+.al-writing { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+.al-writing .al-chip .al-ic { width: 12px; height: 12px; }
+.al-q { align-self: flex-start; height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(255, 255, 255, 0.07); font-size: 12px; color: rgba(245, 245, 245, 0.68); display: flex; align-items: center; }
+.al-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(245, 245, 245, 0.2); border-top-color: rgba(245, 245, 245, 0.68); animation: al-spin 0.8s linear infinite; }
+@keyframes al-spin { to { transform: rotate(360deg); } }
+.al-p code { font: 12.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; }
+.al-cmd { min-height: 40px; padding: 5px 6px 5px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; gap: 8px; }
+.al-cmd code { flex: 1; font: 12.5px/1.3 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0; color: #f5f5f5; }
+.al-dollar { width: 12px; text-align: center; font-size: 11px; font-weight: 600; color: rgba(245, 245, 245, 0.56); }
+.al-cp { width: 30px; height: 30px; padding: 8px; color: rgba(245, 245, 245, 0.68); }
+.al-w { width: 12px; height: 12px; }
+.al-cmd.bad { background: rgba(255, 95, 86, 0.14); }
+.al-cmd.bad code, .al-cmd.bad .al-w { color: #ff5f56; }
+.al-warn { font-size: 12.5px; color: #ff5f56; }
+.al-field { height: 40px; padding: 0 4px 0 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; }
+.al-field > span { flex: 1; display: flex; align-items: center; color: #f5f5f5; white-space: nowrap; }
+.al-field em { font-style: normal; color: rgba(245, 245, 245, 0.36); }
+.al-caret { display: inline-block; width: 2px; height: 17px; margin: 0 1px; border-radius: 1px; background: #f5f5f5; }
+.al-caret.blink { animation: al-caret 1s steps(1) infinite; }
+@keyframes al-caret { 50% { opacity: 0; } }
+.al-send { width: 32px; height: 32px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); display: grid; place-items: center; color: rgba(245, 245, 245, 0.56); }
+.al-send.on { color: #f5f5f5; }
+.al-send.press { background: rgba(255, 255, 255, 0.18); }
+.al-send .al-ic { width: 13px; height: 13px; color: inherit; }
+.al-dev { font-size: 11.5px; color: rgba(245, 245, 245, 0.68); }
+
+/* A finger: a soft circle where it lands (the hero's touch). */
+.al-touch { position: absolute; left: 0; top: 0; display: none; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, 0.26);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 4px 16px rgba(0, 0, 0, 0.45); }

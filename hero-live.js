@@ -117,6 +117,13 @@
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe(live);
     else window.addEventListener("resize", fit);
 
+    // The terminal's colours: Plain, the app's default theme (docs/design/themes.json).
+    const PLAIN = {"bg":"#000000","fg":"#e5e5e5","cursor":"#e5e5e5","ansi":["#000000","#ff5f56","#28fe14","#cdcd00","#3b78ff","#cd00cd","#00cdcd","#bfbfbf","#767676","#ff6e67","#5ffa68","#fffc67","#6871ff","#ff77ff","#60fdff","#ffffff"]};
+    live.style.setProperty("--tb", PLAIN.bg);
+    live.style.setProperty("--tf", PLAIN.fg);
+    live.style.setProperty("--tc", PLAIN.cursor);
+    PLAIN.ansi.forEach((c, i) => live.style.setProperty(`--t${i}`, c));
+
     // ---------- screen state ----------
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const span = (cls, s) => (cls ? `<span class="${cls}">${esc(s)}</span>` : esc(s));
@@ -189,10 +196,10 @@
     const stars = (head) => span("t-b", `${head} ${"*".repeat(Math.max(3, W - head.length - 1))}`);
     const recap = (host, ok, changed) => {
         const cells = [["ok", ok], ["changed", changed], ["unreachable", 0], ["failed", 0], ["skipped", 0], ["rescued", 0], ["ignored", 0]]
-            .map(([k, v]) => (k === "changed" && v > 0 ? span("t-y", `${k}=${v}`) : `${k}=${v}`) + "    ").join("");
-        return span(changed ? "t-y" : "", host.padEnd(27)) + ": " + cells;
+            .map(([k, v]) => (k === "ok" ? span("t-g", `${k}=${v}`) : k === "changed" && v > 0 ? span("t-y", `${k}=${v}`) : `${k}=${v}`) + "    ").join("");
+        return span(changed ? "t-y" : "t-g", host.padEnd(27)) + ": " + cells;
     };
-    const ok = (h) => `ok: [${h}]`;
+    const ok = (h) => span("t-g", `ok: [${h}]`);
     const ch = (h) => span("t-y", `changed: [${h}]`);
     const ansible = [
         [300, ""], [250, stars("PLAY [API servers]")], [120, ""], [200, stars("TASK [Gathering Facts]")],
