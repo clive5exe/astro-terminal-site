@@ -113,3 +113,34 @@
     });
     document.querySelector(".bar").after(hint);
 })();
+
+// Now and then a shooting star crosses the dark lower right, below the band of light, behind the app icon (download block).
+// Only while that block is on screen and the tab is visible; never with reduced motion.
+(() => {
+    const shot = document.querySelector(".cta-shot");
+    if (!shot || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    const later = (min, span) => { clearTimeout(timer); timer = setTimeout(fly, min + Math.random() * span); };
+    function fly() {
+        if (!document.hidden) {
+            const w = shot.clientWidth, h = shot.clientHeight;
+            const star = document.createElement("i");
+            star.className = "star-fly";
+            star.setAttribute("aria-hidden", "true");
+            const tail = Math.max(90, Math.round(w * 0.18));
+            // the head (right end) starts at the chosen point; the tail trails behind it
+            star.style.left = `${(0.52 + Math.random() * 0.2) * w - tail}px`;
+            star.style.top = `${(0.6 + Math.random() * 0.16) * h}px`;
+            star.style.setProperty("--a", `${14 + Math.random() * 14}deg`);
+            star.style.setProperty("--d", `${(0.2 + Math.random() * 0.08) * w}px`);
+            star.style.setProperty("--l", `${tail}px`);
+            shot.querySelector(".space").after(star);
+            star.addEventListener("animationend", () => star.remove());
+        }
+        later(6000, 9000);
+    }
+    new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) later(1200, 2400);
+        else clearTimeout(timer);
+    }, { threshold: 0.3 }).observe(shot);
+})();
