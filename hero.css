@@ -347,3 +347,29 @@
     .hb .hb-app { background: #0a0a0a; }
 }
 .hb .hb-side .hb-list { top: 58px; }
+
+/* Liquid Glass, take 2 (owner: "it just doesn't look like glass"): lighter body with a sheen from the
+   top, a bright rim that catches light at the top left and fades round the edge, a soft inner glow,
+   and more colour behind so the bend shows. */
+.hb .hb-app { background:
+    radial-gradient(70% 55% at 4% 8%, rgba(64, 132, 255, 0.85), transparent 62%),
+    radial-gradient(60% 50% at 2% 70%, rgba(20, 190, 170, 0.7), transparent 60%),
+    radial-gradient(50% 40% at 18% 100%, rgba(255, 150, 60, 0.55), transparent 65%),
+    #07080c; }
+.hb .hb-side, .hb .hb-pop, .hb .ask, .hb .hb-menu, .hb .hb-line, .hb .pal, .hb .mdl {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.03) 100%), rgba(30, 32, 38, 0.38);
+    -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.08); backdrop-filter: blur(22px) saturate(1.9) brightness(1.08);
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 24px 60px rgba(0, 0, 0, 0.5); }
+.hb .hb-pop, .hb .ask, .hb .hb-menu, .hb .hb-line, .hb .pal, .hb .mdl { background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.04) 100%), rgba(28, 30, 36, 0.55); }
+.hb .hb-side::after, .hb .hb-pop::after, .hb .ask::after, .hb .hb-menu::after, .hb .hb-line::after, .hb .pal::after, .hb .mdl::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none; z-index: 2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.18) 22%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.14) 80%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.hb .hb-pop::before, .hb .hb-menu::before { background: rgba(70, 72, 80, 0.7); }
+.hb .hb-tab.on, .hb .hb-search, .hb .hb-pop .bt span, .hb .ask .pill, .hb .hb-line .bt:not(:empty) {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07)); box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), inset 0 -0.5px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.25); }
+.hb .hb-pop .bt span.x { background: linear-gradient(180deg, rgba(255, 110, 100, 0.3), rgba(255, 95, 86, 0.14)); }
+@media (prefers-reduced-transparency: reduce) {
+    .hb .hb-side, .hb .hb-pop, .hb .ask, .hb .hb-menu, .hb .hb-line, .hb .pal, .hb .mdl { background: #1c1c1e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .hb .hb-side::after, .hb .hb-pop::after, .hb .ask::after, .hb .hb-menu::after, .hb .hb-line::after, .hb .pal::after, .hb .mdl::after { display: none; }
+}
