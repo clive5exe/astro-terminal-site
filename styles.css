@@ -818,7 +818,7 @@ html:not(.black) .ask-step:focus-visible, html:not(.black) .ask-step h3 button:f
 .tier li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.4; color: var(--text-2); white-space: nowrap; }
 .tier li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 2px; background: var(--text-3); transform: translateY(-2px); }
 .tier-pro li::before { background: var(--text); }
-.tiers-price { margin-top: 40px; font-size: 18px; line-height: 1.55; color: var(--text-2); }
+.tiers-price { margin-top: 40px; font-size: 18px; line-height: 1.55; color: var(--text-2); text-wrap: balance; }
 .tiers-price p { margin: 0; }
 .tiers-price b { font-weight: 600; color: var(--text); }
 .pricing > .note { max-width: 760px; margin-top: 10px; }
