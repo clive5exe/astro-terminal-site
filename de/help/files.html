@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dateien · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Dateien. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Die Dateien eines Servers in der App oder in der Dateien-App durchsuchen, in anderen Apps bearbeiten und per Drag-and-drop hochladen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/files.html">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/files.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/files.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/files.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/files.html" hreflang="en" lang="en">EN</a><a href="files.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html" aria-current="page">Dateien</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Sessions &amp; Terminal</p>
+        <h1>Dateien</h1>
+        <p class="lede">Manchmal ändert man eine Konfiguration am schnellsten, ohne überhaupt ein Terminal zu öffnen.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#browse">Einen Server durchsuchen</a></li>
+            <li><a href="#files-app">In der Dateien-App</a></li>
+            <li><a href="#upload">Hochladen per Drag-and-drop</a></li>
+            <li><a href="#how">Wie Dateien reisen</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Dateien</h2>
+        <section id="browse" aria-labelledby="browse-h">
+            <h2 id="browse-h">Einen Server durchsuchen</h2>
+            <p>Drück <kbd>⇧⌘F</kbd> oder wähl <b>Browse files…</b> im Menü eines Servers in der Seitenleiste. Du kannst hochladen, herunterladen, umbenennen, einen Pfad kopieren und löschen, mit Vorschau für Text und Bilder. Gelöscht ist gelöscht: Auf einem Server gibt es keinen Papierkorb.</p>
+        </section>
+        <section id="files-app" aria-labelledby="files-app-h">
+            <h2 id="files-app-h">In der Dateien-App</h2>
+            <p>Jeder gespeicherte Server erscheint auch als Ort in der Dateien-App. Öffne eine Datei in einer anderen App, bearbeite sie, und sie wird auf dem Server gesichert.</p>
+            <p>Die Dateien-App kann dich nichts fragen. Ein Server erscheint dort also, sobald du seinem Host-Schlüssel vertraut hast und er sich mit einem Schlüssel ohne Face ID anmeldet. Passwörter funktionieren dort nicht.</p>
+        </section>
+        <section id="upload" aria-labelledby="upload-h">
+            <h2 id="upload-h">Hochladen per Drag-and-drop</h2>
+            <p>Zieh eine Datei aus der Dateien-App auf einen Terminal-Tab. Sie landet in dem Ordner, in dem die Shell gerade ist, und Astro Terminal zeigt dir vorher, wohin. Gibt es dort schon eine Datei mit dem Namen, wähl <b>Replace</b> oder <b>Keep both</b>.</p>
+        </section>
+        <section id="how" aria-labelledby="how-h">
+            <h2 id="how-h">Wie Dateien reisen</h2>
+            <p>Alles läuft über SFTP, in derselben verschlüsselten SSH-Verbindung wie dein Terminal.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-files">
+            <h2 id="rel-files">Verwandte Themen</h2>
+            <ul>
+                <li><a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a></li>
+                <li><a href="keys.html">Schlüssel und Face ID</a></li>
+                <li><a href="first-server.html">Deinen ersten Server hinzufügen</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

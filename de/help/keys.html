@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schlüssel und Face ID · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Schlüssel und Face ID. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Einen vorhandenen Schlüssel importieren, einen neuen erzeugen und vor der Nutzung nach Face ID fragen lassen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/keys.html">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/keys.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/keys.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/keys.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/keys.html" hreflang="en" lang="en">EN</a><a href="keys.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <p>Verbinden</p>
+            <a href="keys.html" aria-current="page">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Verbinden</p>
+        <h1>Schlüssel und Face ID</h1>
+        <p class="lede">Ein Schlüssel ist ein Passwort, das du nie tippen musst. Damit ist er die beste Sorte.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#where">Wo deine Schlüssel liegen</a></li>
+            <li><a href="#import">Einen vorhandenen Schlüssel nutzen</a></li>
+            <li><a href="#create">Einen neuen Schlüssel erzeugen</a></li>
+            <li><a href="#face-id">Nach Face ID fragen lassen</a></li>
+            <li><a href="#password">Mit Passwort anmelden</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Schlüssel und Face ID</h2>
+        <section id="where" aria-labelledby="where-h">
+            <h2 id="where-h">Wo deine Schlüssel liegen</h2>
+            <p>Öffne <b>Settings › Security › Keys</b> oder tipp <b>Keys</b> in <kbd>⌘K</kbd>. Private Schlüssel liegen im Schlüsselbund des iPad.</p>
+        </section>
+        <section id="import" aria-labelledby="import-h">
+            <h2 id="import-h">Einen vorhandenen Schlüssel nutzen</h2>
+            <p>Wähl <b>Import a key…</b> und dann <b>From Files…</b> oder <b>Paste</b>. Das funktioniert:</p>
+            <ul><li>Ed25519</li><li>ECDSA (P-256, P-384 und P-521)</li><li>RSA, im OpenSSH-Format oder als PEM-Datei, die mit <code>BEGIN RSA PRIVATE KEY</code> beginnt</li></ul>
+            <p>Hat der Schlüssel eine Passphrase, tippst du sie beim Import einmal ein. Sie wird nicht gespeichert.</p>
+        </section>
+        <section id="create" aria-labelledby="create-h">
+            <h2 id="create-h">Einen neuen Schlüssel erzeugen</h2>
+            <p>Wähl <b>Create a new key</b> und eine von zwei Sorten:</p>
+            <ul><li><b>Secure Enclave</b>: entsteht im Sicherheitschip des iPad. Er lässt sich nie kopieren oder exportieren, auch nicht von der App.</li><li><b>Ed25519</b>: ein portabler Schlüssel, den du auch woanders nutzen kannst.</li></ul>
+            <p>Dann kopierst du den öffentlichen Schlüssel in die <code>~/.ssh/authorized_keys</code> des Servers. Nimmt der Server noch Passwörter an, erledigt Astro Terminal das für dich: Lehnt der Server den Schlüssel ab, wähl <b>Install key</b> und tipp das Passwort einmal ein.</p>
+        </section>
+        <section id="face-id" aria-labelledby="face-id-h">
+            <h2 id="face-id-h">Nach Face ID fragen lassen</h2>
+            <p>Schalte für einen Schlüssel unter <b>Settings › Security › Keys</b> <b>Require Face ID</b> ein. Ab dann fragt jede Anmeldung mit diesem Schlüssel nach Face ID, jedes Wiederverbinden auch. Klappt Face ID nicht, geht dein Code.</p>
+            <p>Die Dateien-App kann nicht nach Face ID fragen und deshalb keinen Schlüssel nutzen, der es verlangt. Ein gespeichertes Passwort hat einen eigenen Schalter <b>Require Face ID</b>.</p>
+        </section>
+        <section id="password" aria-labelledby="password-h">
+            <h2 id="password-h">Mit Passwort anmelden</h2>
+            <p>Wähl unter <b>Sign in with</b> die Option <b>Password</b>. Mit <b>Save password</b> bleibt es im Schlüsselbund, sonst tippst du es jedes Mal.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-keys">
+            <h2 id="rel-keys">Verwandte Themen</h2>
+            <ul>
+                <li><a href="first-server.html">Deinen ersten Server hinzufügen</a></li>
+                <li><a href="host-keys.html">Host-Schlüssel</a></li>
+                <li><a href="privacy.html">Datenschutz und Sicherheit</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

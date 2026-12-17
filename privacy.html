@@ -8,12 +8,13 @@
 <meta name="description" content="Astro Terminal has no account, no analytics and no tracking. What you add stays on your iPad, and your private keys stay in its Keychain.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/privacy.html">
 <link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/privacy.html">
 <link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/privacy.html">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +30,7 @@
             <a href="./#security">Security</a>
             <a href="compare.html">Compare</a>
             <a href="developer.html">Developer</a>
+            <a href="help/">Help</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><a href="privacy.html" aria-current="page">EN</a><a href="de/privacy.html" hreflang="de" lang="de">DE</a></div>
         <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
@@ -38,7 +40,7 @@
 <main id="main" class="page">
     <h1>Privacy</h1>
     <p class="lead">Astro Terminal has no account, no analytics and no tracking. What you add to it stays on your iPad, and your private keys stay in the iPad’s Keychain.</p>
-    <p class="meta">Draft of 13 December 2026. Nothing here is in force until the app ships.</p>
+    <p class="meta">Last updated 17 December 2026.</p>
 
     <div class="doc">
         <h2>What stays on your iPad</h2>
@@ -46,17 +48,13 @@
             <li>The servers you add: their names, addresses, user names, ports and jump hosts.</li>
             <li>Your settings, and the host keys of servers you’ve trusted, so a changed key can be caught.</li>
             <li>Your private keys, made on the iPad or imported, kept in its Keychain. A key made in the Secure Enclave can’t be exported at all.</li>
-            <li>The sign-in details for any cloud account, Tailscale or GitHub you connect, kept in the iPad’s Keychain.</li>
-            <li><span class="todo">To confirm: whether passwords and key passphrases are ever saved, and if so, where.</span></li>
+            <li>A server’s password, only if you turn on Save password for it (it’s off unless you do). It stays in this iPad’s Keychain, never syncs and isn’t moved to another device in a backup. With Require Face ID on, every use asks for Face ID.</li>
+            <li>Never saved: key passphrases (used once, to import a key) and one-time codes from two-step sign-ins.</li>
         </ul>
 
         <h2>What leaves it, and only when</h2>
         <ul>
             <li>Your SSH traffic, to the servers you add. What you type goes to your server, and what it prints comes back. No service of ours sits in between.</li>
-            <li>Requests to the cloud providers you connect (AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE or Tailscale): the list of your machines, and a start, stop or reboot only when you’ve allowed it for that account. The iPad talks to each provider directly.</li>
-            <li>A public key, if you add it to GitHub. You approve the sign-in on GitHub; the private key stays on the iPad.</li>
-            <li>A key, if you opt that key into iCloud Keychain sync. Apple’s iCloud Keychain then carries it to your other devices, end-to-end encrypted. Secure Enclave keys never sync.</li>
-            <li>Your servers and settings, if you turn on iCloud sync. They’re stored in your own iCloud account, where we can’t read them.</li>
             <li>Crash reports, if you’ve turned on Share With App Developers in your iPad’s analytics settings. Apple collects those and may pass them on to us; the app itself sends nothing.</li>
         </ul>
 
@@ -73,7 +71,7 @@
         <p>If this policy changes, the new version goes on this page with its date.</p>
 
         <h2>Questions</h2>
-        <p>Write to <!-- TODO(owner): a support address on the product domain, not a personal email. --><span class="todo">[support address, set up with the domain]</span>.</p>
+        <p>Write to <span class="todo" data-support>[support address, set up with the domain]</span>.</p>
     </div>
 </main>
 
@@ -82,7 +80,7 @@
         <span class="brand" aria-hidden="true"><img class="wordmark" src="img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
         <span>© 2026</span>
         <nav aria-label="Footer">
-            <a href="support.html">Support</a>
+            <a href="help/">Help</a>
             <a href="privacy.html">Privacy</a>
             <a href="./#security">Security</a>
             <a href="compare.html">Compare</a>
@@ -90,7 +88,6 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>Astro Terminal is free and open source under the GNU General Public License, version 3 or later, with an exception that allows App Store distribution. <a href="#" data-source>Source code and licence</a></p>
         <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
     </div>
 </footer>

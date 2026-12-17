@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astro Terminal – SSH-Terminal für iPad</title>
-<meta name="claude:search" content="German version. Product landing page for Astro Terminal, an SSH terminal for iPad, on a black page. Covers on-prem and cloud servers in one sidebar (Proxmox VE, Hetzner Cloud, Azure, AWS, Google Cloud, DigitalOcean, Tailscale), tmux sessions that keep running, on-device AI that explains a selected line, everyday terminal features, security, and a note from the developer. App screens sit on black star-field cards; the hero is an iPad Pro.">
-<meta name="description" content="Verwalte deine On-Prem- und Cloud-Server vom iPad aus. Verbinde dich per SSH, nimm tmux-Sessions wieder auf, übertrage Dateien und frag Apple Intelligence, was eine Terminalausgabe bedeutet.">
+<meta name="claude:search" content="German version. Product landing page for Astro Terminal, a free SSH terminal for iPad, on a black page. Covers servers by name in one sidebar, tmux sessions that keep running, on-device AI that explains a selected line, everyday terminal features, security, and a note from the developer. App screens sit on black star-field cards; the hero is an iPad.">
+<meta name="description" content="Ein kostenloses SSH-Terminal fürs iPad. Verbinde dich mit deinen Servern, nimm tmux-Sessions wieder auf, übertrage Dateien und frag Apple Intelligence, was eine Terminalausgabe bedeutet.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ein Terminal für alles, was bei dir läuft.">
-<meta property="og:description" content="Vom Proxmox-Server im eigenen Serverraum bis zur VM in Azure: Öffne eine Shell oder mach in einer laufenden Session weiter, direkt vom iPad.">
+<meta property="og:url" content="https://clive5exe.github.io/astro-terminal-site/de/">
+<meta property="og:description" content="Kostenlos fürs iPad. Öffne eine Shell auf jedem deiner Server oder mach in einer laufenden tmux-Session weiter, wo du aufgehört hast.">
 <meta name="theme-color" content="#000000">
-<!-- TODO(owner): og:image and canonical link once the domain is fixed. -->
+<!-- TODO(owner): og:image (1200 × 630, absolute URL) once there is one. -->
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/">
 <link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/">
 <link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/">
 <link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/">
 <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=50">
+<link rel="stylesheet" href="../styles.css?v=53">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-drive" viewBox="0 0 24 24"><rect x="3.5" y="13" width="17" height="6.5" rx="2"></rect><path d="M5.5 13l2.2-7.2A1.5 1.5 0 0 1 9.1 4.8h5.8a1.5 1.5 0 0 1 1.4 1L18.5 13"></path><circle cx="16.5" cy="16.25" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"></path><path d="M13.5 3.5V8H18"></path></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2.5"></rect><path d="M9 4.5v-.7a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8v.7M9 10h6M9 13.5h6M9 17h3.5"></path></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4"></path><path d="M4.5 14.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"></path></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.3 1.3"></path><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.3-1.3"></path></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="3.6"></circle><path d="M10.6 12.9L19 4.5M15.8 7.7l2.4 2.4M13.6 9.9l1.7 1.7"></path></symbol><symbol id="i-cloud-check" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6a4.5 4.5 0 0 0 .4 8.9z"></path><path d="M9.8 13.8l1.8 1.8 3.2-3.3"></path></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="5" width="13" height="11" rx="2"></rect><path d="M7.5 19.2h11a2 2 0 0 0 2-2V9.5"></path></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol><symbol id="i-textformat" viewBox="0 0 24 24"><path d="M3.5 18l4.5-12 4.5 12M5.2 14h5.6"></path><path d="M14 18l3.2-8.5 3.3 8.5M15 15.4h4.4"></path></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 12V6.5a1.5 1.5 0 0 1 3 0V11M11.5 10.5V5a1.5 1.5 0 0 1 3 0v6M14.5 11V7a1.5 1.5 0 0 1 3 0v6.5a6.5 6.5 0 0 1-6.5 6.5h-.6a5 5 0 0 1-3.9-1.9l-2.8-3.6a1.5 1.5 0 0 1 2.3-1.9l2 2.2"></path></symbol><symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.8v10.7M8.2 7.4L12 3.6l3.8 3.8"></path><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"></path></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M7 10.5l5-5 5 5"></path></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"></rect><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"></path></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6a4.5 4.5 0 0 0 .4 8.9z"></path></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4l1.7 5.3L19 11l-5.3 1.7L12 18l-1.7-5.3L5 11l5.3-1.7z"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.5c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.2z"></path><path d="M9 12.2l2.1 2.1 4-4.1"></path></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.5c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.2z"></path></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6.5" rx="2"></rect><rect x="4" y="13" width="16" height="6.5" rx="2"></rect><circle cx="7.8" cy="7.75" r="0.95" fill="currentColor" stroke="none"></circle><circle cx="7.8" cy="16.25" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 5.2a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"></path><path d="M12 10v4"></path><circle cx="12" cy="17" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-return" viewBox="0 0 24 24"><path d="M19 6v5a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"></path></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"></path></symbol><symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"></rect><path d="M9.5 4.5v15"></path></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-drive" viewBox="0 0 24 24"><rect x="3.5" y="13" width="17" height="6.5" rx="2"></rect><path d="M5.5 13l2.2-7.2A1.5 1.5 0 0 1 9.1 4.8h5.8a1.5 1.5 0 0 1 1.4 1L18.5 13"></path><circle cx="16.5" cy="16.25" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"></path><path d="M13.5 3.5V8H18"></path></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2.5"></rect><path d="M9 4.5v-.7a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8v.7M9 10h6M9 13.5h6M9 17h3.5"></path></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4"></path><path d="M4.5 14.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"></path></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.3 1.3"></path><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.3-1.3"></path></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="3.6"></circle><path d="M10.6 12.9L19 4.5M15.8 7.7l2.4 2.4M13.6 9.9l1.7 1.7"></path></symbol><symbol id="i-cloud-check" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6a4.5 4.5 0 0 0 .4 8.9z"></path><path d="M9.8 13.8l1.8 1.8 3.2-3.3"></path></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="5" width="13" height="11" rx="2"></rect><path d="M7.5 19.2h11a2 2 0 0 0 2-2V9.5"></path></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol><symbol id="i-textformat" viewBox="0 0 24 24"><path d="M3.5 18l4.5-12 4.5 12M5.2 14h5.6"></path><path d="M14 18l3.2-8.5 3.3 8.5M15 15.4h4.4"></path></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 12V6.5a1.5 1.5 0 0 1 3 0V11M11.5 10.5V5a1.5 1.5 0 0 1 3 0v6M14.5 11V7a1.5 1.5 0 0 1 3 0v6.5a6.5 6.5 0 0 1-6.5 6.5h-.6a5 5 0 0 1-3.9-1.9l-2.8-3.6a1.5 1.5 0 0 1 2.3-1.9l2 2.2"></path></symbol><symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.8v10.7M8.2 7.4L12 3.6l3.8 3.8"></path><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"></path></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M7 10.5l5-5 5 5"></path></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"></rect><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"></path></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6a4.5 4.5 0 0 0 .4 8.9z"></path></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4l1.7 5.3L19 11l-5.3 1.7L12 18l-1.7-5.3L5 11l5.3-1.7z"></path></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.5c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.2z"></path><path d="M9 12.2l2.1 2.1 4-4.1"></path></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.5c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.2z"></path></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6.5" rx="2"></rect><rect x="4" y="13" width="16" height="6.5" rx="2"></rect><circle cx="7.8" cy="7.75" r="0.95" fill="currentColor" stroke="none"></circle><circle cx="7.8" cy="16.25" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 5.2a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"></path><path d="M12 10v4"></path><circle cx="12" cy="17" r="0.95" fill="currentColor" stroke="none"></circle></symbol><symbol id="i-return" viewBox="0 0 24 24"><path d="M19 6v5a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"></path></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"></path></symbol><symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"></rect><path d="M9.5 4.5v15"></path></symbol><symbol id="i-faceid" viewBox="0 0 24 24"><path d="M4 8.5v-2A2.5 2.5 0 0 1 6.5 4h2M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2M20 15.5v2a2.5 2.5 0 0 1-2.5 2.5h-2M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2M9 9.5v1.5M15 9.5v1.5M12.2 9.5v3.6h-1.1M9.4 15.6a3.7 3.7 0 0 0 5.2 0"></path></symbol></svg>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="bar">
@@ -34,6 +36,7 @@
             <a href="#security">Sicherheit</a>
             <a href="compare.html">Vergleich</a>
             <a href="developer.html">Entwickler</a>
+            <a href="help/">Hilfe</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../" hreflang="en" lang="en">EN</a><a href="./" aria-current="page">DE</a></div>
         <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
@@ -43,58 +46,32 @@
 <main id="main">
     <section class="hero" aria-labelledby="title">
         <h1 id="title"><span class="sr">Astro Terminal: </span>Ein Terminal für alles, was bei dir läuft.</h1>
-        <p class="sub">Deine On-Prem- und Cloud-Server in einem SSH-Terminal fürs iPad. Tipp auf eine Maschine, um eine Shell zu öffnen, oder mach in einer tmux-Session genau dort weiter, wo du aufgehört hast.</p>
+        <p class="sub">Alle deine Server in einem SSH-Terminal fürs iPad. Tipp auf eine Maschine, um eine Shell zu öffnen, oder mach in einer tmux-Session genau dort weiter, wo du aufgehört hast.</p>
         <div class="ctas">
             <a class="btn primary" href="#" data-app-store>Für iPad laden <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m0 0 3.2-3.2M8 10.5 4.8 7.3M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn quiet" href="#servers">So funktioniert’s</a>
         </div>
-        <p class="avail">Kostenlos im App Store · Kein Konto · Keine Datensammlung</p>
+        <p class="avail">Kostenlos · Kein Konto · Keine Datensammlung</p>
         <figure class="device reveal" data-clip="hero">
-            <img class="device-img" src="../img/screens/hero-ipad.webp" alt="Astro Terminal auf einem iPad: Server nach Cloud-Konto gruppiert in der Seitenleiste, jeweils mit OS-Logo, Tabs für deploy, htop und logs und ein Ansible-Lauf, im Theme Plain und in IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
+            <img class="device-img" src="../img/screens/hero-ipad-1.0.webp" alt="Astro Terminal auf einem iPad: Server in Gruppen in der Seitenleiste, jeweils mit OS-Logo, Tabs für deploy, htop und logs und ein Ansible-Lauf, im Theme Plain und in IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
         </figure>
     </section>
 
     <section class="pillars" aria-label="Was es kann">
         <div class="pillars-in">
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Deine Server, beim Namen</h3><p>Importiere deine SSH-Konfiguration oder verbinde ein Cloud-Konto. Finde die richtige Maschine, ohne ihre IP nachzuschlagen.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Deine Server, beim Namen</h3><p>Importiere deine SSH-Konfiguration oder füg einen ssh-Befehl ein. Finde die richtige Maschine, ohne ihre IP nachzuschlagen.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-stack"></use></svg><h3>Sessions, die offen bleiben</h3><p>Sperr dein iPad oder verlier das WLAN. Deine tmux-Session läuft auf dem Server weiter.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Antworten direkt am Fehler</h3><p>Markiere eine Zeile der Ausgabe und frag, was sie bedeutet. Die Antwort erscheint direkt daneben.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel unter deiner Kontrolle</h3><p>Erstelle einen Schlüssel auf deinem iPad oder bring deinen eigenen mit. Du entscheidest, welche Schlüssel synchronisiert werden.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel unter deiner Kontrolle</h3><p>Erstelle einen Schlüssel auf deinem iPad oder bring deinen eigenen mit. Lass vor der Nutzung nach Face ID fragen.</p></div>
         </div>
     </section>
 
     <section class="story" id="servers" aria-labelledby="servers-title">
         <header class="story-head reveal">
             <p class="kicker">Server</p>
-            <h2 id="servers-title">On-Prem und Cloud, Seite an Seite.</h2>
-            <p>Deine eigenen Server und deine Cloud-VMs erscheinen zusammen in einer Seitenleiste. Du musst dir nicht merken, wo was läuft.</p>
+            <h2 id="servers-title">Jeder Server, bei seinem Namen.</h2>
+            <p>Speichere einen Server einmal, und er wartet in der Seitenleiste, in Gruppen deiner Wahl. Tipp auf seinen Namen, um eine Shell zu öffnen. Eine IP musst du nicht nachschlagen.</p>
         </header>
-        <!-- AWS and Azure show their names until their official logo files are added -->
-        <div class="cl-row reveal" aria-label="Funktioniert mit">
-            <ul class="cl-track"><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/proxmox.svg);mask-image:url(../img/cloud/proxmox.svg)"></i><span>Proxmox VE</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/hetzner.svg);mask-image:url(../img/cloud/hetzner.svg)"></i><span>Hetzner Cloud</span></li><li class="cl-tile"><span>Azure</span></li><li class="cl-tile"><span>AWS</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/googlecloud.svg);mask-image:url(../img/cloud/googlecloud.svg)"></i><span>Google Cloud</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/digitalocean.svg);mask-image:url(../img/cloud/digitalocean.svg)"></i><span>DigitalOcean</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/tailscale.svg);mask-image:url(../img/cloud/tailscale.svg)"></i><span>Tailscale</span></li></ul>
-            <ul class="cl-track" aria-hidden="true"><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/proxmox.svg);mask-image:url(../img/cloud/proxmox.svg)"></i><span>Proxmox VE</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/hetzner.svg);mask-image:url(../img/cloud/hetzner.svg)"></i><span>Hetzner Cloud</span></li><li class="cl-tile"><span>Azure</span></li><li class="cl-tile"><span>AWS</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/googlecloud.svg);mask-image:url(../img/cloud/googlecloud.svg)"></i><span>Google Cloud</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/digitalocean.svg);mask-image:url(../img/cloud/digitalocean.svg)"></i><span>DigitalOcean</span></li><li class="cl-tile"><i class="cl-mark" style="-webkit-mask-image:url(../img/cloud/tailscale.svg);mask-image:url(../img/cloud/tailscale.svg)"></i><span>Tailscale</span></li></ul>
-        </div>
-        <div class="row">
-            <figure class="shot reveal">
-                <img class="space" src="../img/space/s4.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen tall" src="../img/screens/cloud-sidebar.webp?v=3" alt="Die Seitenleiste mit Servern nach Cloud-Konto gruppiert: AWS shop-prod, Azure shop-staging, Google Cloud analytics, Hetzner tools, DigitalOcean edge und Proxmox office, jede Maschine mit OS-Logo oder Status: api-2 Starting mit Spinner, staging-db und build-vm Stopped, edge-nyc Gone." width="568" height="1600" loading="lazy" decoding="async">
-            </figure>
-            <div class="row-copy reveal">
-                <h3>Hol dir die Maschinen, die du nutzt.</h3>
-                <p>Verbinde ein Konto, wähle deine Maschinen aus und gruppiere sie nach Konto, Region oder Tag. Ändert sich eine öffentliche IP, aktualisiert Astro Terminal die Adresse für dich.</p>
-            </div>
-        </div>
-        <div class="row flip">
-            <figure class="shot reveal">
-                <img class="space" src="../img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/connect-ssh.webp?v=2" alt="Verbindung zu api-2 in AWS shop-prod nach dem Starten: Account und Start sind abgehakt, Astro Terminal wartet auf SSH an Port 22 unter 203.0.113.24, und die Zeile unten zeigt 0:52 von bis zu 3:00, mit Stop waiting." width="1280" height="800" loading="lazy" decoding="async">
-            </figure>
-            <div class="row-copy reveal">
-                <h3>Von der gestoppten VM zur laufenden Shell.</h3>
-                <p>Tipp auf eine gestoppte VM, und Astro Terminal fragt, ob sie starten soll. Einmal bestätigen. Astro Terminal wartet, bis SSH erreichbar ist, und verbindet dich dann.</p>
-                <p class="note">Cloud-Konten starten mit reinem Lesezugriff. Du entscheidest, welche Konten Maschinen starten, stoppen oder neu starten dürfen.</p>
-            </div>
-        </div>
         <div class="row">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
@@ -126,7 +103,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen tall" src="../img/screens/sessions.webp?v=3" alt="Die Seitenleiste: Server aufgeklappt mit ihren tmux-Sessions, etwa deploy offen auf api-1, nvim getrennt, logs mit neuer Ausgabe auf worker-1, eine Session work aus deinem eigenen tmux auf pg-primary und migrate beim Wiederverbinden auf staging." width="568" height="1288" loading="lazy" decoding="async">
+                <img class="screen tall" src="../img/screens/sessions-1.0.webp" alt="Die Seitenleiste: Server aufgeklappt mit ihren tmux-Sessions, etwa deploy offen auf api-1, nvim getrennt, logs mit neuer Ausgabe auf worker-1, eine Session work aus deinem eigenen tmux auf pg-primary und migrate beim Wiederverbinden auf staging." width="568" height="1288" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Am Laptop anfangen. Am iPad weitermachen.</h3>
@@ -176,8 +153,8 @@
                 <details name="feat" data-icon="i-search" data-img="../img/screens/shortcuts.webp?v=3" data-alt="Hältst du ⌘ gedrückt, zeigt Astro Terminal seine Kurzbefehle, darunter New Session ⌘T, Search ⌘K, Add Server ⇧⌘N, Ask About Selection ⌘L, Toggle Sidebar ⌘\ und Tab 1 bis Tab 9 auf ⌘1 bis ⌘9."><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Tastaturkürzel</summary><p><kbd>⌘T</kbd> sucht einen Server, <kbd>⌘K</kbd> öffnet die Befehlspalette, und <kbd>⌘1</kbd> bis <kbd>⌘9</kbd> wechseln die Tabs.</p></details>
                 <details name="feat" data-icon="i-arrow-up" data-img="../img/screens/upload.webp?v=3" data-alt="Der Ordner infra aus iCloud Drive in der Dateien-App, inventory.ini ist ausgewählt, um sie auf einen Terminal-Tab zu ziehen."><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Hochladen per Drag-and-drop</summary><p>Zieh eine Datei aus der Dateien-App aufs Terminal, um sie auf den Server hochzuladen. Prüf das Ziel und bestätige. Gibt es schon eine Datei mit dem Namen, ersetzt du sie oder behältst beide.</p></details>
                 <details name="feat" data-icon="i-folder" data-img="../img/screens/files.webp" data-alt="Die Dateien-App mit einem Ort für jeden gespeicherten Server: api-1 ist im Ordner app geöffnet und zeigt config, deploy, public, scripts, src und tests sowie docker-compose.yml, Dockerfile und weitere Dateien."><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Server-Ordner in der Dateien-App</summary><p>Öffne einen gespeicherten Server in der Dateien-App. Durchsuche einen Ordner, bearbeite eine Datei in einer anderen App und sichere sie per SFTP zurück auf den Server.</p></details>
-                <details name="feat" data-icon="i-link" data-img="../img/screens/jump.webp?v=3" data-alt="worker-1 bearbeiten: Die Adresse admin@10.0.2.15 läuft über den Jump-Host ubuntu@bastion.example.net, und unter Details steht eine Port-Weiterleitung von lokalem Port 8080 auf localhost:8080, die auf dem iPad lauscht, solange ein Tab verbunden ist."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein iPad weiter und öffne den Dienst in Safari.</p></details>
-                <details name="feat" data-icon="i-server" data-img="../img/screens/windows.webp?v=4" data-alt="Die Seitenleiste mit einem Windows-Host, staging-win, in Azure shop-staging neben den Linux-Maschinen, und sein Tab mit einer PowerShell-Eingabe, die die laufenden IIS-Dienste und die Dateien in C:\inetpub\wwwroot zeigt."><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
+                <details name="feat" data-icon="i-link" data-img="../img/screens/jump-1.0.webp" data-alt="worker-1 bearbeiten: Die Adresse admin@10.0.2.15 läuft über den Jump-Host ubuntu@bastion.example.net, und unter Details steht eine Port-Weiterleitung von lokalem Port 8080 auf localhost:8080, die auf dem iPad lauscht, solange ein Tab verbunden ist."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein iPad weiter und öffne den Dienst in Safari.</p></details>
+                <details name="feat" data-icon="i-server"><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
                 <details name="feat" data-icon="i-textformat" data-img="../img/screens/themes.webp?v=3" data-alt="Einstellungen, Darstellung: eine Live-Vorschau von Terminal-Ausgabe in IBM Plex Mono mit 14 pt und die zwölf Terminal-Themes, Plain ist ausgewählt."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Schriften und Farben</summary><p>Wähle Schrift, Größe und Farbschema. Jede Änderung siehst du sofort an echter Terminalausgabe.</p></details>
             </div>
             <figure class="shot feat-shot reveal">
@@ -196,8 +173,8 @@
         <div class="sec-list">
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-shield-check"></use></svg><h3>Ein Fingerabdruck zum Prüfen</h3><p>Prüfe den Host-Schlüssel eines Servers bei der ersten Verbindung. Ändert er sich, stoppt Astro Terminal die Verbindung, damit du herausfinden kannst, warum.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel, die auf dem iPad bleiben</h3><p>Erzeuge einen P-256-Schlüssel in der Secure Enclave, und der private Schlüssel verlässt dieses iPad nie. Du kannst auch Ed25519- oder ECDSA-Schlüssel importieren.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-cloud"></use></svg><h3>Sync nach deiner Wahl</h3><p>Schlüssel bleiben standardmäßig auf dem iPad. Schalte den iCloud-Schlüsselbund für die ein, die du auf deinen anderen Geräten willst. Secure-Enclave-Schlüssel verlassen nie das iPad, auf dem sie entstanden sind.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-lock"></use></svg><h3>Eine direkte Verbindung</h3><p>Dein iPad spricht direkt mit deinen Servern und Cloud-Anbietern. Nichts läuft über einen Astro-Terminal-Server, und über dich wird nichts gesammelt.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-faceid"></use></svg><h3>Face ID, bevor ein Schlüssel genutzt wird</h3><p>Schalte für einen Schlüssel „Require Face ID“ ein, und jede Anmeldung damit fragt zuerst nach Face ID. Beim Wiederverbinden auch.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-lock"></use></svg><h3>Eine direkte Verbindung</h3><p>Dein iPad spricht direkt mit deinen Servern. Nichts läuft über einen Astro-Terminal-Server, und über dich wird nichts gesammelt.</p></div>
         </div>
         <div class="sec-shots">
             <figure class="shot reveal">
@@ -206,17 +183,18 @@
             </figure>
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip wide" src="../img/screens/keys.webp" alt="Einstellungen, Sicherheit, Schlüssel: ein auf diesem iPad erzeugter Secure-Enclave-Schlüssel (P-256), der es nicht verlassen kann, und ein importierter Ed25519-Schlüssel mit eingeschalteter Synchronisierung über den iCloud-Schlüsselbund." width="1488" height="1400" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/keys-1.0.webp" alt="Einstellungen, Sicherheit, Schlüssel: ein auf diesem iPad erzeugter Secure-Enclave-Schlüssel (P-256), der es nicht verlassen kann, mit eingeschaltetem Require Face ID." width="1488" height="724" loading="lazy" decoding="async">
             </figure>
         </div>
     </section>
+
 
 
     <section class="cta" aria-labelledby="final-title">
         <div class="cta-card reveal">
             <p class="kicker">Loslegen</p>
             <h2 id="final-title">Welchen Server willst du als Erstes öffnen?</h2>
-            <p>Importiere deine SSH-Konfiguration, verbinde ein Cloud-Konto oder probier die eingebaute Demo.</p>
+            <p>Importiere deine SSH-Konfiguration, füg einen ssh-Befehl ein oder probier die eingebaute Demo.</p>
             <div class="ctas"><a class="store-badge" href="#" data-app-store><img src="../img/app-store-badge-de.svg" alt="Laden im App Store" width="138" height="46"></a></div>
             <p class="avail">Kostenlos im App Store.</p>
         </div>
@@ -232,7 +210,7 @@
         <span class="brand" aria-hidden="true"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
         <span>© 2026</span>
         <nav aria-label="Fußzeile">
-            <a href="support.html">Support</a>
+            <a href="help/">Hilfe</a>
             <a href="privacy.html">Datenschutz</a>
             <a href="./#security">Sicherheit</a>
             <a href="compare.html">Vergleich</a>
@@ -240,12 +218,11 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>Astro Terminal ist kostenlos und Open Source unter der GNU General Public License, Version 3 oder später, mit einer Ausnahme, die den Vertrieb über den App Store erlaubt. <a href="#" data-source>Quellcode und Lizenz</a></p>
         <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
     </div>
 </footer>
 
-<script src="../hero-live.js?v=7" defer></script>
+<script src="../hero-live.js?v=10" defer></script>
 <script src="../ask-live.js?v=2" defer></script>
 <script src="../site.js?v=8" defer></script>
 </body>

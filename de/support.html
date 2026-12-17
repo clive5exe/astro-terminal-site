@@ -3,90 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support · Astro Terminal</title>
-<meta name="claude:search" content="German version. Support page for Astro Terminal, an iPad SSH terminal: how to write in with questions, bugs or security problems, and answers to common questions about tmux sessions, changed host keys, existing keys and the built-in demo server. A plain FAQ page in the site’s black style.">
-<meta name="description" content="Hilfe zu Astro Terminal, dem SSH-Terminal fürs iPad: wie du uns erreichst, wie du ein Sicherheitsproblem meldest, und Antworten auf häufige Fragen.">
+<title>Hilfe · Astro Terminal</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/support.html">
-<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/support.html">
-<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/support.html">
+<meta http-equiv="refresh" content="0; url=help/contact.html">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/contact.html">
 <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=50">
+<link rel="stylesheet" href="../styles.css?v=53">
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-
-<header class="bar">
-    <div class="bar-in">
-        <a class="brand" href="./" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
-        <nav aria-label="Bereiche">
-            <a href="./#servers">Server</a>
-            <a href="./#sessions">Sessions</a>
-            <a href="./#ai">KI fragen</a>
-            <a href="./#features">Funktionen</a>
-            <a href="./#security">Sicherheit</a>
-            <a href="compare.html">Vergleich</a>
-            <a href="developer.html">Entwickler</a>
-        </nav>
-        <div class="lang" role="group" aria-label="Sprache"><a href="../support.html" hreflang="en" lang="en">EN</a><a href="support.html" aria-current="page">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
-    </div>
-</header>
-
 <main id="main" class="page">
-    <h1>Support</h1>
-    <p class="lead">Etwas funktioniert nicht oder ist unklar? Schreib uns, und ein Mensch liest es.</p>
-
-    <div class="doc">
-        <h2>Fragen und Fehler</h2>
-        <p>Schreib an <!-- TODO(owner): eine Support-Adresse auf der Produkt-Domain, keine private E-Mail. --><span class="todo">[Support-Adresse, wird mit der Domain eingerichtet]</span>. Hilfreich sind dein iPad-Modell, die iPadOS-Version, die App-Version und was du erwartet hast.</p>
-        <p>Schick nie einen privaten Schlüssel, ein Passwort oder eine Passphrase. Hostnamen und Adressen machst du am besten auch unkenntlich.</p>
-
-        <h2>Sicherheitsprobleme</h2>
-        <p>Schreib an dieselbe Adresse, mit „Security“ im Betreff. Wir antworten, bevor irgendetwas darüber öffentlich wird.</p>
-
-        <h2>Häufige Fragen</h2>
-        <h3>Eine Session wurde beendet, als ich ihren Tab geschlossen habe.</h3>
-        <p>Beim Schließen sollte sich ein Tab nur trennen, denn jeder Tab ist eine tmux-Session auf dem Server. Wurde die Session beendet, prüf, ob tmux dort installiert ist: <code>tmux -V</code> zeigt die Version.</p>
-        <h3>Die Verbindung klappt nicht, weil sich der Host-Schlüssel geändert hat.</h3>
-        <p>Dieser Stopp ist Absicht, und aus der Verbindung heraus gibt es keinen Weg daran vorbei. Prüf den Schlüssel an der Konsole des Servers selbst, zum Beispiel mit <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Ist die Änderung erwartet, etwa nach einer Neuinstallation, entferne den gespeicherten Schlüssel in den Einstellungen des Servers und verbinde dich neu.</p>
-        <h3>Kann ich einen vorhandenen Schlüssel nutzen?</h3>
-        <p>Ja: Ed25519- und ECDSA-Schlüssel (P-256, P-384 und P-521) im OpenSSH-Format. Importiere einen, und er liegt im Schlüsselbund des iPad. Oder erzeuge einen neuen Schlüssel in der Secure Enclave, wo er sich nie kopieren lässt.</p>
-        <h3>Mit welchen Cloud-Anbietern funktioniert es?</h3>
-        <p>AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE und Tailscale. Jedes Konto startet mit reinem Lesezugriff; du entscheidest, welche Konten Maschinen starten, stoppen oder neu starten dürfen.</p>
-        <h3>Kann ich mich mit Windows verbinden?</h3>
-        <p>Ja. Schalte auf dem Windows-Rechner den OpenSSH-Server ein und füg ihn wie jeden anderen Server hinzu. Sessions, die weiterlaufen, brauchen tmux, deshalb ist ein Windows-Tab eine normale SSH-Shell.</p>
-        <h3>Braucht „Ask“ ein Konto oder eine Internetverbindung?</h3>
-        <p>Nein. Es nutzt Apples On-Device-Modell und braucht deshalb ein iPad, das Apple Intelligence unterstützt, mit eingeschaltetem Apple Intelligence.</p>
-        <h3>Kann ich es ohne Server ausprobieren?</h3>
-        <p>Ja. Ein Demo-Server ist eingebaut und funktioniert offline, ganz ohne Einrichtung.</p>
-        <h3>Gibt es eine Version für iPhone oder Mac?</h3>
-        <p>Nein. Astro Terminal ist fürs iPad gemacht.</p>
-        <h3>Kostet es etwas?</h3>
-        <p>Nein. Es ist kostenlos im App Store, ohne In-App-Käufe.</p>
-        <h3>Ist es Open Source?</h3>
-        <p>Ja, unter der GNU General Public License, Version 3 oder später, mit einer Ausnahme, die den Vertrieb über den App Store erlaubt. <a href="#" data-source>Zum Quellcode</a>.</p>
-    </div>
+    <p class="lead">Der Support ist jetzt Teil der Hilfe. <a href="help/contact.html">Zum Kontakt</a>.</p>
 </main>
-
-<footer class="foot">
-    <div class="foot-in">
-        <span class="brand" aria-hidden="true"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
-        <span>© 2026</span>
-        <nav aria-label="Fußzeile">
-            <a href="support.html">Support</a>
-            <a href="privacy.html">Datenschutz</a>
-            <a href="./#security">Sicherheit</a>
-            <a href="compare.html">Vergleich</a>
-            <a href="developer.html">Entwickler</a>
-        </nav>
-    </div>
-    <div class="foot-legal">
-        <p>Astro Terminal ist kostenlos und Open Source unter der GNU General Public License, Version 3 oder später, mit einer Ausnahme, die den Vertrieb über den App Store erlaubt. <a href="#" data-source>Quellcode und Lizenz</a></p>
-        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
-    </div>
-</footer>
 </body>
 </html>

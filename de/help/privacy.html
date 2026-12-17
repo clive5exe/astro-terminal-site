@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz und Sicherheit · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Datenschutz und Sicherheit. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Deine Schlüssel bleiben auf deinem iPad. Kein Konto, kein Tracking und nichts zwischen dir und deinen Servern.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/privacy.html">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/privacy.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/privacy.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/privacy.html" hreflang="en" lang="en">EN</a><a href="privacy.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html" aria-current="page">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Datenschutz &amp; Sicherheit</p>
+        <h1>Datenschutz und Sicherheit</h1>
+        <p class="lede">Am sichersten sind deine Daten dort, wo wir sie nie hinlegen.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#keys">Deine Schlüssel bleiben auf deinem iPad</a></li>
+            <li><a href="#account">Kein Konto</a></li>
+            <li><a href="#tracking">Kein Tracking</a></li>
+            <li><a href="#direct">Eine direkte Verbindung</a></li>
+            <li><a href="#report">Eine Sicherheitslücke gefunden?</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Datenschutz und Sicherheit</h2>
+        <section id="keys" aria-labelledby="keys-h">
+            <h2 id="keys-h">Deine Schlüssel bleiben auf deinem iPad</h2>
+            <p>Private Schlüssel, auf dem iPad erzeugt oder importiert, liegen in seinem Schlüsselbund. Ein in der Secure Enclave erzeugter Schlüssel lässt sich überhaupt nicht exportieren, auch nicht von der App.</p>
+        </section>
+        <section id="account" aria-labelledby="account-h">
+            <h2 id="account-h">Kein Konto</h2>
+            <p>Es gibt nichts, wofür du dich anmelden musst. Keine E-Mail-Adresse, kein Passwort, kein Profil.</p>
+        </section>
+        <section id="tracking" aria-labelledby="tracking-h">
+            <h2 id="tracking-h">Kein Tracking</h2>
+            <p>Die App hat keine Analyse, kein Tracking und keine Werbung. Uns erreichen nur Absturzberichte, und nur, wenn du in den Analyse-Einstellungen deines iPad „Mit App-Entwicklern teilen“ eingeschaltet hast. Die sammelt Apple, nicht die App.</p>
+        </section>
+        <section id="direct" aria-labelledby="direct-h">
+            <h2 id="direct-h">Eine direkte Verbindung</h2>
+            <p>Dein iPad spricht direkt mit deinen Servern. Nichts läuft über einen Server von uns, denn es gibt keinen.</p>
+            <p>Alle Einzelheiten stehen in der <a href="../privacy.html">Datenschutzerklärung</a>.</p>
+        </section>
+        <section id="report" aria-labelledby="report-h">
+            <h2 id="report-h">Eine Sicherheitslücke gefunden?</h2>
+            <p>Sag es bitte zuerst uns. Schreib an die Adresse auf der Seite <a href="contact.html#security">Kontakt</a>, mit „Security“ im Betreff, und wir antworten, bevor irgendetwas darüber öffentlich wird.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-privacy">
+            <h2 id="rel-privacy">Verwandte Themen</h2>
+            <ul>
+                <li><a href="keys.html">Schlüssel und Face ID</a></li>
+                <li><a href="host-keys.html">Host-Schlüssel</a></li>
+                <li><a href="ask-ai.html">KI fragen</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

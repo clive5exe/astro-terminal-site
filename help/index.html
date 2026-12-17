@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Astro Terminal</title>
+<meta name="claude:search" content="Help centre for Astro Terminal, an iPad SSH terminal: a search field first, then the topics in groups, then a line pointing to Contact. Black page in the site’s style.">
+<meta name="description" content="Help for Astro Terminal, the SSH terminal for iPad: your first server, keys, host keys, sessions, Mosh, Ask AI, agents, privacy and what to do when a connection fails.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/help/">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, home"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Sections">
+            <a href="../#servers">Servers</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">Ask AI</a>
+            <a href="../#features">Features</a>
+            <a href="../#security">Security</a>
+            <a href="../compare.html">Compare</a>
+            <a href="../developer.html">Developer</a>
+            <a href="./" aria-current="page">Help</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language"><a href="./" aria-current="page">EN</a><a href="../de/help/" hreflang="de" lang="de">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+    </div>
+</header>
+
+<main id="main" class="help-land">
+    <h1>Help</h1>
+    <p class="lead">I asked most of these questions myself first, usually at two in the morning, to a server that had stopped answering. Search, or pick a topic.</p>
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nothing matches %s." data-none-short="No results" data-one="1 result" data-many="%d results" data-contact="Ask us instead. A person reads it." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Search help</span>
+                <input type="search" placeholder="Search, like Face ID or Mosh" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Results appear as you type. Up and down arrows move through them, Return opens one, Escape clears the search.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Results" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+    <div class="help-groups">
+            <section class="hg" aria-labelledby="g-start">
+                <h2 id="g-start">Getting started</h2>
+                <ul>
+                    <li><a href="first-server.html"><b>Add your first server</b><span>Add a server, paste an ssh command, import your SSH config, or try the built-in demo.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-connecting">
+                <h2 id="g-connecting">Connecting</h2>
+                <ul>
+                    <li><a href="keys.html"><b>Keys and Face ID</b><span>Import a key you have, make a new one, and ask for Face ID before a key is used.</span></a></li>
+                    <li><a href="host-keys.html"><b>Host keys</b><span>What a host key is, why a changed one stops the connection, and how to trust a new key once you’ve checked it.</span></a></li>
+                    <li><a href="mosh.html"><b>Mosh</b><span>Stay connected when the network changes or the iPad sleeps: what Mosh needs on the server and what happens without it.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-terminal">
+                <h2 id="g-terminal">Sessions &amp; terminal</h2>
+                <ul>
+                    <li><a href="sessions.html"><b>Sessions that keep running</b><span>How tabs keep running in tmux on the server, what closing a tab does, and how to pick up a session you started somewhere else.</span></a></li>
+                    <li><a href="key-bar.html"><b>The key bar and shortcuts</b><span>The keys above the on-screen keyboard, and every keyboard shortcut in Astro Terminal.</span></a></li>
+                    <li><a href="files.html"><b>Files</b><span>Browse a server’s files in the app or in the Files app, edit them in other apps, and upload by drag and drop.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-ai">
+                <h2 id="g-ai">AI &amp; agents</h2>
+                <ul>
+                    <li><a href="ask-ai.html"><b>Ask AI</b><span>Select a line, ask what it means, and get an answer from Apple Intelligence on your iPad.</span></a></li>
+                    <li><a href="agents.html"><b>Coding agents</b><span>Get told when an agent is waiting on you and follow long commands on the Lock Screen.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-privacy">
+                <h2 id="g-privacy">Privacy &amp; security</h2>
+                <ul>
+                    <li><a href="privacy.html"><b>Privacy and security</b><span>Your keys stay on your iPad. No account, no tracking, and nothing in between you and your servers.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-trouble">
+                <h2 id="g-trouble">Troubleshooting</h2>
+                <ul>
+                    <li><a href="troubleshooting.html"><b>When a connection fails</b><span>What to check when a server can’t be found, doesn’t answer, refuses the connection or turns down your key.</span></a></li>
+                    <li><a href="contact.html"><b>Contact</b><span>Questions, bugs and security problems: how to reach a person.</span></a></li>
+                </ul>
+            </section>
+    </div>
+    <p class="help-more">Didn’t find it? <a href="contact.html">Write to us</a>, and a person reads it.</p>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Footer">
+            <a href="./" aria-current="page">Help</a>
+            <a href="../privacy.html">Privacy</a>
+            <a href="../#security">Security</a>
+            <a href="../compare.html">Compare</a>
+            <a href="../developer.html">Developer</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+    </div>
+</footer>
+
+<script src="../help/help.js?v=4" defer></script>
+</body>
+</html>

@@ -3,6 +3,8 @@
 // then a tap on pg-primary's tab shows htop. Everything on it is made up: the addresses are private or
 // documentation ranges that point at no one's machine. Without JavaScript the still image shows; with
 // Reduce Motion on, the screen holds one frame. The clock only runs while the screen is visible.
+// In release 1.0 the groups are plain ones, nothing is stopped or started, and Files shows a server folder
+// (the 1.0 blocks below; release.py keeps one release, see its docstring).
 (() => {
     const fig = document.querySelector(".hero .device");
     const img = fig && fig.querySelector(".device-img");
@@ -17,43 +19,41 @@
         plus: '<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>',
         side: '<svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M7.5 4v12"/></svg>',
         chev: '<svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg>',
-        layers: '<svg viewBox="0 0 20 20"><path d="m10 3 7 3.6-7 3.6-7-3.6z"/><path d="m3 10 7 3.6 7-3.6M3 13.4 10 17l7-3.6"/></svg>',
         cloud: '<svg viewBox="0 0 20 20"><path d="M6 15.5h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.2 8a3.8 3.8 0 0 0 .8 7.5z"/></svg>',
-        drive: '<svg viewBox="0 0 20 20"><rect x="3" y="11" width="14" height="5" rx="1.5"/><path d="m4 11 2.2-6h7.6L16 11"/></svg>',
-        sync: '<svg viewBox="0 0 20 20"><path d="M6 15.5h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.2 8a3.8 3.8 0 0 0 .8 7.5z"/><path d="m7.6 11.4 1.8 1.8 3.2-3.4"/></svg>',
-        sliders: '<svg viewBox="0 0 20 20"><path d="M3 6h9m3 0h2M3 14h2m3 0h9"/><circle cx="13.5" cy="6" r="1.8"/><circle cx="6.5" cy="14" r="1.8"/></svg>',
-        help: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.9a2.3 2.3 0 1 1 3.3 2.1c-.7.3-1.1.9-1.1 1.6v.4"/><circle cx="10" cy="14.4" r=".4"/></svg>',
         x: '<svg viewBox="0 0 20 20"><path d="m6 6 8 8m0-8-8 8"/></svg>',
+        chev2: '<svg viewBox="0 0 20 20"><path d="m8 6 4 4-4 4"/></svg>',
+        // The sidebar footer (Sidebar.swift): lock.shield, gearshape, server.rack.
+        shield: '<svg viewBox="0 0 20 20"><path d="M10 2.6 4.2 4.8v4.5c0 3.7 2.5 6.4 5.8 7.9 3.3-1.5 5.8-4.2 5.8-7.9V4.8z"/><rect x="7.6" y="9" width="4.8" height="3.8" rx=".8"/><path d="M8.6 9V7.9a1.4 1.4 0 0 1 2.8 0V9"/></svg>',
+        gear: '<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+        rack: '<svg viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="5.5" rx="1.6"/><rect x="3" y="11" width="14" height="5.5" rx="1.6"/><path d="M6 6.25h.01M6 13.75h.01"/></svg>',
+        // A linked server folder in Files (internaldrive).
+        drive: '<svg viewBox="0 0 24 24"><rect x="3.5" y="13" width="17" height="6.5" rx="2"/><path d="M5.5 13l2.2-7.2A1.5 1.5 0 0 1 9.1 4.8h5.8a1.5 1.5 0 0 1 1.4 1L18.5 13"/></svg>',
         bars: '<svg viewBox="0 0 20 20" class="fill"><rect x="3" y="12" width="3" height="5" rx="1"/><rect x="8.5" y="8" width="3" height="9" rx="1"/><rect x="14" y="4" width="3" height="13" rx="1"/></svg>',
     };
 
-    // The sidebar: Servers (groups, then machines, then their sessions), then Files.
+    // The sidebar (App/Design/Sidebar.swift): Servers (groups, then machines, then their sessions), then
+    // Files. A session row is the server's mark, the session's name, then "<tmux session> · <state>".
     // "later" rows and tabs appear when the script opens them.
     const groups = [
-        { tag: "AWS", name: "shop-prod", servers: [
-            { id: "api-1", os: "ubuntu", sessions: [{ id: "deploy", note: "open" }] },
-            { id: "api-2", os: "ubuntu", stopped: true },
+        { name: "shop-prod", servers: [
+            { id: "api-1", os: "ubuntu", sessions: [{ id: "deploy", tmux: "infra", note: "" }] },
+            { id: "api-2", os: "ubuntu" },
             { id: "worker-1", os: "debian" },
-            { id: "pg-primary", os: "redhat", sessions: [{ id: "htop", note: "open" }] },
+            { id: "pg-primary", os: "redhat", sessions: [{ id: "htop", tmux: "db", note: "" }] },
         ] },
-        { tag: "Azure", name: "shop-staging", servers: [
-            { id: "staging", os: "ubuntu", sessions: [{ id: "main", note: "open", later: true }] },
-            { id: "staging-db", os: "rocky", stopped: true },
+        { name: "shop-staging", servers: [
+            { id: "staging", os: "ubuntu", sessions: [{ id: "main", tmux: "shop", note: "", later: true }] },
+            { id: "staging-db", os: "rocky" },
         ] },
-        { tag: "Google Cloud", name: "analytics", servers: [
+        { name: "tools", servers: [
+            { id: "ci-runner", os: "alma", sessions: [{ id: "logs", tmux: "ci", note: "new output", lit: true }] },
+            { id: "grafana", os: "debian" },
             { id: "airflow", os: "debian" },
         ] },
-        { tag: "Hetzner", name: "tools", servers: [
-            { id: "ci-runner", os: "alma", sessions: [{ id: "logs", note: "new output" }] },
-            { id: "grafana", os: "debian" },
-        ] },
-        { tag: "DigitalOcean", name: "edge", servers: [
-            { id: "edge-nyc", os: "alpine" },
-        ] },
-        { tag: "Proxmox", name: "office", servers: [
+        { name: "office", servers: [
             { id: "gitlab", os: "debian" },
             { id: "truenas", os: "freebsd" },
-            { id: "build-vm", os: "ubuntu", stopped: true },
+            { id: "build-vm", os: "ubuntu" },
         ] },
     ];
     const tabs = [
@@ -63,12 +63,17 @@
         { id: "main", host: "staging", os: "ubuntu", ms: 9, later: true },
     ];
 
+    // A server row (ServerRow): its OS mark, or a stopped machine's power glyph; the name; the state;
+    // the chevron that shows its sessions (down while they show).
     const srvRow = (s) => `
-        <div class="lv-srv${s.stopped ? " off" : ""}" data-srv="${s.id}">
-            <span class="lv-os">${os(s.os)}</span><b>${s.id}</b>
-            <span class="lv-state">${s.stopped ? "Stopped" : ""}</span>
+        <div class="lv-srv${s.stopped ? " off" : ""}${s.sessions && !s.sessions.some((x) => x.later) ? " open" : ""}" data-srv="${s.id}">
+            <span class="lv-st">${s.stopped ? ic.power : ""}</span><span class="lv-os">${os(s.os)}</span><b>${s.id}</b>
+            <span class="lv-state">${s.stopped ? "Stopped" : ""}</span><span class="lv-ic lv-more">${ic.chev2}</span>
         </div>` + (s.sessions || []).map((x) => `
-        <div class="lv-ses${x.later ? " lv-later" : ""}" data-ses="${x.id}"><span class="lv-ic">${ic.layers}</span>${x.id}<span class="lv-note">${x.note}</span></div>`).join("");
+        <div class="lv-ses${x.later ? " lv-later" : ""}${x.lit ? " lit" : ""}" data-ses="${x.id}"><span class="lv-os">${os(s.os)}</span><span class="lv-tx"><b>${x.id}</b><span>${x.note ? x.tmux + " · " + x.note : x.tmux}</span></span></div>`).join("");
+
+    // Files: the app's iCloud Drive folder, or (1.0, no iCloud) a server folder linked there.
+    const filesRow = `<div class="lv-file"><span class="lv-tile">${ic.drive}</span>api-1<span>/srv/app</span></div>`;
 
     const html = `
     <div class="lv-app">
@@ -80,13 +85,12 @@
             <div class="lv-list">
                 <div class="lv-h">Servers<span class="lv-ic">${ic.plus}</span></div>
                 ${groups.map((g) => `
-                <div class="lv-grp"><span class="lv-ic lv-chev">${ic.chev}</span><i>${g.tag}</i>${g.name}<span class="lv-n">${g.servers.length}</span></div>
+                <div class="lv-grp"><span class="lv-ic lv-chev">${ic.chev}</span>${g.tag ? `<i>${g.tag}</i>` : ""}${g.name}<span class="lv-n">${g.servers.length}</span></div>
                 ${g.servers.map(srvRow).join("")}`).join("")}
-                <div class="lv-h lv-files">Files</div>
-                <div class="lv-file"><span class="lv-ic">${ic.cloud}</span>iCloud Drive</div>
-                <div class="lv-file"><span class="lv-ic">${ic.drive}</span>api-1<code>/srv/app</code></div>
+                <div class="lv-h lv-files">Files<span class="lv-ic">${ic.plus}</span></div>
+                ${filesRow}
             </div>
-            <div class="lv-foot"><span class="lv-ic">${ic.sync}</span>Synced <span>just now</span><span class="lv-ic lv-r">${ic.sliders}</span><span class="lv-ic">${ic.help}</span></div>
+            <div class="lv-foot"><span class="lv-ic">${ic.shield}</span>Keys stay on this iPad<span class="lv-ic lv-r">${ic.gear}</span><span class="lv-ic">${ic.rack}</span></div>
         </div>
         <div class="lv-card">
             <div class="lv-tabs">
@@ -152,12 +156,6 @@
         $(".lv-conn b").textContent = t.host;
         $(".lv-ms").textContent = `${t.ms} ms`;
     };
-    const setApi2 = (state) => {
-        const row = $('[data-srv="api-2"]');
-        row.classList.toggle("off", state === "stopped");
-        row.classList.toggle("busy", state === "starting");
-        row.querySelector(".lv-state").innerHTML = state === "stopped" ? "Stopped" : state === "starting" ? 'Starting<span class="lv-spin"></span>' : "";
-    };
     // A tap: a soft circle where the finger lands (like iOS's Show Touches), and the control darkens.
     const touch = document.createElement("div");
     touch.className = "lv-touch";
@@ -176,7 +174,7 @@
     const reset = () => {
         app.classList.remove("full", "fade");
         live.querySelectorAll(".lv-later").forEach((el) => el.classList.remove("shown"));
-        setApi2("stopped");
+        $('[data-srv="staging"]').classList.remove("open");
         setTab("deploy");
     };
 
@@ -217,8 +215,6 @@
         lines = [web01 + esc("git pull"), "Already up to date."];
         typed = { pre: web01, text: "" }; cursor = "blink"; dirty = true;
     });
-    ev(1300, () => setApi2("starting"));
-    ev(2500, () => setApi2("running"));
     type("ansible-playbook -i inventory.ini site.yml", 600);
     ansible.forEach(([d, l]) => ev(d, () => push(l)));
     startPrompt(web01);
@@ -244,11 +240,12 @@
     ev(1000, () => press($(".lv-show")));
     ev(200, () => app.classList.remove("full"));
     ev(900, () => press($('[data-srv="staging"]')));
-    const az = prompt("azureuser", "staging", "~/shop");
+    const az = prompt("deploy", "staging", "~/shop");
     ev(320, () => {
         live.querySelectorAll('[data-tab="main"], [data-ses="main"]').forEach((el) => el.classList.add("shown"));
+        $('[data-srv="staging"]').classList.add("open");
         setTab("main");
-        lines = ["Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-1017-azure x86_64)", ""];
+        lines = ["Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)", ""];
         typed = { pre: az, text: "" }; cursor = "blink"; dirty = true;
     });
     type("docker compose up -d", 800);
@@ -354,7 +351,7 @@
 
     if (calm) {
         // One still frame: the Ansible run has finished and api-2 is up.
-        reset(); setApi2("running");
+        reset();
         lines = [web01 + esc("git pull"), "Already up to date.", web01 + esc("ansible-playbook -i inventory.ini site.yml")];
         ansible.forEach(([, l]) => lines.push(l));
         typed = { pre: web01, text: "" }; cursor = "none"; dirty = true; render();

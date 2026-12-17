@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help centre for Astro Terminal, an iPad SSH terminal: a search field first, then the topics in groups, then a line pointing to Contact. Black page in the site’s style.">
+<meta name="description" content="Hilfe zu Astro Terminal, dem SSH-Terminal fürs iPad: dein erster Server, Schlüssel, Host-Schlüssel, Sessions, Mosh, KI fragen, Agenten, Datenschutz und was zu tun ist, wenn eine Verbindung scheitert.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/" hreflang="en" lang="en">EN</a><a href="./" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-land">
+    <h1>Hilfe</h1>
+    <p class="lead">Die meisten dieser Fragen habe ich mir zuerst selbst gestellt, meistens um zwei Uhr nachts, vor einem Server, der nicht mehr antwortete. Such oder wähl ein Thema.</p>
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Suche, etwa Mosh oder tmux" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+    <div class="help-groups">
+            <section class="hg" aria-labelledby="g-start">
+                <h2 id="g-start">Erste Schritte</h2>
+                <ul>
+                    <li><a href="first-server.html"><b>Deinen ersten Server hinzufügen</b><span>Einen Server hinzufügen, einen ssh-Befehl einfügen, deine SSH-Konfiguration importieren oder die eingebaute Demo ausprobieren.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-connecting">
+                <h2 id="g-connecting">Verbinden</h2>
+                <ul>
+                    <li><a href="keys.html"><b>Schlüssel und Face ID</b><span>Einen vorhandenen Schlüssel importieren, einen neuen erzeugen und vor der Nutzung nach Face ID fragen lassen.</span></a></li>
+                    <li><a href="host-keys.html"><b>Host-Schlüssel</b><span>Was ein Host-Schlüssel ist, warum ein geänderter die Verbindung stoppt und wie du einem neuen Schlüssel vertraust, nachdem du ihn geprüft hast.</span></a></li>
+                    <li><a href="mosh.html"><b>Mosh</b><span>Verbunden bleiben, wenn das Netz wechselt oder das iPad schläft: was Mosh auf dem Server braucht und was ohne passiert.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-terminal">
+                <h2 id="g-terminal">Sessions &amp; Terminal</h2>
+                <ul>
+                    <li><a href="sessions.html"><b>Sessions, die weiterlaufen</b><span>Wie Tabs in tmux auf dem Server weiterlaufen, was das Schließen eines Tabs bewirkt und wie du eine Session übernimmst, die du woanders gestartet hast.</span></a></li>
+                    <li><a href="key-bar.html"><b>Die Tastenleiste und Kurzbefehle</b><span>Die Tasten über der Bildschirmtastatur und alle Tastaturkurzbefehle von Astro Terminal.</span></a></li>
+                    <li><a href="files.html"><b>Dateien</b><span>Die Dateien eines Servers in der App oder in der Dateien-App durchsuchen, in anderen Apps bearbeiten und per Drag-and-drop hochladen.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-ai">
+                <h2 id="g-ai">KI &amp; Agenten</h2>
+                <ul>
+                    <li><a href="ask-ai.html"><b>KI fragen</b><span>Markier eine Zeile, frag, was sie bedeutet, und bekomm eine Antwort von Apple Intelligence auf deinem iPad.</span></a></li>
+                    <li><a href="agents.html"><b>Coding-Agenten</b><span>Erfahre, wenn ein Agent auf dich wartet, und verfolge lange Befehle auf dem Sperrbildschirm.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-privacy">
+                <h2 id="g-privacy">Datenschutz &amp; Sicherheit</h2>
+                <ul>
+                    <li><a href="privacy.html"><b>Datenschutz und Sicherheit</b><span>Deine Schlüssel bleiben auf deinem iPad. Kein Konto, kein Tracking und nichts zwischen dir und deinen Servern.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-trouble">
+                <h2 id="g-trouble">Fehlerbehebung</h2>
+                <ul>
+                    <li><a href="troubleshooting.html"><b>Wenn eine Verbindung scheitert</b><span>Was du prüfst, wenn ein Server nicht gefunden wird, nicht antwortet, die Verbindung ablehnt oder deinen Schlüssel nicht annimmt.</span></a></li>
+                    <li><a href="contact.html"><b>Kontakt</b><span>Fragen, Fehler und Sicherheitsprobleme: So erreichst du einen Menschen.</span></a></li>
+                </ul>
+            </section>
+    </div>
+    <p class="help-more">Nicht gefunden? <a href="contact.html">Schreib uns</a>, und ein Mensch liest es.</p>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

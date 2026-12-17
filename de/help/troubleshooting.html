@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenn eine Verbindung scheitert · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Wenn eine Verbindung scheitert. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Was du prüfst, wenn ein Server nicht gefunden wird, nicht antwortet, die Verbindung ablehnt oder deinen Schlüssel nicht annimmt.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/troubleshooting.html">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/troubleshooting.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/troubleshooting.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/troubleshooting.html" hreflang="en" lang="en">EN</a><a href="troubleshooting.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html" aria-current="page">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Fehlerbehebung</p>
+        <h1>Wenn eine Verbindung scheitert</h1>
+        <p class="lede">Die meisten Verbindungsprobleme sind eins von fünf. Keins davon ist persönlich gemeint.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#not-found">„Couldn’t find“: Server nicht gefunden</a></li>
+            <li><a href="#timeout">„The server didn’t answer in time“</a></li>
+            <li><a href="#refused">„Couldn’t connect: Connection refused“</a></li>
+            <li><a href="#denied">Der Server nimmt deinen Schlüssel oder dein Passwort nicht an</a></li>
+            <li><a href="#dropped">Die Verbindung bricht immer wieder ab</a></li>
+            <li><a href="#mosh">Mosh öffnet stattdessen per SSH</a></li>
+            <li><a href="#host-key">Der Host-Schlüssel hat sich geändert</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Wenn eine Verbindung scheitert</h2>
+        <section id="not-found" aria-labelledby="not-found-h">
+            <h2 id="not-found-h">„Couldn’t find“: Server nicht gefunden</h2>
+            <p>Der Name ließ sich in keine Adresse auflösen. Prüf die Schreibweise, versuch es mit der IP-Adresse und prüf, ob das iPad online ist. Ein Name, der nur in einem Firmennetz oder VPN funktioniert, braucht dieses VPN.</p>
+        </section>
+        <section id="timeout" aria-labelledby="timeout-h">
+            <h2 id="timeout-h">„The server didn’t answer in time“</h2>
+            <p>Innerhalb von 15 Sekunden kam keine Antwort. Meistens ist es eins davon:</p>
+            <ul><li>Die Maschine ist aus oder schläft.</li><li>Eine Firewall oder Sicherheitsgruppe blockiert Port 22 oder den Port, den du eingestellt hast.</li><li>Der Server ist nur über ein VPN erreichbar, das auf dem iPad nicht verbunden ist.</li></ul>
+        </section>
+        <section id="refused" aria-labelledby="refused-h">
+            <h2 id="refused-h">„Couldn’t connect: Connection refused“</h2>
+            <p>Die Maschine hat geantwortet, aber auf dem Port lauscht nichts. Prüf, ob der SSH-Server läuft, etwa mit <code>sudo systemctl status ssh</code>, und ob der Port in Astro Terminal zu dem in der <code>sshd_config</code> passt.</p>
+        </section>
+        <section id="denied" aria-labelledby="denied-h">
+            <h2 id="denied-h">Der Server nimmt deinen Schlüssel oder dein Passwort nicht an</h2>
+            <p>Die Verbindung hat geklappt, die Anmeldung nicht. Prüf, ob:</p>
+            <ul><li>der Benutzername stimmt. Viele Cloud-Images nutzen <code>ubuntu</code>, <code>ec2-user</code> oder <code>admin</code>, nicht <code>root</code>.</li><li>dein öffentlicher Schlüssel in der <code>~/.ssh/authorized_keys</code> dieses Benutzers steht und der Ordner privat ist: <code>chmod 700 ~/.ssh</code> und <code>chmod 600 ~/.ssh/authorized_keys</code>.</li><li>der Server noch Passwörter annimmt. Dann legt <b>Install key</b> deinen Schlüssel für dich dort ab.</li></ul>
+        </section>
+        <section id="dropped" aria-labelledby="dropped-h">
+            <h2 id="dropped-h">Die Verbindung bricht immer wieder ab</h2>
+            <p>Astro Terminal prüft die Verbindung alle 30 Sekunden und verbindet einen Tab von selbst neu, bis zu 12 Versuche, während tmux deine Arbeit weiterlaufen lässt. In einem Netz, das oft wechselt, etwa im Zug oder am Handy-Hotspot, schalte für den Server <a href="mosh.html">Mosh</a> ein.</p>
+        </section>
+        <section id="mosh" aria-labelledby="mosh-h">
+            <h2 id="mosh-h">Mosh öffnet stattdessen per SSH</h2>
+            <p>Der Tab sagt dir, warum. „mosh-server isn’t on“ heißt, dass es auf dem Server installiert werden muss. „No Mosh reply“ heißt, dass die UDP-Pakete nicht durchkamen: Öffne die UDP-Ports 60000 bis 61000 in der Firewall des Servers und auch in der Sicherheitsgruppe oder den Firewall-Regeln deines Cloud-Anbieters.</p>
+        </section>
+        <section id="host-key" aria-labelledby="host-key-h">
+            <h2 id="host-key-h">Der Host-Schlüssel hat sich geändert</h2>
+            <p>Dieser Stopp ist Absicht. Siehe <a href="host-keys.html#trust">Dem neuen Schlüssel vertrauen</a>.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-troubleshooting">
+            <h2 id="rel-troubleshooting">Verwandte Themen</h2>
+            <ul>
+                <li><a href="host-keys.html">Host-Schlüssel</a></li>
+                <li><a href="mosh.html">Mosh</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

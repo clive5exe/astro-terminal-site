@@ -225,6 +225,7 @@ kbd { font: 500 0.88em/1 var(--mono); padding: 3px 6px; border-radius: 6px; back
 .doc .ctas { justify-content: flex-start; margin-top: 18px; }
 .draft { margin-top: 26px; padding: 14px 18px; border-radius: 14px; background: var(--bg-2); color: var(--text-2); font-size: 15px; }
 .todo { color: var(--todo); }
+[data-release][hidden] { display: none !important; }
 
 /* ---------- cloud: words, then a moving row of provider tiles ---------- */
 .cloud { max-width: 1240px; margin: 0 auto; padding: 130px 24px 0; }
@@ -483,23 +484,41 @@ h1, h2, h3 { text-wrap: balance; }
 .lv-chev { width: 14px; height: 14px; color: #6b6b6b; }
 .lv-grp i { font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0; color: #9a9a9a; background: #1b1b1d; padding: 2px 5px; border-radius: 4px; }
 .lv-n { margin-left: auto; font-size: 13px; color: #6b6b6b; }
-.lv-srv { height: 30px; display: flex; align-items: center; padding: 0 10px 0 14px; }
-.lv-srv .lv-os { width: 22px; height: 22px; flex: none; border-radius: 6px; background: #1b1b1d; display: grid; place-items: center; color: #d6d6d6; }
+/* The sidebar's rows, as in the app (App/Design/Sidebar.swift, ServerSessions.swift, SidebarCloud.swift). */
+.lv-srv { height: 30px; display: flex; align-items: center; padding: 0 6px 0 14px; }
+.lv-srv .lv-os, .lv-st { width: 22px; height: 22px; flex: none; border-radius: 6px; background: #1b1b1d; display: grid; place-items: center; color: #d6d6d6; }
 .lv-srv .lv-os svg { width: 13px; height: 13px; }
-.lv-srv b { margin-left: 10px; font-size: 15px; font-weight: 500; color: #f5f5f5; white-space: nowrap; }
-.lv-state { margin-left: auto; padding-left: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #8a8a8a; white-space: nowrap; }
-.lv-srv.off b, .lv-srv.off .lv-os { color: #6b6b6b; }
-.lv-spin { width: 11px; height: 11px; border-radius: 50%; border: 1.6px solid #8a8a8a; border-top-color: transparent; animation: lv-spin 0.9s linear infinite; }
+/* A stopped (power), starting (the spinner) or gone (a dashed circle) machine: the glyph replaces its mark. */
+.lv-st:empty { display: none; }
+.lv-st:not(:empty) + .lv-os { display: none; }
+.lv-st svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lv-srv.off .lv-st { color: #8a8a8a; }
+.lv-srv.gone .lv-st { color: #5c5c5c; }
+.lv-srv.busy .lv-st { color: #f5f5f5; }
+.lv-srv.busy .lv-st svg { animation: lv-spin 0.9s linear infinite; }
 @keyframes lv-spin { to { transform: rotate(360deg); } }
-.lv-ses { height: 28px; margin-left: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 8px; border-radius: 8px; font-size: 14px; color: #d6d6d6; }
-.lv-ses .lv-ic { width: 15px; height: 15px; }
-.lv-ses.on { background: #1c1c1c; color: #fff; }
-.lv-note { margin-left: auto; font-size: 12.5px; color: #6b6b6b; }
-.lv-file { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-top: 1px solid #161616; font-size: 15px; color: #d6d6d6; }
-.lv-file code { margin-left: auto; font-size: 12.5px; color: #6b6b6b; }
-.lv-foot { position: absolute; left: 22px; right: 22px; bottom: 18px; height: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #8a8a8a; }
-.lv-foot > span:not(.lv-ic) { color: #6b6b6b; }
-.lv-foot .lv-r { margin-left: auto; margin-right: 10px; }
+.lv-srv b { margin-left: 10px; font-size: 15px; font-weight: 500; color: #f5f5f5; white-space: nowrap; }
+.lv-srv.off b { color: #8a8a8a; }
+.lv-state { margin-left: auto; padding-left: 8px; font-size: 12.5px; color: #8a8a8a; white-space: nowrap; }
+.lv-more { width: 13px; height: 13px; margin: 0 5px 0 9px; color: #6b6b6b; transition: transform 0.2s; }
+.lv-srv.open .lv-more { transform: rotate(90deg); }
+/* A session: the server's mark, its name, then "<tmux session> · <state>"; new output lights the second line. */
+.lv-ses { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 44px; border-radius: 9px; }
+.lv-ses .lv-os { width: 17px; height: 17px; flex: none; display: grid; place-items: center; color: #d6d6d6; }
+.lv-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.lv-tx b { font-size: 14px; font-weight: 500; color: #f5f5f5; white-space: nowrap; }
+.lv-tx span { font-size: 12.5px; color: #8a8a8a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-ses.lit .lv-tx span { color: #f5f5f5; }
+.lv-ses.on { background: #1c1c1c; }
+.lv-file { height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 14px; font-size: 15px; font-weight: 500; color: #f5f5f5; }
+.lv-tile { width: 22px; height: 22px; flex: none; border-radius: 6px; background: #1b1b1d; display: grid; place-items: center; color: #d6d6d6; }
+.lv-tile svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lv-file > span:last-child { font-size: 13px; font-weight: 400; color: #8a8a8a; white-space: nowrap; }
+/* The footer: "Keys stay on this iPad", then Settings and Add server. */
+.lv-foot { position: absolute; left: 20px; right: 14px; bottom: 12px; height: 44px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #bdbdbd; }
+.lv-foot .lv-ic { width: 17px; height: 17px; color: #8a8a8a; }
+.lv-foot .lv-r, .lv-foot .lv-r + .lv-ic { width: 20px; height: 20px; color: #bdbdbd; }
+.lv-foot .lv-r { margin-left: auto; margin-right: 16px; }
 .lv-card { position: absolute; left: 287px; top: 28px; width: 1082px; height: 996px; border-radius: 16px; background: var(--tb, #000); overflow: hidden; }
 .lv-tabs { height: 48px; display: flex; align-items: center; gap: 4px; padding: 0 10px; background: #060606; border-bottom: 1px solid #161616; }
 .lv-tab { height: 32px; display: flex; transition: background 0.2s; align-items: center; gap: 7px; padding: 0 12px; border-radius: 16px; font-size: 15px; color: #9a9a9a; white-space: nowrap; }
@@ -558,6 +577,8 @@ html.black { --us: #18181b; }
 
 /* the four that only Astro Terminal has together */
 .cmp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.cmp-tiles:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .cmp-tiles:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); } }
 .cmp-tile { display: flex; flex-direction: column; padding: 24px 22px 26px; border-radius: 18px; background: var(--row); }
 .cmp-tile-top { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
 .cmp-tile-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -776,3 +797,149 @@ html:not(.black) .ask-step:focus-visible, html:not(.black) .ask-step h3 button:f
 /* A finger: a soft circle where it lands (the hero's touch). */
 .al-touch { position: absolute; left: 0; top: 0; display: none; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, 0.26);
     box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 4px 16px rgba(0, 0, 0, 0.45); }
+
+/* ---------- pricing (home, 1.1 only): what's free, then what Pro adds, as two plain lists, and one line for the price.
+   No boxes, no outlines, no badges (owner, 16 Dec 2026: the two price cards are gone) ---------- */
+.pricing { max-width: 1240px; margin: 0 auto; padding: 150px 24px 0; }
+.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 72px; max-width: 860px; margin-top: 52px; }
+.tier h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; color: var(--text); }
+.tier ul { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.tier li { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.tiers-price { max-width: 640px; margin-top: 48px; font-size: 18px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.pricing > .note { max-width: 640px; margin-top: 10px; }
+@media (max-width: 960px) { .pricing { padding: 96px 20px 0; } }
+@media (max-width: 680px) {
+    .tiers { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; }
+    .tiers-price { margin-top: 40px; font-size: 17px; }
+}
+
+/* ---------- the bar between tablet and desktop: tighter, and the links go before anything wraps ---------- */
+.bar nav a { white-space: nowrap; }
+@media (max-width: 1239px) {
+    .bar-in { gap: 18px; }
+    .bar nav { gap: 16px; }
+    .bar .brand .wordmark { height: 15px; }
+}
+@media (max-width: 1120px) {
+    .bar nav { display: none; }
+    .lang { margin-left: auto; }
+    .bar .btn.small { margin-left: 0; }
+}
+
+/* ---------- Help (help/, 16 Dec 2026): search first, topics in groups, articles with "On this page". Tone and shadow, no outlines ---------- */
+.help-land { max-width: 1040px; margin: 0 auto; padding: 88px 24px 120px; }
+.help-land h1 { font-size: clamp(34px, 5vw, 48px); line-height: 1.08; font-weight: 650; letter-spacing: -0.028em; }
+.help-land .lead { max-width: 620px; margin-top: 16px; font-size: 17px; line-height: 1.65; color: var(--text-2); }
+
+/* search: one field, results drop under it */
+.hs { position: relative; max-width: 680px; margin-top: 36px; }
+.hs-field { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px 0 18px; border-radius: 16px; background: var(--us); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 44px rgba(0, 0, 0, 0.5); transition: background 0.2s, box-shadow 0.2s; cursor: text; }
+.hs-field:focus-within { background: #202024; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 18px 44px rgba(0, 0, 0, 0.5); }
+.hs-field > svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--text-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hs input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--text); font: 400 16px/1 var(--mono); letter-spacing: -0.01em; outline: none; -webkit-appearance: none; appearance: none; }
+.hs input::placeholder { color: var(--text-3); opacity: 1; }
+.hs input::-webkit-search-cancel-button, .hs input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.hs-key { flex: none; padding: 5px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); font: 500 12px/1 var(--mono); color: var(--text-3); }
+.hs:focus-within .hs-key { display: none; }
+@media (hover: none) { .hs-key { display: none; } }
+.hs-list { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: min(480px, 62vh); max-height: min(480px, 62svh); overflow: auto; overscroll-behavior: contain; padding: 6px; border-radius: 16px; background: #141416; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 4px 14px rgba(0, 0, 0, 0.5); }
+.hs-hit { display: block; padding: 11px 12px 12px; border-radius: 10px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.hs-hit[aria-selected="true"] { background: rgba(255, 255, 255, 0.08); }
+.hs-path { display: block; font-size: 12px; line-height: 1.4; color: var(--text-3); }
+.hs-title { display: block; margin-top: 2px; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.hs-snip { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.hs mark { padding: 0 1px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); color: var(--text); }
+.hs-empty { padding: 14px 12px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.hs-empty p + p { margin-top: 6px; }
+.hs-empty b { font-weight: 500; color: var(--text); }
+.hs-empty a { color: var(--text); }
+
+/* the landing page's topic groups: tone panels, no outlines */
+.help-groups { columns: 3 290px; column-gap: 16px; margin-top: 64px; }
+.hg { break-inside: avoid; margin-bottom: 16px; padding: 24px 24px 26px; border-radius: 18px; background: var(--row); }
+.hg h2 { font: 600 13px/1.3 var(--sans); letter-spacing: 0; color: var(--text-3); }
+.hg ul { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hg a { display: block; text-decoration: none; }
+.hg a b { display: block; font: 600 16px/1.35 var(--sans); letter-spacing: -0.01em; color: var(--text); }
+.hg a span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
+.hg a:hover b { text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 3px; }
+.help-more { margin-top: 40px; font-size: 15px; color: var(--text-2); }
+.help-more a { color: var(--text); }
+
+/* an article: topics on the left, the answer in the middle, On this page on the right */
+.help-page { display: grid; grid-template-columns: 220px minmax(0, 1fr) 190px; column-gap: 56px; align-items: start; max-width: var(--wide); margin: 0 auto; padding: 56px 24px 120px; }
+.help-side { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 84px; }
+.help-head, .help-body { grid-column: 2; max-width: 680px; }
+.help-head { grid-row: 1; }
+.help-body { grid-row: 2; }
+.toc { grid-column: 3; grid-row: 1 / span 2; position: sticky; top: 84px; }
+.help-side .hs { margin-top: 0; }
+.help-side .hs-field { height: 42px; padding: 0 10px 0 12px; gap: 10px; border-radius: 12px; box-shadow: none; }
+.help-side .hs-field:focus-within { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22); }
+.help-side .hs-field > svg { width: 16px; height: 16px; }
+.help-side .hs input { font-size: 14px; }
+.help-side .hs-list { right: auto; width: min(520px, calc(100vw - 48px)); }
+.help-nav { max-height: calc(100vh - 150px); max-height: calc(100svh - 150px); margin-top: 18px; padding-bottom: 24px; overflow: auto; overscroll-behavior: contain; }
+.help-nav p { margin: 16px 0 4px 10px; font: 600 12px/1.3 var(--sans); color: var(--text-3); }
+.help-nav p:first-child { margin-top: 0; }
+.help-nav a { display: block; padding: 5px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4; color: var(--text-2); text-decoration: none; }
+.help-nav a:hover { color: var(--text); }
+.help-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.07); color: var(--text); }
+.help-nav .home { margin-bottom: 4px; color: var(--text); }
+.crumbs { font-size: 13px; color: var(--text-3); }
+.crumbs a { color: var(--text-2); text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.help-head h1 { margin-top: 14px; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; font-weight: 650; letter-spacing: -0.026em; }
+.help-head .lede { margin-top: 14px; font-size: 17px; line-height: 1.65; color: var(--text-2); }
+.toc p { font: 600 12px/1.3 var(--sans); color: var(--text-3); }
+.toc ul { display: flex; flex-direction: column; gap: 9px; margin: 12px 0 0; padding: 0; list-style: none; }
+.toc a { font-size: 13px; line-height: 1.4; color: var(--text-3); text-decoration: none; transition: color 0.2s; }
+.toc a:hover, .toc a[aria-current] { color: var(--text); }
+.help-body section { padding-top: 48px; scroll-margin-top: 72px; }
+.help-body h2 { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.014em; }
+.help-body p, .help-body li { color: var(--text-2); font-size: 15px; line-height: 1.7; }
+.help-body p { margin-top: 12px; }
+.help-body ul, .help-body ol { margin: 12px 0 0; padding-left: 22px; }
+.help-body li + li { margin-top: 6px; }
+.help-body li::marker { color: var(--text-3); }
+.help-body a { color: var(--text); }
+.help-body b { font-weight: 500; color: var(--text); }
+.help-body code { overflow-wrap: anywhere; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); font: 0.88em/1.4 var(--mono); color: var(--text); }
+.help-body kbd { white-space: nowrap; }
+.keys { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14.5px; }
+.keys th, .keys td { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); text-align: left; vertical-align: baseline; font-weight: 400; color: var(--text-2); }
+.keys td { padding-left: 16px; text-align: right; white-space: nowrap; }
+.keys tr:last-child > * { border-bottom: 0; }
+.help-end { margin-top: 64px; padding: 26px 26px 28px; border-radius: 18px; background: var(--row); }
+.help-end h2 { font: 600 13px/1.3 var(--sans); letter-spacing: 0; color: var(--text-3); }
+.help-end ul { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.help-end li { margin: 0; font-size: 15px; }
+.help-end li + li { margin-top: 0; }
+.help-end .stuck { margin-top: 20px; font-size: 14px; color: var(--text-2); }
+@media (max-width: 1180px) {
+    .help-page { grid-template-columns: 200px minmax(0, 1fr); column-gap: 44px; }
+    .help-side { grid-row: 1 / span 3; }
+    .toc { grid-column: 2; grid-row: 2; position: static; max-width: 680px; margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: var(--row); }
+    .help-body { grid-row: 3; }
+}
+@media (max-width: 820px) {
+    .help-land { padding: 64px 20px 96px; }
+    .help-groups { margin-top: 48px; }
+    .help-page { grid-template-columns: minmax(0, 1fr); padding: 28px 20px 96px; }
+    .help-side { grid-column: 1; grid-row: 1; position: static; }
+    .help-nav { display: none; }
+    .help-side .hs-list { width: auto; right: 0; }
+    .help-head { grid-column: 1; grid-row: 2; margin-top: 32px; }
+    .toc { grid-column: 1; grid-row: 3; }
+    .help-body { grid-column: 1; grid-row: 4; }
+}
+@media (max-width: 560px) {
+    .help-groups { columns: 1; }
+    .hs-key { display: none; }
+    .hs-field { padding-right: 16px; }
+    .hs-field { height: 52px; }
+    .hg { padding: 22px 20px 24px; }
+    .help-end { padding: 22px 20px 24px; }
+}
+/* iOS zooms into inputs under 16 px; the side search keeps 16 px where it's touched */
+@media (max-width: 820px) { .help-side .hs input { font-size: 16px; } .help-side .hs-field { height: 48px; } }

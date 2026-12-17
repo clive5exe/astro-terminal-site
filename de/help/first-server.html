@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deinen ersten Server hinzufügen · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Deinen ersten Server hinzufügen. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Einen Server hinzufügen, einen ssh-Befehl einfügen, deine SSH-Konfiguration importieren oder die eingebaute Demo ausprobieren.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://clive5exe.github.io/astro-terminal-site/de/help/first-server.html">
+<link rel="alternate" hreflang="en" href="https://clive5exe.github.io/astro-terminal-site/help/first-server.html">
+<link rel="alternate" hreflang="de" href="https://clive5exe.github.io/astro-terminal-site/de/help/first-server.html">
+<link rel="alternate" hreflang="x-default" href="https://clive5exe.github.io/astro-terminal-site/help/first-server.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/first-server.html" hreflang="en" lang="en">EN</a><a href="first-server.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html" aria-current="page">Deinen ersten Server hinzufügen</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Erste Schritte</p>
+        <h1>Deinen ersten Server hinzufügen</h1>
+        <p class="lede">Jede Flotte beginnt mit einem Server, meistens benannt nach etwas, das man später bereut.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#add">Einen Server hinzufügen</a></li>
+            <li><a href="#paste">Einfach einfügen</a></li>
+            <li><a href="#import">Deine SSH-Konfiguration importieren</a></li>
+            <li><a href="#demo">Die Demo ausprobieren</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Deinen ersten Server hinzufügen</h2>
+        <section id="add" aria-labelledby="add-h">
+            <h2 id="add-h">Einen Server hinzufügen</h2>
+            <p>Drück <kbd>⇧⌘N</kbd> oder tippe in der Seitenleiste neben Servers auf <b>+</b>. Du kannst auch <kbd>⌘K</kbd> öffnen und <b>Add server…</b> wählen.</p>
+            <ol><li>Tipp die Adresse in <b>Address</b> ein oder füg sie ein.</li><li>Wähl unter <b>Sign in with</b> entweder <b>Key</b> oder <b>Password</b>. Hast du noch keinen Schlüssel, erzeugt <b>New key</b> einen.</li><li>Tippe auf <b>Connect</b> oder auf <b>Save without connecting</b>.</li></ol>
+            <p>Bei der ersten Verbindung zeigt Astro Terminal den Fingerabdruck des Servers und fragt, ob du ihm vertraust. Siehe <a href="host-keys.html">Host-Schlüssel</a>.</p>
+        </section>
+        <section id="paste" aria-labelledby="paste-h">
+            <h2 id="paste-h">Einfach einfügen</h2>
+            <p>Das Adressfeld versteht die meisten Schreibweisen einer Adresse und übernimmt Benutzer, Host und Port für dich:</p>
+            <ul><li><code>db.example.net</code>, <code>deploy@db.example.net</code> oder <code>deploy@db.example.net:2222</code></li><li><code>ssh://deploy@db.example.net:2222</code></li><li>Einen ganzen Befehl wie <code>ssh -p 2222 -J bastion deploy@db.example.net</code>. Der Jump-Host kommt mit.</li><li>IPv6-Adressen, mit oder ohne eckige Klammern.</li></ul>
+            <p>Fügst du in <kbd>⌘K</kbd> eine Adresse ein, die zu keinem gespeicherten Server passt, bietet die Palette an, sie als Server hinzuzufügen.</p>
+        </section>
+        <section id="import" aria-labelledby="import-h">
+            <h2 id="import-h">Deine SSH-Konfiguration importieren</h2>
+            <p>Öffne <kbd>⌘K</kbd> und wähl <b>Import SSH config</b>. Füg deine Konfiguration ein oder wähl die Datei, dann such dir die Hosts aus. Jump-Hosts bleiben erhalten.</p>
+            <p>Private Schlüssel werden nicht aus der Konfiguration gelesen. Füg sie unter <a href="keys.html">Schlüssel</a> hinzu. <code>Include</code>-Zeilen werden nicht verfolgt und <code>Match</code>-Blöcke übersprungen.</p>
+            <p>An derselben Stelle importierst du auch eine <code>known_hosts</code>-Datei oder eine Serverliste als CSV.</p>
+        </section>
+        <section id="demo" aria-labelledby="demo-h">
+            <h2 id="demo-h">Die Demo ausprobieren</h2>
+            <p>Ein Demo-Server ist eingebaut. Er funktioniert offline und braucht keine Einrichtung. Öffne <b>Demo</b> in der Seitenleiste oder in <kbd>⌘K</kbd>.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-first-server">
+            <h2 id="rel-first-server">Verwandte Themen</h2>
+            <ul>
+                <li><a href="keys.html">Schlüssel und Face ID</a></li>
+                <li><a href="host-keys.html">Host-Schlüssel</a></li>
+                <li><a href="sessions.html">Sessions, die weiterlaufen</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>
