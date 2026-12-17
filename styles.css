@@ -309,6 +309,16 @@ kbd { font: 500 0.88em/1 var(--mono); padding: 3px 6px; border-radius: 6px; back
 /* ---------- the hero iPad: Apple's iPad Pro (M5) 13" Space Black body (Apple Design Resources), screen composited in ---------- */
 .device { max-width: 1180px; margin: 72px auto 0; padding: 0 24px; }
 .device-img { width: 100%; height: auto; filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.55)); }
+/* The iPhone stands in front of the iPad, bottom right, about a third of it over the iPad; it moves in where the
+   page is too narrow to let it hang out, and goes on phone-width screens. */
+.device { position: relative; }
+.hero-phone { position: absolute; z-index: 2; bottom: -3%; width: 21%; height: auto; right: max(calc(24px - 13%), calc(50% - 50vw + 12px)); filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.7)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)); pointer-events: none; }
+@media (max-width: 900px) { .hero-phone { width: 19%; right: 3%; bottom: -2%; } }
+@media (max-width: 560px) { .hero-phone { display: none; } }
+/* iPhones on a space card: the screen is the phone itself, no card corners or shadow box. */
+.shot .screen.phone { width: auto; height: 90%; border-radius: 0; box-shadow: none; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.65)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45)); }
+.phone-row { display: flex; align-items: center; justify-content: center; gap: 4%; width: 100%; }
+.phone-row .phone { width: 24%; height: auto; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.65)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45)); }
 
 /* ---------- the story: pillars, deep dives, features, security, get started ---------- */
 :root { --row: #f3f3f4; }

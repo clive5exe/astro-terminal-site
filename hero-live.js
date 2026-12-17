@@ -111,7 +111,7 @@
                 <div class="bt"><span>Reconnect</span><span>Files</span><span class="x">Close tab</span></div>
             </div>
             <div class="ask">
-                <div class="hd"><span class="hb-ic">${ic.lines}</span>Line 7 · backup on api-1<span class="hb-ic x">${ic.x}</span></div>
+                <div class="hd"><span class="hb-ic">${ic.lines}</span>Line 22 · backup on api-1<span class="hb-ic x">${ic.x}</span></div>
                 <span class="pill">Explain</span>
                 <p>The disk that holds <code>/mnt/backups</code> is full. It may be a different disk from the rest of the system, so check that one first.</p>
                 <div class="cmd"><span>$</span> df -h /mnt/backups<span class="hb-ic">${ic.copy}</span></div>
@@ -234,12 +234,46 @@
         setTimeout(() => el.classList.remove("press"), hold ? 700 : 320);
         setTimeout(() => touch.classList.remove("on", "hold"), hold ? 1000 : 700);
     };
+    // Glass popovers: the panel and its arrow are one shape (a mask on .gl), so the see-through glass
+    // has no seam and no darker diamond where an arrow would overlap the panel. side: top | bottom | left;
+    // at: where the arrow's tip sits along that side, from the panel's top-left corner.
+    const GO = 12, GD = 10, GB = 12;
+    let gid = 0;
+    const glass = (el, side, at) => {
+        let g = el.querySelector(":scope > .gl");
+        if (!g) {
+            g = document.createElement("i");
+            g.className = "gl";
+            const id = `hb-gl${++gid}`;
+            g.innerHTML = `<svg><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".09"/></linearGradient></defs><path stroke="url(#${id})"/></svg>`;
+            el.prepend(g);
+        }
+        const w = el.offsetWidth, h = el.offsetHeight, rr = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 14;
+        const x0 = GO, y0 = GO, x1 = GO + w, y1 = GO + h, f = (n) => n.toFixed(1);
+        const tip = (bx, by, tx, ty, ex, ey) => {
+            // base start, tip, base end: straight flanks with a softly rounded tip
+            const k = 0.28, ax = tx + (bx - tx) * k, ay = ty + (by - ty) * k, cx = tx + (ex - tx) * k, cy = ty + (ey - ty) * k;
+            return ` L${f(bx)} ${f(by)} L${f(ax)} ${f(ay)} Q${f(tx)} ${f(ty)} ${f(cx)} ${f(cy)} L${f(ex)} ${f(ey)}`;
+        };
+        let d = `M${f(x0 + rr)} ${f(y0)}`;
+        if (side === "top") d += tip(x0 + at - GB, y0, x0 + at, y0 - GD, x0 + at + GB, y0);
+        d += ` L${f(x1 - rr)} ${f(y0)} A${rr} ${rr} 0 0 1 ${f(x1)} ${f(y0 + rr)} L${f(x1)} ${f(y1 - rr)} A${rr} ${rr} 0 0 1 ${f(x1 - rr)} ${f(y1)}`;
+        if (side === "bottom") d += tip(x0 + at + GB, y1, x0 + at, y1 + GD, x0 + at - GB, y1);
+        d += ` L${f(x0 + rr)} ${f(y1)} A${rr} ${rr} 0 0 1 ${f(x0)} ${f(y1 - rr)}`;
+        if (side === "left") d += tip(x0, y0 + at + GB, x0 - GD, y0 + at, x0, y0 + at - GB);
+        d += ` L${f(x0)} ${f(y0 + rr)} A${rr} ${rr} 0 0 1 ${f(x0 + rr)} ${f(y0)} Z`;
+        // A mask, not a clip-path: Chrome clips a backdrop-filter to the mask but not to a path() clip.
+        const m = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w + 2 * GO}" height="${h + 2 * GO}"><path d="${d}"/></svg>`)}")`;
+        g.style.webkitMaskImage = g.style.maskImage = m;
+        g.querySelector("path").setAttribute("d", d);
+    };
     const menu = (name, row) => {
         const m = $(`[data-menu="${name}"]`);
         if (!row) { m.classList.remove("on"); return; }
         const r = at2(row);
-        m.style.left = `${r.x + r.w - 26}px`;
+        m.style.left = `${r.x + r.w - 14}px`;
         m.style.top = `${r.y + r.h / 2 - 22}px`;
+        glass(m, "left", 22);
         m.classList.add("on");
     };
     const modal = (sel, on) => { $(".hb-scrim").classList.toggle("on", on); app.classList.toggle("modal", on); $(sel).classList.toggle("on", on); };
@@ -298,7 +332,11 @@
         [300, "    api-2  drained · swapped · " + span("t-G", "healthy ✔")],
         [260, span("t-G", "==> v1.8.3 is live") + " in 41s"],
     ];
-    const backup = ["tar: Removing leading `/' from member names", "/srv/app/uploads/", "/srv/app/uploads/2026-12/", "/srv/app/data/orders.db"];
+    const backup = ["tar: Removing leading `/' from member names", "/srv/app/", "/srv/app/uploads/", "/srv/app/uploads/2026-11/", "/srv/app/uploads/2026-11/inv-20117.pdf",
+        "/srv/app/uploads/2026-11/inv-20118.pdf", "/srv/app/uploads/2026-11/inv-20152.pdf", "/srv/app/uploads/2026-12/", "/srv/app/uploads/2026-12/inv-20409.pdf",
+        "/srv/app/uploads/2026-12/inv-20431.pdf", "/srv/app/uploads/2026-12/inv-20466.pdf", "/srv/app/uploads/2026-12/returns-1206.csv", "/srv/app/media/",
+        "/srv/app/media/catalog/", "/srv/app/media/catalog/hero-winter.jpg", "/srv/app/media/catalog/sku-48812.webp", "/srv/app/media/catalog/sku-48813.webp",
+        "/srv/app/data/", "/srv/app/data/sessions.db", "/srv/app/data/orders.db"];
     const ERR = "tar: /mnt/backups/app.tar: Cannot write: No space left on device";
     let rnd = 7;
     const rand = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647);
@@ -329,7 +367,17 @@
         set(L, out);
     };
     const P3 = prompt("azureuser", "staging", "~/shop");
-    const agentAsk = () => set(L, [P3 + esc("claude"), "", span("t-m", "✻ ") + "Clean the build and run the test suite", "",
+    const agentHist = [P3 + esc("docker compose logs --tail 6 api"),
+        ...["GET /healthz 200 1ms", "POST /cart/items 201 18ms", "GET /products?page=2 200 42ms", "POST /checkout 200 211ms", "GET /orders/20466 200 9ms", "POST /checkout 409 31ms"]
+            .map((l, i) => span("t-c", "api-1  | ") + span("t-dg", `09:1${4 + (i >> 1)}:0${i}Z `) + (l.includes(" 409 ") ? span("t-y", l) : l)),
+        P3 + esc("git log --oneline -4"), span("t-y", "c41e9a2") + " checkout: wait for the stock job in the spec", span("t-y", "7b02f3d") + " cart: keep the coupon when the cart merges",
+        span("t-y", "e9a11c0") + " api: 429 with Retry-After on burst", span("t-y", "5d7c2b8") + " build: pin node 22.12", P3 + esc("npm test"), "", "> shop@2.4.0 test", "> vitest run", "",
+        ...[["src/cart/cart.test.ts", 14, 212], ["src/cart/coupon.test.ts", 9, 88], ["src/checkout/checkout.test.ts", 11, 341], ["src/checkout/tax.test.ts", 6, 40], ["src/stock/stock.test.ts", 8, 129],
+            ["src/api/orders.test.ts", 17, 406], ["src/api/rate-limit.test.ts", 5, 1020], ["src/search/search.test.ts", 12, 233], ["src/users/session.test.ts", 9, 97], ["src/users/password.test.ts", 7, 310], ["src/mail/receipt.test.ts", 4, 61], ["src/mail/digest.test.ts", 3, 44], ["src/admin/refunds.test.ts", 8, 152], ["src/admin/audit.test.ts", 5, 71]]
+            .map(([f, n, ms]) => " " + span("t-G", "✓") + " " + f + span("t-dg", ` (${n} tests) ${ms}ms`)),
+        "", span("t-dg", " Test Files  ") + span("t-G", "18 passed") + span("t-dg", " (18)"), span("t-dg", "      Tests  ") + span("t-G", "128 passed") + span("t-dg", " (128)"), span("t-dg", "   Duration  14.20s"), "",
+        P3 + esc("git status -s"), span("t-r", " M") + " src/checkout/checkout.ts", span("t-r", " M") + " src/stock/stock.ts", span("t-r", "??") + " build/", ""];
+    const agentAsk = () => set(L, [...agentHist, P3 + esc("claude"), "", span("t-m", "✻ ") + "Clean the build and run the test suite", "",
         span("t-g", "● ") + span("t-b", "Bash") + "(npm run lint)", span("t-dg", "  ⎿  ✔ 0 problems"), "",
         span("t-g", "● ") + span("t-b", "Bash") + "(rm -rf build)", span("t-dg", "  ⎿  Remove the old build folder before the clean build"), "",
         " Do you want to proceed?", span("t-c", " ❯ 1. Yes"), "   2. No, and tell Claude what to do differently (esc)"]);
@@ -343,7 +391,7 @@
         rows.forEach(([name, note, ms], i) => {
             const g = i < n ? span("t-G", "✓") : i === n ? span("t-W", SPIN[f % 10]) : " ";
             const nm = i <= n ? name.padEnd(20) : span("t-dg", name.padEnd(20));
-            out.push(`${g} ${nm}${i < n ? span("t-w", note.padEnd(34)) + span("t-dg", ms) : i === n && i === 1 ? span("t-w", "Starting…") : ""}`);
+            out.push(`${g} ${nm}${i < n ? span("t-w", note.padEnd(34)) + span("t-dg", ms) : i === n && i === 1 ? span("t-w", "Starting…") : i === n && i === 2 ? span("t-w", "0:04 of up to 3:00") : ""}`);
         });
         set(R, []); set(L, out);
     };
@@ -394,7 +442,7 @@
     ev(0, () => { L.typed = { pre: P1, text: "" }; L.cursor = "none"; L.dirty = true; });
     ev(250, () => app.classList.add("split"));
     type(R, "./backup.sh", 350, 30);
-    backup.forEach((l, i) => ev(i ? 140 : 160, () => push(R, l)));
+    backup.forEach((l, i) => ev(i ? 30 : 160, () => push(R, i ? span(l.endsWith("/") ? "t-c" : "t-w", l) : l)));
     ev(260, () => push(R, ERR));
     ev(120, () => { push(R, "tar: Error is not recoverable: exiting now"); R.typed = { pre: PB, text: "" }; R.cursor = "blink"; });
 
@@ -407,7 +455,8 @@
         const hl = R.el.querySelector(".t-hl"), r = at2(hl), c = at2(card);
         const a = $(".ask");
         a.style.left = `${r.x - c.x - 6}px`;
-        a.style.top = `${r.y - c.y + r.h + 12}px`;
+        a.style.top = `${r.y - c.y - a.offsetHeight - GD - 4}px`;
+        glass(a, "bottom", 40);
         a.classList.add("on");
     });
     ev(1800, () => press($(".ask .btn")));
@@ -435,7 +484,25 @@
         show('[data-srv="10.0.4.12"], [data-ses="shell"], [data-tab="shell"]'); tight();
         setTab("shell");
         const P = prompt("deploy", "10.0.4.12", "~");
-        set(L, ["Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)", "", "Last login: Thu Dec 17 09:12:41 2026 from 10.0.4.1"], P);
+        const dir = (n) => span("t-b t-c", n), exe = (n) => span("t-b t-G", n);
+        set(L, ["Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)", "",
+            " * Documentation:  https://help.ubuntu.com", " * Management:     https://landscape.canonical.com", " * Support:        https://ubuntu.com/pro", "",
+            " System information as of Thu Dec 17 09:14:02 UTC 2026", "",
+            "  System load:  0.08               Processes:             131", "  Usage of /:   41.7% of 96.73GB   Users logged in:       0",
+            "  Memory usage: 23%                IPv4 address for eth0: 10.0.4.12", "  Swap usage:   0%", "",
+            "0 updates can be applied immediately.", "", "Last login: Thu Dec 17 09:12:41 2026 from 10.0.4.1",
+            P + esc("ls -l --color"), "total 36",
+            "drwxr-xr-x 4 deploy deploy 4096 Dec 16 22:41 " + dir("compose"), "drwxr-xr-x 2 deploy deploy 4096 Dec 12 08:03 " + dir("data"),
+            "-rwxr-xr-x 1 deploy deploy 1862 Dec 16 22:40 " + exe("deploy.sh"), "-rw-r--r-- 1 deploy deploy  934 Dec 16 22:41 docker-compose.yml",
+            "drwxr-xr-x 3 deploy deploy 4096 Dec 15 17:20 " + dir("logs"), "drwxr-xr-x 2 deploy deploy 4096 Dec 09 11:52 " + dir("nginx"),
+            "-rw-r--r-- 1 deploy deploy 2210 Dec 02 10:17 README.md", "drwxr-xr-x 2 deploy deploy 4096 Dec 14 19:05 " + dir("scripts"),
+            "-rwxr-xr-x 1 deploy deploy  611 Dec 14 19:05 " + exe("smoke-test.sh"),
+            P + esc("docker compose ps"),
+            span("t-b", "NAME      IMAGE              STATUS          PORTS"),
+            "api       shop/api:1.8.3     " + span("t-G", "Up 2 hours") + "      0.0.0.0:8080->8080/tcp",
+            "worker    shop/worker:1.8.3  " + span("t-G", "Up 2 hours"),
+            "redis     redis:7.4          " + span("t-G", "Up 6 days") + "       6379/tcp",
+            "nginx     nginx:1.27         " + span("t-y", "Restarting (1)") + "  0.0.0.0:443->443/tcp"], P);
         set(R, []);
     });
 
@@ -452,9 +519,9 @@
         setTab("release"); cs = 0; cloudSteps(1, 0);
     });
     for (let f = 1; f <= 9; f++) ev(110, () => cloudSteps(1, f));
-    ev(60, () => { health("api-2", "Running", "chip run"); glyph("api-2", ""); cloudSteps(2, 0); $(".hb-line b").textContent = "Waiting for SSH on api-2…"; $(".hb-line .d").textContent = "0:04 of up to 3:00"; $(".hb-line .bt").textContent = "Stop waiting"; $(".hb-line").classList.add("on"); });
+    ev(60, () => { health("api-2", "Running", "chip run"); glyph("api-2", ""); cloudSteps(2, 0); });
     for (let f = 1; f <= 6; f++) ev(110, () => cloudSteps(2, f));
-    ev(80, () => { $(".hb-line").classList.remove("on"); cloudSteps(3, 0); });
+    ev(80, () => cloudSteps(3, 0));
     ev(160, () => cloudSteps(4, 1));
     ev(160, () => cloudSteps(5, 2));
     ev(160, () => cloudSteps(6, 3));
@@ -469,7 +536,11 @@
     ev(220, () => { setTab("htop"); htop(); });
     ev(600, htop);
     ev(150, () => press($(".hb-info")));
-    ev(180, () => { $(".hb-pop").classList.add("on"); $(".hb-info").classList.add("open"); });
+    ev(180, () => {
+        const p = $(".hb-pop"), i = at2($(".hb-info")), c = at2(card);
+        glass(p, "top", i.x - c.x + i.w / 2 - p.offsetLeft);
+        p.classList.add("on"); $(".hb-info").classList.add("open");
+    });
     ev(700, htop);
     ev(900, () => { $(".hb-pop").classList.remove("on"); $(".hb-info").classList.remove("open"); });
 

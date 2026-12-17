@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Die eingebaute Shell · Hilfe · Astro Terminal</title>
 <meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Die eingebaute Shell. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Eine Shell, die auf dem iPad selbst läuft, ohne Server: 110 Befehle, von grep, awk und tar bis curl, jq und sqlite3, mit den Dateien in Documents und deinen verknüpften Ordnern.">
+<meta name="description" content="Eine Shell, die auf dem iPad selbst läuft, ohne Server: 112 Befehle, von grep, awk und tar bis curl, jq und sqlite3, mit den Dateien in Documents und deinen verknüpften Ordnern.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/de/help/local-shell.html">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/local-shell.html">
 <link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../../styles.css?v=59">
+<link rel="stylesheet" href="../../styles.css?v=60">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -94,7 +94,7 @@
         <ul>
             <li><a href="#open">Öffnen</a></li>
             <li><a href="#prompt">Der Prompt</a></li>
-            <li><a href="#commands">Alle Befehle (110)</a></li>
+            <li><a href="#commands">Alle Befehle (112)</a></li>
             <li><a href="#folders">Wo sie arbeitet</a></li>
             <li><a href="#ssh">Einen Server vom Prompt aus öffnen</a></li>
             <li><a href="#limits">Was sie nicht kann</a></li>
@@ -112,8 +112,8 @@
             <ul><li>Mit den Pfeiltasten nach oben und unten holst du frühere Zeilen zurück. Sie bleiben über Neustarts erhalten, und <code>history</code> listet sie.</li><li>Tab vervollständigt Befehle, Dateinamen, verknüpfte Ordner und nach <code>ssh</code> deine gespeicherten Server. Zweimal gedrückt, listet es die Treffer.</li><li>Pipes (<code>|</code>), Umleitungen (<code>&gt;</code> <code>&gt;&gt;</code> <code>&lt;</code> <code>2&gt;</code>), <code>;</code> <code>&amp;&amp;</code> <code>||</code>, <code>$VAR</code> und Platzhalter funktionieren.</li><li><b>ctrl</b> C bricht einen Befehl ab, <b>ctrl</b> L leert den Bildschirm, und <b>ctrl</b> A, E, K, U und W bearbeiten die Zeile wie in anderen Shells. <code>exit</code> oder <b>ctrl</b> D in einer leeren Zeile beendet die Shell.</li></ul>
         </section>
         <section id="commands" aria-labelledby="commands-h">
-            <h2 id="commands-h">Alle Befehle (110)</h2>
-            <p>Die Shell hat 110 Befehle. Tipp am Prompt <code>help</code> für dieselbe Liste, in Gruppen.</p>
+            <h2 id="commands-h">Alle Befehle (112)</h2>
+            <p>Die Shell hat 112 Befehle. Tipp am Prompt <code>help</code> für dieselbe Liste, in Gruppen.</p>
             <div><p><b>Python</b></p>
             <ul><li><code>python3</code>: Python 3 mit der Standardbibliothek</li><li><code>python</code>: wie python3</li></ul></div>
             <p><b>Dateien und Ordner</b></p>
@@ -130,6 +130,8 @@
             <ul><li><code>md5sum</code></li><li><code>sha1sum</code></li><li><code>sha224sum</code></li><li><code>sha256sum</code></li><li><code>sha384sum</code></li><li><code>sha512sum</code></li><li><code>b2sum</code>: BLAKE2</li><li><code>cksum</code>: CRC-Prüfsumme</li><li><code>sum</code></li><li><code>base64</code></li><li><code>base32</code></li><li><code>basenc</code>: base64, base32 und mehr</li><li><code>xxd</code>: ein Hex-Dump und zurück</li><li><code>od</code>: ein Oktal- oder Hex-Dump</li></ul>
             <p><b>Shell</b></p>
             <ul><li><code>echo</code></li><li><code>printf</code></li><li><code>env</code></li><li><code>printenv</code></li><li><code>export</code></li><li><code>setenv</code>: eine Variable setzen</li><li><code>unsetenv</code>: eine Variable entfernen</li><li><code>alias</code></li><li><code>unalias</code></li><li><code>type</code>: was ein Name ist</li><li><code>sh</code></li><li><code>test</code></li><li><code>[</code>: test</li><li><code>true</code></li><li><code>false</code></li><li><code>expr</code>: Rechnen und Textvergleiche</li><li><code>seq</code>: eine Zahlenfolge</li><li><code>yes</code></li><li><code>shuf</code>: Zeilen mischen</li><li><code>factor</code>: Primfaktoren</li><li><code>date</code></li><li><code>sleep</code></li><li><code>uname</code>: Gerät und Betriebssystem</li><li><code>whoami</code></li><li><code>id</code></li><li><code>history</code>: frühere Zeilen</li><li><code>folders</code>: deine verknüpften Ordner</li><li><code>clear</code></li><li><code>help</code>: diese Liste, in Gruppen</li><li><code>exit</code></li></ul>
+            <p><b>Weitere</b></p>
+            <ul><li><code>python</code></li><li><code>python3</code></li></ul>
             <p>Ein paar davon, darunter <code>jq</code>, <code>sqlite3</code>, <code>lua</code>, <code>diff</code> und <code>printf</code>, sind WebAssembly-Programme, die in der App stecken. Sie sehen nur Documents und den Ordner, in dem du gerade bist. <code>curl</code> folgt Weiterleitungen immer.</p>
         </section>
         <section id="folders" aria-labelledby="folders-h">
