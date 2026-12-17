@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server-Zustand · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Server-Zustand. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Last, Arbeitsspeicher, Festplatte und Laufzeit der Server, mit denen du verbunden bist, in Gelb und Rot, wenn etwas hoch läuft.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/de/help/server-health.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/help/server-health.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/help/server-health.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/server-health.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=56">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#local">Shell</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/server-health.html" hreflang="en" lang="en">EN</a><a href="server-health.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html">Astro Terminal auf dem iPhone</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <a href="local-shell.html">Die eingebaute Shell</a>
+            <p>Viele Server auf einmal</p>
+            <a href="run-on-servers.html">Auf mehreren Servern ausführen</a>
+            <a href="server-health.html" aria-current="page">Server-Zustand</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Viele Server auf einmal</p>
+        <h1>Server-Zustand</h1>
+        <p class="lede">Eine volle Platte lässt sich am besten am Tag davor reparieren.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#what">Was es zeigt</a></li>
+            <li><a href="#on">Einschalten</a></li>
+            <li><a href="#levels">Wann es gelb oder rot wird</a></li>
+            <li><a href="#details">Alle Zahlen sehen</a></li>
+            <li><a href="#how">Wie gelesen wird</a></li>
+            <li><a href="#pro">Teil von Pro</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Server-Zustand</h2>
+        <section id="what" aria-labelledby="what-h">
+            <h2 id="what-h">Was es zeigt</h2>
+            <p>Für jeden Server, auf dem du einen verbundenen Tab hast: die Last der letzten Minute, den belegten Arbeitsspeicher, wie voll die Root-Platte ist und wie lange er schon läuft. Zum Beispiel <code>load 0.42 · mem 39% · disk 71% · up 12d</code>.</p>
+        </section>
+        <section id="on" aria-labelledby="on-h">
+            <h2 id="on-h">Einschalten</h2>
+            <p>Geh zu <b>Settings › Connections › Server health</b>. Es steht auf <b>Off</b>, bis du etwas anderes wählst:</p>
+            <ul><li><b>Critical only</b>: neben jedem verbundenen Server in der Seitenleiste <b>healthy</b> in Grün oder der Wert, der hoch läuft, in Gelb oder Rot.</li><li><b>Where you are</b>: dasselbe, und dazu alle Zahlen unter dem Server, an dem du gerade arbeitest.</li></ul>
+            <p>Ein Wert im roten Bereich erscheint auch oben im Tab. Steht die Seitenleiste auf <b>Rail</b>, warnt auch das Zeichen eines roten Servers.</p>
+        </section>
+        <section id="levels" aria-labelledby="levels-h">
+            <h2 id="levels-h">Wann es gelb oder rot wird</h2>
+            <ul><li><b>Festplatte</b>: gelb ab 80&nbsp;%, rot ab 90&nbsp;%.</li><li><b>Arbeitsspeicher</b>: gelb ab 85&nbsp;%, rot ab 95&nbsp;%.</li><li><b>Last</b>: gelb ab 1 pro CPU, rot ab 2 pro CPU. Eine Last von 4 ist auf 8 CPUs in Ordnung und auf 2 rot.</li></ul>
+            <p>Die Laufzeit wird nie eingefärbt. Einen Wert, den der Server nicht liefert, lässt es weg.</p>
+        </section>
+        <section id="details" aria-labelledby="details-h">
+            <h2 id="details-h">Alle Zahlen sehen</h2>
+            <p>Tipp oben im Tab auf die Verbindungsdetails oder drück <kbd>⌘I</kbd>. Die Zeile <b>Health</b> zeigt jeden Wert, jeden in seiner Farbe.</p>
+        </section>
+        <section id="how" aria-labelledby="how-h">
+            <h2 id="how-h">Wie gelesen wird</h2>
+            <p>Alle 30 Sekunden führt Astro Terminal einen kurzen <code>sh</code>-Befehl über die SSH-Verbindung aus, die ein Tab schon offen hat. Er liest <code>/proc</code> unter Linux, <code>sysctl</code> und <code>vm_stat</code> unter macOS und den BSDs, und <code>df</code>. Installieren musst du nichts.</p>
+            <ul><li>Es öffnet nie eine eigene Verbindung: Gelesen werden nur Server mit einem verbundenen Tab in diesem Fenster.</li><li>Es pausiert, solange die App im Hintergrund ist.</li><li>Antwortet ein Server dreimal hintereinander nicht, fragt es über diese Verbindung nicht mehr.</li><li>Off liest gar nichts.</li></ul>
+        </section>
+        <section id="pro" aria-labelledby="pro-h">
+            <h2 id="pro-h">Teil von Pro</h2>
+            <p>Der Server-Zustand gehört zu <a href="pro.html">Pro</a>.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-server-health">
+            <h2 id="rel-server-health">Verwandte Themen</h2>
+            <ul>
+                <li><a href="run-on-servers.html">Auf mehreren Servern ausführen</a></li>
+                <li><a href="sessions.html">Sessions, die weiterlaufen</a></li>
+                <li><a href="pro.html">Pro und Preise</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

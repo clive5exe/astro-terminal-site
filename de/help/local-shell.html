@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die eingebaute Shell · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Die eingebaute Shell. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Eine Shell, die auf dem iPad selbst läuft, ohne Server: 110 Befehle, von grep, awk und tar bis curl, jq und sqlite3, mit den Dateien in Documents und deinen verknüpften Ordnern.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/de/help/local-shell.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/help/local-shell.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/help/local-shell.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/local-shell.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=56">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#local">Shell</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/local-shell.html" hreflang="en" lang="en">EN</a><a href="local-shell.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html">Astro Terminal auf dem iPhone</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <a href="local-shell.html" aria-current="page">Die eingebaute Shell</a>
+            <p>Viele Server auf einmal</p>
+            <a href="run-on-servers.html">Auf mehreren Servern ausführen</a>
+            <a href="server-health.html">Server-Zustand</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Sessions &amp; Terminal</p>
+        <h1>Die eingebaute Shell</h1>
+        <p class="lede">Für die Momente, in denen du eine Pipe und ein grep brauchst und kein Server in Reichweite ist.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#open">Öffnen</a></li>
+            <li><a href="#prompt">Der Prompt</a></li>
+            <li><a href="#commands">Alle Befehle (110)</a></li>
+            <li><a href="#folders">Wo sie arbeitet</a></li>
+            <li><a href="#ssh">Einen Server vom Prompt aus öffnen</a></li>
+            <li><a href="#limits">Was sie nicht kann</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Die eingebaute Shell</h2>
+        <section id="open" aria-labelledby="open-h">
+            <h2 id="open-h">Öffnen</h2>
+            <p>Drück <kbd>⌘T</kbd> und wähl <b>This iPad</b>, oder such <b>This iPad</b> in <kbd>⌘K</kbd>. <kbd>⌘T</kbd> öffnet immer einen neuen Tab; <kbd>⌘K</kbd> bringt dich zu dem, der schon offen ist. Der Tab heißt <b>This iPad</b> und zeigt ein iPad, wo sonst das Zeichen eines Servers steht.</p>
+            <p>Es gibt keinen Server und keine Anmeldung. Die Befehle laufen in der App selbst, und die Shell gehört zur kostenlosen App.</p>
+        </section>
+        <section id="prompt" aria-labelledby="prompt-h">
+            <h2 id="prompt-h">Der Prompt</h2>
+            <ul><li>Mit den Pfeiltasten nach oben und unten holst du frühere Zeilen zurück. Sie bleiben über Neustarts erhalten, und <code>history</code> listet sie.</li><li>Tab vervollständigt Befehle, Dateinamen, verknüpfte Ordner und nach <code>ssh</code> deine gespeicherten Server. Zweimal gedrückt, listet es die Treffer.</li><li>Pipes (<code>|</code>), Umleitungen (<code>&gt;</code> <code>&gt;&gt;</code> <code>&lt;</code> <code>2&gt;</code>), <code>;</code> <code>&amp;&amp;</code> <code>||</code>, <code>$VAR</code> und Platzhalter funktionieren.</li><li><b>ctrl</b> C bricht einen Befehl ab, <b>ctrl</b> L leert den Bildschirm, und <b>ctrl</b> A, E, K, U und W bearbeiten die Zeile wie in anderen Shells. <code>exit</code> oder <b>ctrl</b> D in einer leeren Zeile beendet die Shell.</li></ul>
+        </section>
+        <section id="commands" aria-labelledby="commands-h">
+            <h2 id="commands-h">Alle Befehle (110)</h2>
+            <p>Die Shell hat 110 Befehle. Tipp am Prompt <code>help</code> für dieselbe Liste, in Gruppen.</p>
+            <div><p><b>Python</b></p>
+            <ul><li><code>python3</code>: Python 3 mit der Standardbibliothek</li><li><code>python</code>: wie python3</li></ul></div>
+            <p><b>Dateien und Ordner</b></p>
+            <ul><li><code>ls</code></li><li><code>cd</code>: Ordner wechseln; allein zurück nach Documents</li><li><code>pwd</code></li><li><code>cp</code></li><li><code>mv</code></li><li><code>rm</code></li><li><code>mkdir</code></li><li><code>rmdir</code></li><li><code>touch</code></li><li><code>ln</code>: einen Link anlegen</li><li><code>link</code>: einen harten Link anlegen</li><li><code>unlink</code>: eine Datei entfernen</li><li><code>readlink</code>: wohin ein Link zeigt</li><li><code>realpath</code>: der volle Pfad</li><li><code>basename</code>: der letzte Teil eines Pfads</li><li><code>dirname</code>: ein Pfad ohne den letzten Teil</li><li><code>stat</code>: die Angaben zu einer Datei</li><li><code>du</code>: Platz, den ein Ordner belegt</li><li><code>df</code>: freier Platz</li><li><code>chmod</code></li><li><code>find</code></li><li><code>tree</code>: ein Ordner als Baum</li><li><code>split</code>: eine Datei in Stücke teilen</li><li><code>csplit</code>: eine Datei an passenden Zeilen teilen</li><li><code>truncate</code>: die Größe einer Datei festlegen</li><li><code>shred</code>: eine Datei vor dem Löschen überschreiben</li><li><code>dd</code>: Bytes blockweise kopieren</li></ul>
+            <p><b>Text</b></p>
+            <ul><li><code>cat</code></li><li><code>head</code></li><li><code>tail</code></li><li><code>grep</code></li><li><code>egrep</code>: grep -E</li><li><code>fgrep</code>: grep -F</li><li><code>sed</code></li><li><code>awk</code></li><li><code>sort</code></li><li><code>uniq</code></li><li><code>wc</code>: Zeilen, Wörter, Bytes zählen</li><li><code>tr</code>: Zeichen tauschen oder löschen</li><li><code>cut</code>: Spalten auswählen</li><li><code>paste</code>: Zeilen nebeneinander setzen</li><li><code>join</code>: zwei Dateien über ein Feld verbinden</li><li><code>comm</code>: gemeinsame Zeilen zweier sortierter Dateien</li><li><code>diff</code></li><li><code>tee</code>: in eine Datei und auf den Bildschirm schreiben</li><li><code>xargs</code>: Eingabe zu Argumenten machen</li><li><code>tac</code>: Zeilen rückwärts</li><li><code>nl</code>: Zeilen nummerieren</li><li><code>fold</code>: lange Zeilen umbrechen</li><li><code>fmt</code>: Absätze neu umbrechen</li><li><code>expand</code>: Tabs zu Leerzeichen</li><li><code>unexpand</code>: Leerzeichen zu Tabs</li><li><code>pr</code>: Text in Seiten setzen</li><li><code>ptx</code>: ein permutierter Index</li><li><code>tsort</code>: nach Abhängigkeiten ordnen</li><li><code>numfmt</code>: Zahlen als 1.5K, 2M</li></ul>
+            <p><b>Archive</b></p>
+            <ul><li><code>tar</code></li><li><code>gzip</code></li><li><code>gunzip</code></li><li><code>compress</code>: .Z-Dateien</li><li><code>uncompress</code>: .Z-Dateien</li></ul>
+            <p><b>Netzwerk</b></p>
+            <ul><li><code>curl</code>: eine URL holen; curl --help listet die Optionen</li><li><code>ssh</code>: einen gespeicherten Server in einem Tab öffnen</li></ul>
+            <p><b>Daten</b></p>
+            <ul><li><code>jq</code>: JSON abfragen und umbauen</li><li><code>sqlite3</code>: SQLite-Datenbanken</li><li><code>lua</code>: die Sprache Lua</li></ul>
+            <p><b>Prüfsummen und Kodierung</b></p>
+            <ul><li><code>md5sum</code></li><li><code>sha1sum</code></li><li><code>sha224sum</code></li><li><code>sha256sum</code></li><li><code>sha384sum</code></li><li><code>sha512sum</code></li><li><code>b2sum</code>: BLAKE2</li><li><code>cksum</code>: CRC-Prüfsumme</li><li><code>sum</code></li><li><code>base64</code></li><li><code>base32</code></li><li><code>basenc</code>: base64, base32 und mehr</li><li><code>xxd</code>: ein Hex-Dump und zurück</li><li><code>od</code>: ein Oktal- oder Hex-Dump</li></ul>
+            <p><b>Shell</b></p>
+            <ul><li><code>echo</code></li><li><code>printf</code></li><li><code>env</code></li><li><code>printenv</code></li><li><code>export</code></li><li><code>setenv</code>: eine Variable setzen</li><li><code>unsetenv</code>: eine Variable entfernen</li><li><code>alias</code></li><li><code>unalias</code></li><li><code>type</code>: was ein Name ist</li><li><code>sh</code></li><li><code>test</code></li><li><code>[</code>: test</li><li><code>true</code></li><li><code>false</code></li><li><code>expr</code>: Rechnen und Textvergleiche</li><li><code>seq</code>: eine Zahlenfolge</li><li><code>yes</code></li><li><code>shuf</code>: Zeilen mischen</li><li><code>factor</code>: Primfaktoren</li><li><code>date</code></li><li><code>sleep</code></li><li><code>uname</code>: Gerät und Betriebssystem</li><li><code>whoami</code></li><li><code>id</code></li><li><code>history</code>: frühere Zeilen</li><li><code>folders</code>: deine verknüpften Ordner</li><li><code>clear</code></li><li><code>help</code>: diese Liste, in Gruppen</li><li><code>exit</code></li></ul>
+            <p>Ein paar davon, darunter <code>jq</code>, <code>sqlite3</code>, <code>lua</code>, <code>diff</code> und <code>printf</code>, sind WebAssembly-Programme, die in der App stecken. Sie sehen nur Documents und den Ordner, in dem du gerade bist. <code>curl</code> folgt Weiterleitungen immer.</p>
+        </section>
+        <section id="folders" aria-labelledby="folders-h">
+            <h2 id="folders-h">Wo sie arbeitet</h2>
+            <p>Die Shell startet im Ordner Documents der App, den die Dateien-App unter <b>Auf meinem iPad › Astro Terminal</b> zeigt. Leg dort eine Datei aus der Dateien-App ab, und sie liegt direkt am Prompt. <code>cd</code> allein bringt dich dorthin zurück.</p>
+            <p>Willst du in einem anderen Ordner arbeiten, verknüpf ihn: Tipp in der Seitenleiste neben Files auf <b>+</b> oder auf <b>Link a folder…</b> und wähl ihn in der Dateien-App. In der Shell heißt er dann <code>@Name</code>, mit Bindestrichen statt Leerzeichen. <code>folders</code> listet sie, und <code>cd @Name</code> oder <code>ls @Name/sub</code> funktionieren wie jeder Pfad.</p>
+            <p>Die Einstellungen und Schlüssel der App selbst sind tabu: Ein Befehl, der nach ihnen greift, wird gestoppt.</p>
+        </section>
+        <section id="ssh" aria-labelledby="ssh-h">
+            <h2 id="ssh-h">Einen Server vom Prompt aus öffnen</h2>
+            <p><code>ssh</code> mit dem Namen eines gespeicherten Servers, seinem Host oder <code>user@host</code> öffnet diesen Server in einem eigenen Tab. Eine Adresse, die du noch nicht gespeichert hast, öffnet <b>Add server</b>, schon ausgefüllt. <code>ssh</code> allein listet deine gespeicherten Server.</p>
+        </section>
+        <section id="limits" aria-labelledby="limits-h">
+            <h2 id="limits-h">Was sie nicht kann</h2>
+            <ul><li>Es laufen nur die Befehle, die in der App stecken. Es gibt keinen Paketmanager, also lässt sich nichts installieren.</li><li>Befehle laufen in der App, nicht als eigene Prozesse, eine Zeile nach der anderen. Ein Befehl hält den Prompt, bis er fertig ist; Hintergrund-Jobs gibt es also nicht.</li><li>Was du tippst, während ein Befehl läuft, geht zeilenweise an ihn. Vollbildprogramme wie ein Editor oder <code>top</code> gibt es nicht.</li><li>Zwei <b>This iPad</b>-Tabs wechseln sich ab: Ein Befehl im einen wartet, bis der im anderen fertig ist.</li><li>Schließt du den Tab, endet die Shell. Deine Dateien und dein Verlauf bleiben.</li></ul>
+            <p>Für alles Größere: <code>ssh</code> auf einen Server.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-local-shell">
+            <h2 id="rel-local-shell">Verwandte Themen</h2>
+            <ul>
+                <li><a href="files.html">Dateien</a></li>
+                <li><a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a></li>
+                <li><a href="first-server.html">Deinen ersten Server hinzufügen</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

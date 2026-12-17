@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The built-in shell · Help · Astro Terminal</title>
+<meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: The built-in shell. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="A shell that runs on the iPad itself, with no server: 110 commands, from grep, awk and tar to curl, jq and sqlite3, on the files in Documents and your linked folders.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/help/local-shell.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/help/local-shell.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/help/local-shell.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/local-shell.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=56">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, home"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Sections">
+            <a href="../#servers">Servers</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#local">Shell</a>
+            <a href="../#ai">Ask AI</a>
+            <a href="../#features">Features</a>
+            <a href="../#security">Security</a>
+            <a href="../compare.html">Compare</a>
+            <a href="./" aria-current="page">Help</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language"><a href="local-shell.html" aria-current="page">EN</a><a href="../de/help/local-shell.html" hreflang="de" lang="de">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Download</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Help topics and search">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nothing matches %s." data-none-short="No results" data-one="1 result" data-many="%d results" data-contact="Ask us instead. A person reads it." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Search help</span>
+                <input type="search" placeholder="Search help" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Results appear as you type. Up and down arrows move through them, Return opens one, Escape clears the search.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Results" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Topics">
+            <a class="home" href="./">All topics</a>
+            <p>Getting started</p>
+            <a href="first-server.html">Add your first server</a>
+            <a href="iphone.html">Astro Terminal on iPhone</a>
+            <p>Connecting</p>
+            <a href="keys.html">Keys and Face ID</a>
+            <a href="host-keys.html">Host keys</a>
+            <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
+            <p>Sessions &amp; terminal</p>
+            <a href="sessions.html">Sessions that keep running</a>
+            <a href="key-bar.html">The key bar and shortcuts</a>
+            <a href="files.html">Files</a>
+            <a href="local-shell.html" aria-current="page">The built-in shell</a>
+            <p>Many servers at once</p>
+            <a href="run-on-servers.html">Run on several servers</a>
+            <a href="server-health.html">Server health</a>
+            <p>Cloud &amp; clusters</p>
+            <a href="cloud.html">Cloud accounts</a>
+            <a href="kubernetes.html">Kubernetes</a>
+            <p>AI &amp; agents</p>
+            <a href="ask-ai.html">Ask AI</a>
+            <a href="agents.html">Coding agents</a>
+            <p>Pro &amp; account</p>
+            <a href="pro.html">Pro and pricing</a>
+            <p>Privacy &amp; security</p>
+            <a href="privacy.html">Privacy and security</a>
+            <p>Troubleshooting</p>
+            <a href="troubleshooting.html">When a connection fails</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Help</a> / Sessions &amp; terminal</p>
+        <h1>The built-in shell</h1>
+        <p class="lede">For the times you need a pipe and a grep, and no server is in reach.</p>
+    </header>
+    <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+            <li><a href="#open">Open it</a></li>
+            <li><a href="#prompt">The prompt</a></li>
+            <li><a href="#commands">Every command (110)</a></li>
+            <li><a href="#folders">Where it works</a></li>
+            <li><a href="#ssh">Open a server from the prompt</a></li>
+            <li><a href="#limits">What it can’t do</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">The built-in shell</h2>
+        <section id="open" aria-labelledby="open-h">
+            <h2 id="open-h">Open it</h2>
+            <p>Press <kbd>⌘T</kbd> and choose <b>This iPad</b>, or find <b>This iPad</b> in <kbd>⌘K</kbd>. <kbd>⌘T</kbd> always opens a new tab; <kbd>⌘K</kbd> takes you to the one that’s already open. The tab is called <b>This iPad</b> and shows an iPad where a server’s mark would be.</p>
+            <p>There’s no server and no sign-in. The commands run inside the app, and the shell is part of the free app.</p>
+        </section>
+        <section id="prompt" aria-labelledby="prompt-h">
+            <h2 id="prompt-h">The prompt</h2>
+            <ul><li>Up and down arrows bring back earlier lines. They’re kept between launches, and <code>history</code> lists them.</li><li>Tab completes command names, file names, linked folders and, after <code>ssh</code>, your saved servers. Press it twice to list the matches.</li><li>Pipes (<code>|</code>), redirection (<code>&gt;</code> <code>&gt;&gt;</code> <code>&lt;</code> <code>2&gt;</code>), <code>;</code> <code>&amp;&amp;</code> <code>||</code>, <code>$VAR</code> and wildcards work.</li><li><b>ctrl</b> C stops a command, <b>ctrl</b> L clears the screen, and <b>ctrl</b> A, E, K, U and W edit the line as in other shells. <code>exit</code>, or <b>ctrl</b> D on an empty line, ends the shell.</li></ul>
+        </section>
+        <section id="commands" aria-labelledby="commands-h">
+            <h2 id="commands-h">Every command (110)</h2>
+            <p>The shell has 110 commands. Type <code>help</code> at the prompt for the same list, in groups.</p>
+            <div><p><b>Python</b></p>
+            <ul><li><code>python3</code>: Python 3 with the standard library</li><li><code>python</code>: python3</li></ul></div>
+            <p><b>Files and folders</b></p>
+            <ul><li><code>ls</code></li><li><code>cd</code>: change folder; alone, back to Documents</li><li><code>pwd</code></li><li><code>cp</code></li><li><code>mv</code></li><li><code>rm</code></li><li><code>mkdir</code></li><li><code>rmdir</code></li><li><code>touch</code></li><li><code>ln</code>: make a link</li><li><code>link</code>: make a hard link</li><li><code>unlink</code>: remove one file</li><li><code>readlink</code>: where a link points</li><li><code>realpath</code>: the full path</li><li><code>basename</code>: a path’s last part</li><li><code>dirname</code>: a path without its last part</li><li><code>stat</code>: a file’s details</li><li><code>du</code>: space a folder takes</li><li><code>df</code>: free space</li><li><code>chmod</code></li><li><code>find</code></li><li><code>tree</code>: a folder as a tree</li><li><code>split</code>: cut a file into pieces</li><li><code>csplit</code>: split a file at matching lines</li><li><code>truncate</code>: set a file’s size</li><li><code>shred</code>: overwrite a file before deleting</li><li><code>dd</code>: copy bytes, block by block</li></ul>
+            <p><b>Text</b></p>
+            <ul><li><code>cat</code></li><li><code>head</code></li><li><code>tail</code></li><li><code>grep</code></li><li><code>egrep</code>: grep -E</li><li><code>fgrep</code>: grep -F</li><li><code>sed</code></li><li><code>awk</code></li><li><code>sort</code></li><li><code>uniq</code></li><li><code>wc</code>: count lines, words, bytes</li><li><code>tr</code>: swap or delete characters</li><li><code>cut</code>: pick columns</li><li><code>paste</code>: join lines side by side</li><li><code>join</code>: join two files on a field</li><li><code>comm</code>: lines two sorted files share</li><li><code>diff</code></li><li><code>tee</code>: write to a file and the screen</li><li><code>xargs</code>: turn input into arguments</li><li><code>tac</code>: lines in reverse</li><li><code>nl</code>: number lines</li><li><code>fold</code>: wrap long lines</li><li><code>fmt</code>: reflow paragraphs</li><li><code>expand</code>: tabs to spaces</li><li><code>unexpand</code>: spaces to tabs</li><li><code>pr</code>: lay text out in pages</li><li><code>ptx</code>: a permuted index</li><li><code>tsort</code>: order by dependencies</li><li><code>numfmt</code>: numbers as 1.5K, 2M</li></ul>
+            <p><b>Archives</b></p>
+            <ul><li><code>tar</code></li><li><code>gzip</code></li><li><code>gunzip</code></li><li><code>compress</code>: .Z files</li><li><code>uncompress</code>: .Z files</li></ul>
+            <p><b>Network</b></p>
+            <ul><li><code>curl</code>: fetch a URL; curl --help lists the options</li><li><code>ssh</code>: open a saved server in a tab</li></ul>
+            <p><b>Data</b></p>
+            <ul><li><code>jq</code>: query and reshape JSON</li><li><code>sqlite3</code>: SQLite databases</li><li><code>lua</code>: the Lua language</li></ul>
+            <p><b>Hashes and encoding</b></p>
+            <ul><li><code>md5sum</code></li><li><code>sha1sum</code></li><li><code>sha224sum</code></li><li><code>sha256sum</code></li><li><code>sha384sum</code></li><li><code>sha512sum</code></li><li><code>b2sum</code>: BLAKE2</li><li><code>cksum</code>: CRC checksum</li><li><code>sum</code></li><li><code>base64</code></li><li><code>base32</code></li><li><code>basenc</code>: base64, base32 and more</li><li><code>xxd</code>: a hex dump, and back</li><li><code>od</code>: an octal or hex dump</li></ul>
+            <p><b>Shell</b></p>
+            <ul><li><code>echo</code></li><li><code>printf</code></li><li><code>env</code></li><li><code>printenv</code></li><li><code>export</code></li><li><code>setenv</code>: set a variable</li><li><code>unsetenv</code>: remove a variable</li><li><code>alias</code></li><li><code>unalias</code></li><li><code>type</code>: what a name is</li><li><code>sh</code></li><li><code>test</code></li><li><code>[</code>: test</li><li><code>true</code></li><li><code>false</code></li><li><code>expr</code>: arithmetic and string tests</li><li><code>seq</code>: a run of numbers</li><li><code>yes</code></li><li><code>shuf</code>: shuffle lines</li><li><code>factor</code>: prime factors</li><li><code>date</code></li><li><code>sleep</code></li><li><code>uname</code>: the device and OS</li><li><code>whoami</code></li><li><code>id</code></li><li><code>history</code>: earlier lines</li><li><code>folders</code>: your linked folders</li><li><code>clear</code></li><li><code>help</code>: this list, by group</li><li><code>exit</code></li></ul>
+            <p>Some of them, <code>jq</code>, <code>sqlite3</code>, <code>lua</code>, <code>diff</code> and <code>printf</code> among them, are WebAssembly programs that ship inside the app. They see only Documents and the folder you’re in. <code>curl</code> always follows redirects.</p>
+        </section>
+        <section id="folders" aria-labelledby="folders-h">
+            <h2 id="folders-h">Where it works</h2>
+            <p>The shell starts in the app’s Documents folder, which the Files app shows under <b>On My iPad › Astro Terminal</b>. Put a file there from the Files app and it’s right at the prompt. <code>cd</code> on its own goes back there.</p>
+            <p>To work in another folder, link it: tap <b>+</b> next to Files in the sidebar, or <b>Link a folder…</b>, and pick it in the Files app. It shows up in the shell as <code>@Name</code>, with dashes for spaces. <code>folders</code> lists them, and <code>cd @Name</code> or <code>ls @Name/sub</code> work like any path.</p>
+            <p>The app’s own settings and keys are off limits: a command that reaches for them is stopped.</p>
+        </section>
+        <section id="ssh" aria-labelledby="ssh-h">
+            <h2 id="ssh-h">Open a server from the prompt</h2>
+            <p><code>ssh</code> and a saved server’s name, its host or <code>user@host</code> opens that server in its own tab. An address you haven’t saved opens <b>Add server</b> with it filled in. <code>ssh</code> on its own lists your saved servers.</p>
+        </section>
+        <section id="limits" aria-labelledby="limits-h">
+            <h2 id="limits-h">What it can’t do</h2>
+            <ul><li>Only the commands that ship in the app run. There’s no package manager, so nothing can be installed.</li><li>Commands run inside the app, not as separate processes, one line at a time. A command keeps the prompt until it ends, so there are no background jobs.</li><li>While a command runs, what you type goes to it a line at a time. Full-screen programs like an editor or <code>top</code> aren’t there.</li><li>Two <b>This iPad</b> tabs take turns: a command in one waits until the other’s has finished.</li><li>Closing the tab ends the shell. Your files and your history stay.</li></ul>
+            <p>For anything bigger, <code>ssh</code> to a server.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-local-shell">
+            <h2 id="rel-local-shell">Related</h2>
+            <ul>
+                <li><a href="files.html">Files</a></li>
+                <li><a href="key-bar.html">The key bar and shortcuts</a></li>
+                <li><a href="first-server.html">Add your first server</a></li>
+            </ul>
+            <p class="stuck">Still stuck? <a href="contact.html#write">Write to us</a>, and a person reads it.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Footer">
+            <a href="./" aria-current="page">Help</a>
+            <a href="../privacy.html">Privacy</a>
+            <a href="../#security">Security</a>
+            <a href="../compare.html">Compare</a>
+            <a href="../developer.html">Developer</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+    </div>
+</footer>
+
+<script src="../help/help.js?v=4" defer></script>
+</body>
+</html>

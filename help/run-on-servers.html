@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run on several servers · Help · Astro Terminal</title>
+<meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Run on several servers. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Run one command on many servers and read every result in one place, or type into several tabs at once.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/help/run-on-servers.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/help/run-on-servers.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/help/run-on-servers.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/run-on-servers.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=56">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, home"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Sections">
+            <a href="../#servers">Servers</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#local">Shell</a>
+            <a href="../#ai">Ask AI</a>
+            <a href="../#features">Features</a>
+            <a href="../#security">Security</a>
+            <a href="../compare.html">Compare</a>
+            <a href="./" aria-current="page">Help</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language"><a href="run-on-servers.html" aria-current="page">EN</a><a href="../de/help/run-on-servers.html" hreflang="de" lang="de">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>Download</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Help topics and search">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nothing matches %s." data-none-short="No results" data-one="1 result" data-many="%d results" data-contact="Ask us instead. A person reads it." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Search help</span>
+                <input type="search" placeholder="Search help" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Results appear as you type. Up and down arrows move through them, Return opens one, Escape clears the search.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Results" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Topics">
+            <a class="home" href="./">All topics</a>
+            <p>Getting started</p>
+            <a href="first-server.html">Add your first server</a>
+            <a href="iphone.html">Astro Terminal on iPhone</a>
+            <p>Connecting</p>
+            <a href="keys.html">Keys and Face ID</a>
+            <a href="host-keys.html">Host keys</a>
+            <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
+            <p>Sessions &amp; terminal</p>
+            <a href="sessions.html">Sessions that keep running</a>
+            <a href="key-bar.html">The key bar and shortcuts</a>
+            <a href="files.html">Files</a>
+            <a href="local-shell.html">The built-in shell</a>
+            <p>Many servers at once</p>
+            <a href="run-on-servers.html" aria-current="page">Run on several servers</a>
+            <a href="server-health.html">Server health</a>
+            <p>Cloud &amp; clusters</p>
+            <a href="cloud.html">Cloud accounts</a>
+            <a href="kubernetes.html">Kubernetes</a>
+            <p>AI &amp; agents</p>
+            <a href="ask-ai.html">Ask AI</a>
+            <a href="agents.html">Coding agents</a>
+            <p>Pro &amp; account</p>
+            <a href="pro.html">Pro and pricing</a>
+            <p>Privacy &amp; security</p>
+            <a href="privacy.html">Privacy and security</a>
+            <p>Troubleshooting</p>
+            <a href="troubleshooting.html">When a connection fails</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Help</a> / Many servers at once</p>
+        <h1>Run on several servers</h1>
+        <p class="lede">Checking twelve servers by hand is how a five-minute job turns into an evening.</p>
+    </header>
+    <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+            <li><a href="#open">Open it</a></li>
+            <li><a href="#compose">Pick the command and the servers</a></li>
+            <li><a href="#how">How it runs</a></li>
+            <li><a href="#results">Read the results</a></li>
+            <li><a href="#skipped">Why a server is skipped</a></li>
+            <li><a href="#stop">Stop a run</a></li>
+            <li><a href="#type">Type into several tabs</a></li>
+            <li><a href="#pro">Part of Pro</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Run on several servers</h2>
+        <section id="open" aria-labelledby="open-h">
+            <h2 id="open-h">Open it</h2>
+            <p>Open <kbd>⌘K</kbd> and choose <b>Run on servers…</b>. Or long-press a server group’s header in the sidebar and choose <b>Run on servers…</b>: that group’s servers start out picked. A cloud account’s menu has it too.</p>
+        </section>
+        <section id="compose" aria-labelledby="compose-h">
+            <h2 id="compose-h">Pick the command and the servers</h2>
+            <ol><li>Type the command under <b>Command</b>, or tap <b>Snippet</b> to use one you’ve saved. A snippet with <code>{{placeholders}}</code> needs them filled in first.</li><li>Tick the servers. They’re grouped as in the sidebar, and <b>Pick all</b> or <b>Pick none</b> does the lot. A server that won’t run says why at the right.</li><li>Tap <b>Run on 4 servers</b>, or press <kbd>⌘↩</kbd>.</li></ol>
+        </section>
+        <section id="how" aria-labelledby="how-h">
+            <h2 id="how-h">How it runs</h2>
+            <p>The command runs over SSH, on up to six servers at a time, without a terminal. That means no prompts and no full-screen programs, and nothing is typed into your tabs. Each server gets two minutes and up to 512 KB of output; past either, the command is stopped there.</p>
+            <p>The output is kept only in the panel. Nothing is saved or logged.</p>
+        </section>
+        <section id="results" aria-labelledby="results-h">
+            <h2 id="results-h">Read the results</h2>
+            <p>Each server gets one line with its exit status and how long it took, like <code>exit 0 · 840 ms</code>. Tap a line to see its output, and <b>Copy output</b> to take it with you. A non-zero exit, a server that couldn’t be reached and a changed host key are shown in red; everything else stays grey.</p>
+            <p>Underneath, a count like <b>3 succeeded · 1 failed · 1 skipped</b>. <b>Copy all output</b> copies every server’s output under its name, and <b>Edit and run again</b> brings back the same command and the same servers.</p>
+        </section>
+        <section id="skipped" aria-labelledby="skipped-h">
+            <h2 id="skipped-h">Why a server is skipped</h2>
+            <p>A run never stops to ask you anything, and it never trusts a host key it hasn’t seen. So a server is left out, with the reason, when:</p>
+            <ul><li>its host key isn’t trusted yet. Connect once in a tab to check it.</li><li>its host key changed. That one is red; check it in a tab. See <a href="host-keys.html">Host keys</a>.</li><li>it signs in with a password that isn’t saved.</li><li>its key or saved password needs Face ID. Face ID would have to ask for every server in the middle of the run, so run it from a tab instead.</li><li>its key is on a YubiKey, which needs your touch or PIN.</li><li>it’s a Telnet server, or a cloud machine that’s stopped.</li></ul>
+        </section>
+        <section id="stop" aria-labelledby="stop-h">
+            <h2 id="stop-h">Stop a run</h2>
+            <p>While it runs, <b>Stop</b> ends what’s still running, and servers that haven’t started don’t start. Closing the panel with the X or Esc stops it too.</p>
+        </section>
+        <section id="type" aria-labelledby="type-h">
+            <h2 id="type-h">Type into several tabs</h2>
+            <p>To work in several sessions by hand, press <kbd>⇧⌘I</kbd> or choose <b>Type into several tabs…</b> in <kbd>⌘K</kbd>. A group’s menu has <b>Type into its tabs…</b>. You need at least two connected tabs.</p>
+            <p>The tab you’re in is always one of them (<b>You type here</b>). Tick the others, or <b>Only these</b> for one group, then <b>Type into 3 tabs</b>. From then on, what you type, paste or tap on the key bar goes to every picked tab as you type it. Each of them shows a keyboard where its server mark was, and the tab bar shows <b>Typing into 3</b>.</p>
+            <p>Tap <b>Typing into 3</b>, or press <kbd>⇧⌘I</kbd> again, to stop. Closing a tab takes it out; with fewer than two left, it stops by itself. Kubernetes browser and log tabs and codespace tabs are left out; a shell in a pod counts.</p>
+        </section>
+        <section id="pro" aria-labelledby="pro-h">
+            <h2 id="pro-h">Part of Pro</h2>
+            <p>Run on servers and Type into several tabs are part of <a href="pro.html">Pro</a>.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-run-on-servers">
+            <h2 id="rel-run-on-servers">Related</h2>
+            <ul>
+                <li><a href="server-health.html">Server health</a></li>
+                <li><a href="sessions.html">Sessions that keep running</a></li>
+                <li><a href="pro.html">Pro and pricing</a></li>
+            </ul>
+            <p class="stuck">Still stuck? <a href="contact.html#write">Write to us</a>, and a person reads it.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Footer">
+            <a href="./" aria-current="page">Help</a>
+            <a href="../privacy.html">Privacy</a>
+            <a href="../#security">Security</a>
+            <a href="../compare.html">Compare</a>
+            <a href="../developer.html">Developer</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+    </div>
+</footer>
+
+<script src="../help/help.js?v=4" defer></script>
+</body>
+</html>
