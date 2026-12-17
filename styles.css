@@ -973,3 +973,7 @@ html:not(.black) .ask-step:focus-visible, html:not(.black) .ask-step h3 button:f
 .row-copy .more { margin-top: 18px; font-size: 15px; }
 .row-copy .more a { color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
 .row-copy .more a:hover { border-bottom-color: var(--text); }
+
+/* Help: the left nav scrolls on its own without showing a scroll bar (owner, 17 Dec). */
+.help-nav { scrollbar-width: none; -ms-overflow-style: none; }
+.help-nav::-webkit-scrollbar { display: none; width: 0; height: 0; }
