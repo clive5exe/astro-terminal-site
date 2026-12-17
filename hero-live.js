@@ -90,7 +90,7 @@
                 <div class="lv-h lv-files">Files<span class="lv-ic">${ic.plus}</span></div>
                 ${filesRow}
             </div>
-            <div class="lv-foot"><span class="lv-ic">${ic.shield}</span>Keys stay on this iPad<span class="lv-ic lv-r">${ic.gear}</span><span class="lv-ic">${ic.rack}</span></div>
+            <div class="lv-foot"><span class="lv-ic lv-r">${ic.gear}</span><span class="lv-ic">${ic.rack}</span></div>
         </div>
         <div class="lv-card">
             <div class="lv-tabs">
