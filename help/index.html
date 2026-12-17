@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help · Astro Terminal</title>
-<meta name="claude:search" content="Help centre for Astro Terminal, an iPad SSH terminal: a search field first, then the topics in groups, then a line pointing to Contact. Black page in the site’s style.">
-<meta name="description" content="Help for Astro Terminal, the SSH terminal for iPad: your first server, keys, host keys, sessions, Mosh, Ask AI, agents, privacy and what to do when a connection fails.">
+<meta name="claude:search" content="Help centre for Astro Terminal, an SSH terminal for iPad and iPhone: a search field first, then the topics in groups, then a line pointing to Contact. Black page in the site’s style.">
+<meta name="description" content="Help for Astro Terminal, the SSH terminal for iPad and iPhone: your first server, keys, host keys, sessions, Mosh, cloud accounts, Ask AI, agents, Pro, privacy and what to do when a connection fails.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/help/">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Help</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><a href="./" aria-current="page">EN</a><a href="../de/help/" hreflang="de" lang="de">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+        <a class="btn primary small" href="#" data-app-store>Download</a>
     </div>
 </header>
 
@@ -56,14 +56,16 @@
                 <h2 id="g-start">Getting started</h2>
                 <ul>
                     <li><a href="first-server.html"><b>Add your first server</b><span>Add a server, paste an ssh command, import your SSH config, or try the built-in demo.</span></a></li>
+                    <li><a href="iphone.html"><b>Astro Terminal on iPhone</b><span>What’s the same on iPhone, and what’s different on the small screen: one list, one terminal at a time, swipes between sessions, the key bar and Compose.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-connecting">
                 <h2 id="g-connecting">Connecting</h2>
                 <ul>
-                    <li><a href="keys.html"><b>Keys and Face ID</b><span>Import a key you have, make a new one, and ask for Face ID before a key is used.</span></a></li>
+                    <li><a href="keys.html"><b>Keys and Face ID</b><span>Import a key you have, make a new one, ask for Face ID before a key is used, and choose which keys sync.</span></a></li>
                     <li><a href="host-keys.html"><b>Host keys</b><span>What a host key is, why a changed one stops the connection, and how to trust a new key once you’ve checked it.</span></a></li>
-                    <li><a href="mosh.html"><b>Mosh</b><span>Stay connected when the network changes or the iPad sleeps: what Mosh needs on the server and what happens without it.</span></a></li>
+                    <li><a href="mosh.html"><b>Mosh</b><span>Stay connected when the network changes or the device sleeps: what Mosh needs on the server and what happens without it.</span></a></li>
+                    <li><a href="tailscale.html"><b>Tailscale</b><span>See the machines on your tailnet in the sidebar, sign in with Tailscale SSH, and what to do when a token runs out.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-terminal">
@@ -74,17 +76,30 @@
                     <li><a href="files.html"><b>Files</b><span>Browse a server’s files in the app or in the Files app, edit them in other apps, and upload by drag and drop.</span></a></li>
                 </ul>
             </section>
+            <section class="hg" aria-labelledby="g-cloud">
+                <h2 id="g-cloud">Cloud &amp; clusters</h2>
+                <ul>
+                    <li><a href="cloud.html"><b>Cloud accounts</b><span>Bring in your machines from AWS, Azure, Google Cloud, Hetzner, DigitalOcean and Proxmox, and choose which accounts may start, stop and reboot them.</span></a></li>
+                    <li><a href="kubernetes.html"><b>Kubernetes</b><span>Import a kubeconfig, look at pods and deployments, read logs, open a shell in a pod and forward a port.</span></a></li>
+                </ul>
+            </section>
             <section class="hg" aria-labelledby="g-ai">
                 <h2 id="g-ai">AI &amp; agents</h2>
                 <ul>
-                    <li><a href="ask-ai.html"><b>Ask AI</b><span>Select a line, ask what it means, and get an answer from Apple Intelligence on your iPad.</span></a></li>
-                    <li><a href="agents.html"><b>Coding agents</b><span>Get told when an agent is waiting on you and follow long commands on the Lock Screen.</span></a></li>
+                    <li><a href="ask-ai.html"><b>Ask AI</b><span>Select a line, ask what it means, and get an answer from Apple Intelligence on your device.</span></a></li>
+                    <li><a href="agents.html"><b>Coding agents</b><span>Get told when an agent is waiting on you, follow long commands on the Lock Screen, and answer a permission prompt from a notification.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-pro">
+                <h2 id="g-pro">Pro &amp; account</h2>
+                <ul>
+                    <li><a href="pro.html"><b>Pro and pricing</b><span>What’s free, what Pro adds, the free month, lifetime, Family Sharing, restoring a purchase and refunds.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-privacy">
                 <h2 id="g-privacy">Privacy &amp; security</h2>
                 <ul>
-                    <li><a href="privacy.html"><b>Privacy and security</b><span>Your keys stay on your iPad. No account, no tracking, and nothing in between you and your servers.</span></a></li>
+                    <li><a href="privacy.html"><b>Privacy and security</b><span>Your keys stay on your device unless you choose to sync them. No account, no tracking, and nothing in between you and your servers.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-trouble">
@@ -111,7 +126,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
     </div>
 </footer>
 

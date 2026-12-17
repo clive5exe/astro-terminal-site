@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys and Face ID · Help · Astro Terminal</title>
-<meta name="claude:search" content="Help article for Astro Terminal, an iPad SSH terminal: Keys and Face ID. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Import a key you have, make a new one, and ask for Face ID before a key is used.">
+<meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Keys and Face ID. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Import a key you have, make a new one, ask for Face ID before a key is used, and choose which keys sync.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/help/keys.html">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Help</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><a href="keys.html" aria-current="page">EN</a><a href="../de/help/keys.html" hreflang="de" lang="de">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+        <a class="btn primary small" href="#" data-app-store>Download</a>
     </div>
 </header>
 
@@ -54,17 +54,24 @@
             <a class="home" href="./">All topics</a>
             <p>Getting started</p>
             <a href="first-server.html">Add your first server</a>
+            <a href="iphone.html">Astro Terminal on iPhone</a>
             <p>Connecting</p>
             <a href="keys.html" aria-current="page">Keys and Face ID</a>
             <a href="host-keys.html">Host keys</a>
             <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
             <p>Sessions &amp; terminal</p>
             <a href="sessions.html">Sessions that keep running</a>
             <a href="key-bar.html">The key bar and shortcuts</a>
             <a href="files.html">Files</a>
+            <p>Cloud &amp; clusters</p>
+            <a href="cloud.html">Cloud accounts</a>
+            <a href="kubernetes.html">Kubernetes</a>
             <p>AI &amp; agents</p>
             <a href="ask-ai.html">Ask AI</a>
             <a href="agents.html">Coding agents</a>
+            <p>Pro &amp; account</p>
+            <a href="pro.html">Pro and pricing</a>
             <p>Privacy &amp; security</p>
             <a href="privacy.html">Privacy and security</a>
             <p>Troubleshooting</p>
@@ -84,6 +91,7 @@
             <li><a href="#import">Use a key you already have</a></li>
             <li><a href="#create">Make a new key</a></li>
             <li><a href="#face-id">Ask for Face ID</a></li>
+            <li><a href="#sync">Choose which keys sync</a></li>
             <li><a href="#password">Sign in with a password</a></li>
         </ul>
     </nav>
@@ -91,7 +99,7 @@
         <h2 class="sr" id="art-title">Keys and Face ID</h2>
         <section id="where" aria-labelledby="where-h">
             <h2 id="where-h">Where your keys live</h2>
-            <p>Open <b>Settings › Security › Keys</b>, or type <b>Keys</b> in <kbd>⌘K</kbd>. Private keys are kept in the iPad’s Keychain.</p>
+            <p>Open <b>Settings › Security › Keys</b>, or type <b>Keys</b> in <kbd>⌘K</kbd>. Private keys are kept in the device’s Keychain.</p>
         </section>
         <section id="import" aria-labelledby="import-h">
             <h2 id="import-h">Use a key you already have</h2>
@@ -102,13 +110,17 @@
         <section id="create" aria-labelledby="create-h">
             <h2 id="create-h">Make a new key</h2>
             <p>Choose <b>Create a new key</b> and pick one of two kinds:</p>
-            <ul><li><b>Secure Enclave</b>: made inside the iPad’s security chip. It can never be copied or exported, not even by the app.</li><li><b>Ed25519</b>: a portable key you can also use elsewhere.</li></ul>
+            <ul><li><b>Secure Enclave</b>: made inside the device’s security chip. It can never be copied or exported, not even by the app.</li><li><b>Ed25519</b>: a portable key you can also use elsewhere.</li></ul>
             <p>Then copy the public key to the server’s <code>~/.ssh/authorized_keys</code>. If the server still accepts a password, Astro Terminal can install it for you: when the server turns the key down, choose <b>Install key</b> and type the password once.</p>
         </section>
         <section id="face-id" aria-labelledby="face-id-h">
             <h2 id="face-id-h">Ask for Face ID</h2>
             <p>Turn on <b>Require Face ID</b> for a key in <b>Settings › Security › Keys</b>. From then on, every sign-in with that key asks for Face ID, and so does every reconnect. Your passcode works when Face ID can’t.</p>
             <p>The Files app can’t show a Face ID prompt, so it can’t use a key that needs one. A saved password has its own <b>Require Face ID</b> switch.</p>
+        </section>
+        <section id="sync" aria-labelledby="sync-h">
+            <h2 id="sync-h">Choose which keys sync</h2>
+            <p>Keys stay on the device that has them. To use one on your other devices, turn on <b>Sync with iCloud Keychain</b> for that key; Apple carries it there, end-to-end encrypted. Secure Enclave keys never sync, and neither do keys that require Face ID.</p>
         </section>
         <section id="password" aria-labelledby="password-h">
             <h2 id="password-h">Sign in with a password</h2>
@@ -139,7 +151,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
     </div>
 </footer>
 

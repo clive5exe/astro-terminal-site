@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud-Konten · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Cloud-Konten. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Hol deine Maschinen aus AWS, Azure, Google Cloud, Hetzner, DigitalOcean und Proxmox und entscheide, welche Konten sie starten, stoppen und neu starten dürfen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/de/help/cloud.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/help/cloud.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/help/cloud.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/cloud.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/cloud.html" hreflang="en" lang="en">EN</a><a href="cloud.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html">Astro Terminal auf dem iPhone</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html" aria-current="page">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Cloud &amp; Cluster</p>
+        <h1>Cloud-Konten</h1>
+        <p class="lede">Deine Server wohnen in sechs Konsolen mit sechs Logins. Jetzt teilen sie sich eine Seitenleiste.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#add">Ein Konto verbinden</a></li>
+            <li><a href="#read-only">Nur Lesezugriff, bis du es anders willst</a></li>
+            <li><a href="#start">Eine gestoppte Maschine öffnen</a></li>
+            <li><a href="#tunnels">Maschinen ohne öffentliche Adresse</a></li>
+            <li><a href="#proxmox">Proxmox und sein Zertifikat</a></li>
+            <li><a href="#pro">Teil von Pro</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Cloud-Konten</h2>
+        <section id="add" aria-labelledby="add-h">
+            <h2 id="add-h">Ein Konto verbinden</h2>
+            <p>Öffne <b>Settings › Cloud accounts › Add account</b> und wähl einen Anbieter. Jeder meldet sich auf seine Art an:</p>
+            <ul><li><b>AWS</b>: IAM Identity Center, in Safari.</li><li><b>Azure</b>: Microsoft Entra ID, in Safari.</li><li><b>Google Cloud</b>: dein Google-Konto, in Safari.</li><li><b>Hetzner Cloud</b>: ein Projekt-API-Token. Ein Token mit reinem Lesezugriff reicht.</li><li><b>DigitalOcean</b>: ein Personal Access Token.</li><li><b>Proxmox VE</b>, on-prem: die Adresse deines Servers und ein API-Token.</li></ul>
+            <p>Wähl die Maschinen aus, die du willst, und sie erscheinen in der Seitenleiste, nach Konto gruppiert. Ändert sich eine öffentliche IP, zieht die Adresse mit.</p>
+        </section>
+        <section id="read-only" aria-labelledby="read-only-h">
+            <h2 id="read-only-h">Nur Lesezugriff, bis du es anders willst</h2>
+            <p>Jedes Konto startet mit reinem Lesezugriff. Soll eins Maschinen starten, stoppen und neu starten dürfen, schalte das für dieses Konto unter <b>What Astro Terminal may do</b> ein. Auch dann fragt jeder Start, Stopp oder Neustart vorher nach, und deine Rolle oder dein Token beim Anbieter muss es ebenfalls erlauben. Bei Google Cloud fragt Astro Terminal Google dafür noch einmal eigens um Erlaubnis.</p>
+        </section>
+        <section id="start" aria-labelledby="start-h">
+            <h2 id="start-h">Eine gestoppte Maschine öffnen</h2>
+            <p>Tippst du auf eine gestoppte Maschine, fragt Astro Terminal, ob es sie starten soll. Einmal ja sagen, und es verbindet sich, sobald SSH antwortet, meistens innerhalb einer Minute. Es wartet bis zu drei.</p>
+        </section>
+        <section id="tunnels" aria-labelledby="tunnels-h">
+            <h2 id="tunnels-h">Maschinen ohne öffentliche Adresse</h2>
+            <p>Unter <b>Edit server › Cloud › Connect through</b> erreichst du eine private Maschine über <b>Session Manager</b> oder <b>EC2 Instance Connect Endpoint</b> bei AWS oder über <b>Identity-Aware Proxy</b> bei Google Cloud.</p>
+        </section>
+        <section id="proxmox" aria-labelledby="proxmox-h">
+            <h2 id="proxmox-h">Proxmox und sein Zertifikat</h2>
+            <p>Astro Terminal merkt sich beim ersten Mal das Zertifikat deines Proxmox-Servers. Ändert es sich, hält das Konto an, bevor dein Token gesendet wird, genau wie bei einem geänderten Host-Schlüssel. Hast du das erwartet, etwa nach dem Erneuern des Zertifikats, wähl <b>Forget…</b> und dann <b>Trust</b> für das neue.</p>
+        </section>
+        <section id="pro" aria-labelledby="pro-h">
+            <h2 id="pro-h">Teil von Pro</h2>
+            <p>Cloud-Konten gehören zu <a href="pro.html">Pro</a>. Server, die du per Adresse hinzufügst, sind immer kostenlos.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-cloud">
+            <h2 id="rel-cloud">Verwandte Themen</h2>
+            <ul>
+                <li><a href="tailscale.html">Tailscale</a></li>
+                <li><a href="kubernetes.html">Kubernetes</a></li>
+                <li><a href="pro.html">Pro und Preise</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

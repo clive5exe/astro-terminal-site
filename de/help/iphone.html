@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro Terminal auf dem iPhone · Hilfe · Astro Terminal</title>
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Astro Terminal auf dem iPhone. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Was auf dem iPhone gleich ist und was auf dem kleinen Bildschirm anders: eine Liste, ein Terminal auf einmal, Wischen zwischen Sessions, die Tastenleiste und Compose.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/de/help/iphone.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/help/iphone.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/help/iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/help/iphone.html">
+<link rel="icon" type="image/png" sizes="64x64" href="../../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css?v=53">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="../" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="204" height="18"></a>
+        <nav aria-label="Bereiche">
+            <a href="../#servers">Server</a>
+            <a href="../#sessions">Sessions</a>
+            <a href="../#ai">KI fragen</a>
+            <a href="../#features">Funktionen</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="./" aria-current="page">Hilfe</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprache"><a href="../../help/iphone.html" hreflang="en" lang="en">EN</a><a href="iphone.html" aria-current="page">DE</a></div>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
+    </div>
+</header>
+
+<main id="main" class="help-page">
+    <aside class="help-side" aria-label="Hilfethemen und Suche">
+        <div class="hs" role="search" data-index="search-index.json" data-none="Nichts passt zu %s." data-none-short="Keine Ergebnisse" data-one="1 Ergebnis" data-many="%d Ergebnisse" data-contact="Frag uns lieber direkt. Ein Mensch liest es." data-contact-url="contact.html#write">
+            <label class="hs-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                <span class="sr">Hilfe durchsuchen</span>
+                <input type="search" placeholder="Hilfe durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" aria-describedby="hs-hint">
+                <kbd class="hs-key" aria-hidden="true">/</kbd>
+            </label>
+            <span class="sr" id="hs-hint">Ergebnisse erscheinen beim Tippen. Mit den Pfeiltasten nach oben und unten wählst du aus, Return öffnet, Escape leert die Suche.</span>
+            <div class="hs-list" id="hs-list" role="listbox" aria-label="Ergebnisse" hidden></div>
+            <p class="sr hs-status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="help-nav" aria-label="Themen">
+            <a class="home" href="./">Alle Themen</a>
+            <p>Erste Schritte</p>
+            <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html" aria-current="page">Astro Terminal auf dem iPhone</a>
+            <p>Verbinden</p>
+            <a href="keys.html">Schlüssel und Face ID</a>
+            <a href="host-keys.html">Host-Schlüssel</a>
+            <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
+            <p>Sessions &amp; Terminal</p>
+            <a href="sessions.html">Sessions, die weiterlaufen</a>
+            <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
+            <a href="files.html">Dateien</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
+            <p>KI &amp; Agenten</p>
+            <a href="ask-ai.html">KI fragen</a>
+            <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
+            <p>Datenschutz &amp; Sicherheit</p>
+            <a href="privacy.html">Datenschutz und Sicherheit</a>
+            <p>Fehlerbehebung</p>
+            <a href="troubleshooting.html">Wenn eine Verbindung scheitert</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+    </aside>
+    <header class="help-head">
+        <p class="crumbs"><a href="./">Hilfe</a> / Erste Schritte</p>
+        <h1>Astro Terminal auf dem iPhone</h1>
+        <p class="lede">Gemacht für den Zwei-Minuten-Blick: öffnen, sehen, was dich braucht, antworten, zurück in die Tasche.</p>
+    </header>
+    <nav class="toc" aria-label="Auf dieser Seite">
+        <p>Auf dieser Seite</p>
+        <ul>
+            <li><a href="#same">Was gleich ist</a></li>
+            <li><a href="#list">Deine Server in einer Liste</a></li>
+            <li><a href="#swipe">Ein Terminal auf einmal</a></li>
+            <li><a href="#key-bar">Die Tastenleiste</a></li>
+            <li><a href="#compose">Längere Antworten: Compose</a></li>
+            <li><a href="#agents">Agenten auf dem Sperrbildschirm</a></li>
+        </ul>
+    </nav>
+    <article class="help-body" aria-labelledby="art-title">
+        <h2 class="sr" id="art-title">Astro Terminal auf dem iPhone</h2>
+        <section id="same" aria-labelledby="same-h">
+            <h2 id="same-h">Was gleich ist</h2>
+            <p>Es ist dieselbe App. Deine Server, Schlüssel, Face ID, die Prüfung der Host-Schlüssel, Mosh, „Ask“ und die Einstellungen funktionieren wie auf dem iPad, und ein geänderter Host-Schlüssel stoppt die Verbindung auf jedem Gerät. Ein Kauf von Pro gilt für beide.</p>
+            <p>Deine Sessions laufen in tmux auf dem Server. Eine, die du am iPad gestartet hast, wartet also auch auf dem iPhone: Tipp auf den Server, um seine Sessions zu sehen. Schalte den iCloud-Sync ein, um deine Server und Einstellungen mitzunehmen, und <b>Sync with iCloud Keychain</b> für jeden Schlüssel, den du auf beiden willst. Siehe <a href="keys.html#sync">Wählen, welche Schlüssel synchronisiert werden</a>.</p>
+        </section>
+        <section id="list" aria-labelledby="list-h">
+            <h2 id="list-h">Deine Server in einer Liste</h2>
+            <p>Die App öffnet mit einer Liste: deine Server in ihren Gruppen, darunter ihre offenen Sessions. Auf dem iPhone übernimmt diese Liste die Rolle der Tabs.</p>
+            <ul><li>Tipp auf eine Session, um ihr Terminal zu öffnen.</li><li>Tipp auf einen Server, um seine tmux-Sessions zu zeigen, auch die, die hier nicht offen sind.</li><li>Halte einen Server gedrückt für sein Menü.</li><li><b>+</b> neben Servers fügt einen Server hinzu, das Zahnrad öffnet die Einstellungen.</li></ul>
+            <p>Kommst du zurück in die App, öffnet sie direkt deine letzte Session, am Prompt. Mit <b>‹</b> oder einem Wisch vom linken Rand kommst du zurück zur Liste.</p>
+        </section>
+        <section id="swipe" aria-labelledby="swipe-h">
+            <h2 id="swipe-h">Ein Terminal auf einmal</h2>
+            <p>Das Terminal füllt den Bildschirm. Wisch nach links für die nächste Session und nach rechts für die vorige, in der Reihenfolge der Liste. Jede Session bleibt verbunden, die, auf der du landest, ist also live. In einem Vollbildprogramm wie vim oder htop wischst du stattdessen auf der Titelleiste, damit das Programm seine eigenen Gesten behält.</p>
+            <p>Mit einem Finger scrollst du zurück. Halt lange gedrückt, um zu markieren; im Bearbeiten-Menü steht „Ask“, wie auf dem iPad. Dreh das Telefon für ein breiteres Terminal; die Session passt sich an.</p>
+        </section>
+        <section id="key-bar" aria-labelledby="key-bar-h">
+            <h2 id="key-bar-h">Die Tastenleiste</h2>
+            <p>Die Tastenleiste sitzt über der Tastatur, mit den Tasten des iPad in derselben Reihenfolge: <b>esc</b>, <b>ctrl</b>, <b>⌥</b>, <b>tab</b>, das Pfeilfeld und ein paar Symbole. Halt eine Taste gedrückt für ihre zweite Belegung, etwa <b>tab</b> für <b>⇧ tab</b>.</p>
+            <p>Blendest du die Tastatur aus, bleibt die Leiste unten, mit einer <b>return</b>-Taste. So beantwortest du das Menü eines Agenten allein mit den Pfeilen. Im Hochformat verlassen Snippets und Einsetzen die Leiste (Einsetzen steht im Bearbeiten-Menü); im Querformat ist die ganze Reihe zurück. Siehe <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>.</p>
+        </section>
+        <section id="compose" aria-labelledby="compose-h">
+            <h2 id="compose-h">Längere Antworten: Compose</h2>
+            <p>Tipp auf den Stift in der Titelleiste, um eine längere Antwort für die Session zu schreiben, in der du bist, getippt oder diktiert mit Apples Spracherkennung auf dem Gerät. <b>Send</b> tippt sie am Prompt ein und drückt Return; mehrere Zeilen gehen als eine Nachricht. Schließt du mit dem X, bleibt der Entwurf für diese Session erhalten.</p>
+        </section>
+        <section id="agents" aria-labelledby="agents-h">
+            <h2 id="agents-h">Agenten auf dem Sperrbildschirm</h2>
+            <p>Wartet ein Agent auf dich, bekommst du eine Mitteilung, und die Live-Aktivität zeigt es auf dem Sperrbildschirm und in der Dynamic Island. Beides ist kostenlos; ein Tippen öffnet die Session.</p>
+            <p>Mit <a href="pro.html">Pro</a> zeigt eine Rückfrage dort direkt <b>Deny</b> und <b>Approve</b>, in einer Zeile. Approve fragt nach Face ID, und keins von beiden öffnet die App. Siehe <a href="agents.html">Coding-Agenten</a>.</p>
+        </section>
+        <aside class="help-end" aria-labelledby="rel-iphone">
+            <h2 id="rel-iphone">Verwandte Themen</h2>
+            <ul>
+                <li><a href="sessions.html">Sessions, die weiterlaufen</a></li>
+                <li><a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a></li>
+                <li><a href="agents.html">Coding-Agenten</a></li>
+            </ul>
+            <p class="stuck">Kommst du nicht weiter? <a href="contact.html#write">Schreib uns</a>, und ein Mensch liest es.</p>
+        </aside>
+    </article>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="../../img/wordmark.svg?v=3" alt="" width="136" height="12"></span>
+        <span>© 2026</span>
+        <nav aria-label="Fußzeile">
+            <a href="./" aria-current="page">Hilfe</a>
+            <a href="../privacy.html">Datenschutz</a>
+            <a href="../#security">Sicherheit</a>
+            <a href="../compare.html">Vergleich</a>
+            <a href="../developer.html">Entwickler</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+    </div>
+</footer>
+
+<script src="../../help/help.js?v=4" defer></script>
+</body>
+</html>

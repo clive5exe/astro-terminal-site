@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy and security · Help · Astro Terminal</title>
-<meta name="claude:search" content="Help article for Astro Terminal, an iPad SSH terminal: Privacy and security. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Your keys stay on your iPad. No account, no tracking, and nothing in between you and your servers.">
+<meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Privacy and security. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Your keys stay on your device unless you choose to sync them. No account, no tracking, and nothing in between you and your servers.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/help/privacy.html">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Help</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><a href="privacy.html" aria-current="page">EN</a><a href="../de/help/privacy.html" hreflang="de" lang="de">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+        <a class="btn primary small" href="#" data-app-store>Download</a>
     </div>
 </header>
 
@@ -54,17 +54,24 @@
             <a class="home" href="./">All topics</a>
             <p>Getting started</p>
             <a href="first-server.html">Add your first server</a>
+            <a href="iphone.html">Astro Terminal on iPhone</a>
             <p>Connecting</p>
             <a href="keys.html">Keys and Face ID</a>
             <a href="host-keys.html">Host keys</a>
             <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
             <p>Sessions &amp; terminal</p>
             <a href="sessions.html">Sessions that keep running</a>
             <a href="key-bar.html">The key bar and shortcuts</a>
             <a href="files.html">Files</a>
+            <p>Cloud &amp; clusters</p>
+            <a href="cloud.html">Cloud accounts</a>
+            <a href="kubernetes.html">Kubernetes</a>
             <p>AI &amp; agents</p>
             <a href="ask-ai.html">Ask AI</a>
             <a href="agents.html">Coding agents</a>
+            <p>Pro &amp; account</p>
+            <a href="pro.html">Pro and pricing</a>
             <p>Privacy &amp; security</p>
             <a href="privacy.html" aria-current="page">Privacy and security</a>
             <p>Troubleshooting</p>
@@ -80,7 +87,7 @@
     <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ul>
-            <li><a href="#keys">Your keys stay on your iPad</a></li>
+            <li><a href="#keys">Your keys stay on your device</a></li>
             <li><a href="#account">No account</a></li>
             <li><a href="#tracking">No tracking</a></li>
             <li><a href="#direct">A direct connection</a></li>
@@ -90,20 +97,21 @@
     <article class="help-body" aria-labelledby="art-title">
         <h2 class="sr" id="art-title">Privacy and security</h2>
         <section id="keys" aria-labelledby="keys-h">
-            <h2 id="keys-h">Your keys stay on your iPad</h2>
-            <p>Private keys, made on the iPad or imported, are kept in its Keychain. A key made in the Secure Enclave can’t be exported at all, not even by the app.</p>
+            <h2 id="keys-h">Your keys stay on your device</h2>
+            <p>Private keys, made on your device or imported, are kept in its Keychain. A key made in the Secure Enclave can’t be exported at all, not even by the app.</p>
+            <p>A key leaves the device only if you turn on <b>Sync with iCloud Keychain</b> for that key. Apple then carries it to your other devices, end-to-end encrypted. Secure Enclave keys never sync.</p>
         </section>
         <section id="account" aria-labelledby="account-h">
             <h2 id="account-h">No account</h2>
-            <p>There’s nothing to sign up for. No email address, no password, no profile.</p>
+            <p>There’s nothing to sign up for. No email address, no password, no profile. If you buy Pro, Apple handles the payment and we never learn who you are.</p>
         </section>
         <section id="tracking" aria-labelledby="tracking-h">
             <h2 id="tracking-h">No tracking</h2>
-            <p>The app has no analytics, no tracking and no ads. The only reports that can reach us are crash reports, and only if you’ve turned on <b>Share With App Developers</b> in your iPad’s analytics settings. Apple collects those, not the app.</p>
+            <p>The app has no analytics, no tracking and no ads. The only reports that can reach us are crash reports, and only if you’ve turned on <b>Share With App Developers</b> in your device’s analytics settings. Apple collects those, not the app.</p>
         </section>
         <section id="direct" aria-labelledby="direct-h">
             <h2 id="direct-h">A direct connection</h2>
-            <p>Your iPad talks straight to your servers. Nothing passes through a server of ours, because there isn’t one.</p>
+            <p>The app talks straight to your servers and cloud providers. Nothing passes through a server of ours, because there isn’t one.</p>
             <p>The full details are in the <a href="../privacy.html">privacy policy</a>.</p>
         </section>
         <section id="report" aria-labelledby="report-h">
@@ -135,7 +143,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
     </div>
 </footer>
 

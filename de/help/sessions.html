@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sessions, die weiterlaufen · Hilfe · Astro Terminal</title>
-<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Sessions, die weiterlaufen. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Sessions, die weiterlaufen. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
 <meta name="description" content="Wie Tabs in tmux auf dem Server weiterlaufen, was das Schließen eines Tabs bewirkt und wie du eine Session übernimmst, die du woanders gestartet hast.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Hilfe</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../../help/sessions.html" hreflang="en" lang="en">EN</a><a href="sessions.html" aria-current="page">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
     </div>
 </header>
 
@@ -54,17 +54,24 @@
             <a class="home" href="./">Alle Themen</a>
             <p>Erste Schritte</p>
             <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html">Astro Terminal auf dem iPhone</a>
             <p>Verbinden</p>
             <a href="keys.html">Schlüssel und Face ID</a>
             <a href="host-keys.html">Host-Schlüssel</a>
             <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
             <p>Sessions &amp; Terminal</p>
             <a href="sessions.html" aria-current="page">Sessions, die weiterlaufen</a>
             <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
             <a href="files.html">Dateien</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
             <p>KI &amp; Agenten</p>
             <a href="ask-ai.html">KI fragen</a>
             <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
             <p>Datenschutz &amp; Sicherheit</p>
             <a href="privacy.html">Datenschutz und Sicherheit</a>
             <p>Fehlerbehebung</p>
@@ -91,7 +98,7 @@
         <h2 class="sr" id="art-title">Sessions, die weiterlaufen</h2>
         <section id="how" aria-labelledby="how-h">
             <h2 id="how-h">So funktioniert es</h2>
-            <p>Jeder Tab läuft in einer tmux-Session auf dem Server. Sperr das iPad, verlier das WLAN oder schließ den Tab: Was lief, läuft dort weiter. Bricht die Verbindung ab, verbindet sich der Tab von selbst neu, bis zu 12 Versuche, und du bist zurück in derselben Shell, mit der ganzen Ausgabe.</p>
+            <p>Jeder Tab läuft in einer tmux-Session auf dem Server. Sperr den Bildschirm, verlier das WLAN oder schließ den Tab: Was lief, läuft dort weiter. Bricht die Verbindung ab, verbindet sich der Tab von selbst neu, bis zu 12 Versuche, und du bist zurück in derselben Shell, mit der ganzen Ausgabe.</p>
             <p>Der Server braucht tmux 2.7 oder neuer. Astro Terminal startet ein eigenes tmux, getrennt von deinem, deshalb wird deine <code>~/.tmux.conf</code> nicht benutzt.</p>
         </section>
         <section id="open-once" aria-labelledby="open-once-h">
@@ -137,7 +144,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
     </div>
 </footer>
 

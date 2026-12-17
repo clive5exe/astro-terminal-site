@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When a connection fails · Help · Astro Terminal</title>
-<meta name="claude:search" content="Help article for Astro Terminal, an iPad SSH terminal: When a connection fails. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: When a connection fails. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
 <meta name="description" content="What to check when a server can’t be found, doesn’t answer, refuses the connection or turns down your key.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Help</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><a href="troubleshooting.html" aria-current="page">EN</a><a href="../de/help/troubleshooting.html" hreflang="de" lang="de">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Download for iPad</a>
+        <a class="btn primary small" href="#" data-app-store>Download</a>
     </div>
 </header>
 
@@ -54,17 +54,24 @@
             <a class="home" href="./">All topics</a>
             <p>Getting started</p>
             <a href="first-server.html">Add your first server</a>
+            <a href="iphone.html">Astro Terminal on iPhone</a>
             <p>Connecting</p>
             <a href="keys.html">Keys and Face ID</a>
             <a href="host-keys.html">Host keys</a>
             <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
             <p>Sessions &amp; terminal</p>
             <a href="sessions.html">Sessions that keep running</a>
             <a href="key-bar.html">The key bar and shortcuts</a>
             <a href="files.html">Files</a>
+            <p>Cloud &amp; clusters</p>
+            <a href="cloud.html">Cloud accounts</a>
+            <a href="kubernetes.html">Kubernetes</a>
             <p>AI &amp; agents</p>
             <a href="ask-ai.html">Ask AI</a>
             <a href="agents.html">Coding agents</a>
+            <p>Pro &amp; account</p>
+            <a href="pro.html">Pro and pricing</a>
             <p>Privacy &amp; security</p>
             <a href="privacy.html">Privacy and security</a>
             <p>Troubleshooting</p>
@@ -93,12 +100,12 @@
         <h2 class="sr" id="art-title">When a connection fails</h2>
         <section id="not-found" aria-labelledby="not-found-h">
             <h2 id="not-found-h">“Couldn’t find” the server</h2>
-            <p>The name didn’t resolve to an address. Check the spelling, try the IP address instead, and check that the iPad is online. A name that only works inside a company network or a VPN needs that VPN turned on.</p>
+            <p>The name didn’t resolve to an address. Check the spelling, try the IP address instead, and check that your device is online. A name that only works inside a company network or a VPN needs that VPN turned on.</p>
         </section>
         <section id="timeout" aria-labelledby="timeout-h">
             <h2 id="timeout-h">“The server didn’t answer in time”</h2>
             <p>Nothing replied within 15 seconds. Usually one of these:</p>
-            <ul><li>The machine is off or asleep.</li><li>A firewall or security group blocks port 22, or the port you set.</li><li>The server is only reachable over a VPN that isn’t connected on the iPad.</li></ul>
+            <ul><li>The machine is off or asleep. A stopped cloud machine can be started from the sidebar.</li><li>A firewall or security group blocks port 22, or the port you set.</li><li>The server is only reachable over a VPN or Tailscale that isn’t connected on this device.</li></ul>
         </section>
         <section id="refused" aria-labelledby="refused-h">
             <h2 id="refused-h">“Couldn’t connect: Connection refused”</h2>
@@ -146,7 +153,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
     </div>
 </footer>
 

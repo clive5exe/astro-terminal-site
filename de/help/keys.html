@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schlüssel und Face ID · Hilfe · Astro Terminal</title>
-<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Schlüssel und Face ID. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Einen vorhandenen Schlüssel importieren, einen neuen erzeugen und vor der Nutzung nach Face ID fragen lassen.">
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Schlüssel und Face ID. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Einen vorhandenen Schlüssel importieren, einen neuen erzeugen, vor der Nutzung nach Face ID fragen lassen und wählen, welche Schlüssel synchronisiert werden.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/de/help/keys.html">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Hilfe</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../../help/keys.html" hreflang="en" lang="en">EN</a><a href="keys.html" aria-current="page">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
     </div>
 </header>
 
@@ -54,17 +54,24 @@
             <a class="home" href="./">Alle Themen</a>
             <p>Erste Schritte</p>
             <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html">Astro Terminal auf dem iPhone</a>
             <p>Verbinden</p>
             <a href="keys.html" aria-current="page">Schlüssel und Face ID</a>
             <a href="host-keys.html">Host-Schlüssel</a>
             <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
             <p>Sessions &amp; Terminal</p>
             <a href="sessions.html">Sessions, die weiterlaufen</a>
             <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
             <a href="files.html">Dateien</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
             <p>KI &amp; Agenten</p>
             <a href="ask-ai.html">KI fragen</a>
             <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
             <p>Datenschutz &amp; Sicherheit</p>
             <a href="privacy.html">Datenschutz und Sicherheit</a>
             <p>Fehlerbehebung</p>
@@ -84,6 +91,7 @@
             <li><a href="#import">Einen vorhandenen Schlüssel nutzen</a></li>
             <li><a href="#create">Einen neuen Schlüssel erzeugen</a></li>
             <li><a href="#face-id">Nach Face ID fragen lassen</a></li>
+            <li><a href="#sync">Wählen, welche Schlüssel synchronisiert werden</a></li>
             <li><a href="#password">Mit Passwort anmelden</a></li>
         </ul>
     </nav>
@@ -91,7 +99,7 @@
         <h2 class="sr" id="art-title">Schlüssel und Face ID</h2>
         <section id="where" aria-labelledby="where-h">
             <h2 id="where-h">Wo deine Schlüssel liegen</h2>
-            <p>Öffne <b>Settings › Security › Keys</b> oder tipp <b>Keys</b> in <kbd>⌘K</kbd>. Private Schlüssel liegen im Schlüsselbund des iPad.</p>
+            <p>Öffne <b>Settings › Security › Keys</b> oder tipp <b>Keys</b> in <kbd>⌘K</kbd>. Private Schlüssel liegen im Schlüsselbund des Geräts.</p>
         </section>
         <section id="import" aria-labelledby="import-h">
             <h2 id="import-h">Einen vorhandenen Schlüssel nutzen</h2>
@@ -102,13 +110,17 @@
         <section id="create" aria-labelledby="create-h">
             <h2 id="create-h">Einen neuen Schlüssel erzeugen</h2>
             <p>Wähl <b>Create a new key</b> und eine von zwei Sorten:</p>
-            <ul><li><b>Secure Enclave</b>: entsteht im Sicherheitschip des iPad. Er lässt sich nie kopieren oder exportieren, auch nicht von der App.</li><li><b>Ed25519</b>: ein portabler Schlüssel, den du auch woanders nutzen kannst.</li></ul>
+            <ul><li><b>Secure Enclave</b>: entsteht im Sicherheitschip des Geräts. Er lässt sich nie kopieren oder exportieren, auch nicht von der App.</li><li><b>Ed25519</b>: ein portabler Schlüssel, den du auch woanders nutzen kannst.</li></ul>
             <p>Dann kopierst du den öffentlichen Schlüssel in die <code>~/.ssh/authorized_keys</code> des Servers. Nimmt der Server noch Passwörter an, erledigt Astro Terminal das für dich: Lehnt der Server den Schlüssel ab, wähl <b>Install key</b> und tipp das Passwort einmal ein.</p>
         </section>
         <section id="face-id" aria-labelledby="face-id-h">
             <h2 id="face-id-h">Nach Face ID fragen lassen</h2>
             <p>Schalte für einen Schlüssel unter <b>Settings › Security › Keys</b> <b>Require Face ID</b> ein. Ab dann fragt jede Anmeldung mit diesem Schlüssel nach Face ID, jedes Wiederverbinden auch. Klappt Face ID nicht, geht dein Code.</p>
             <p>Die Dateien-App kann nicht nach Face ID fragen und deshalb keinen Schlüssel nutzen, der es verlangt. Ein gespeichertes Passwort hat einen eigenen Schalter <b>Require Face ID</b>.</p>
+        </section>
+        <section id="sync" aria-labelledby="sync-h">
+            <h2 id="sync-h">Wählen, welche Schlüssel synchronisiert werden</h2>
+            <p>Schlüssel bleiben auf dem Gerät, auf dem sie liegen. Willst du einen auch auf deinen anderen Geräten nutzen, schalte für ihn <b>Sync with iCloud Keychain</b> ein; Apple bringt ihn Ende-zu-Ende-verschlüsselt dorthin. Secure-Enclave-Schlüssel werden nie synchronisiert, Schlüssel mit Face ID auch nicht.</p>
         </section>
         <section id="password" aria-labelledby="password-h">
             <h2 id="password-h">Mit Passwort anmelden</h2>
@@ -139,7 +151,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
     </div>
 </footer>
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Astro Terminal</title>
-<meta name="claude:search" content="German version. Help centre for Astro Terminal, an iPad SSH terminal: a search field first, then the topics in groups, then a line pointing to Contact. Black page in the site’s style.">
-<meta name="description" content="Hilfe zu Astro Terminal, dem SSH-Terminal fürs iPad: dein erster Server, Schlüssel, Host-Schlüssel, Sessions, Mosh, KI fragen, Agenten, Datenschutz und was zu tun ist, wenn eine Verbindung scheitert.">
+<meta name="claude:search" content="German version. Help centre for Astro Terminal, an SSH terminal for iPad and iPhone: a search field first, then the topics in groups, then a line pointing to Contact. Black page in the site’s style.">
+<meta name="description" content="Hilfe zu Astro Terminal, dem SSH-Terminal für iPad und iPhone: dein erster Server, Schlüssel, Host-Schlüssel, Sessions, Mosh, Cloud-Konten, KI fragen, Agenten, Pro, Datenschutz und was zu tun ist, wenn eine Verbindung scheitert.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/de/help/">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Hilfe</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../../help/" hreflang="en" lang="en">EN</a><a href="./" aria-current="page">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
     </div>
 </header>
 
@@ -56,14 +56,16 @@
                 <h2 id="g-start">Erste Schritte</h2>
                 <ul>
                     <li><a href="first-server.html"><b>Deinen ersten Server hinzufügen</b><span>Einen Server hinzufügen, einen ssh-Befehl einfügen, deine SSH-Konfiguration importieren oder die eingebaute Demo ausprobieren.</span></a></li>
+                    <li><a href="iphone.html"><b>Astro Terminal auf dem iPhone</b><span>Was auf dem iPhone gleich ist und was auf dem kleinen Bildschirm anders: eine Liste, ein Terminal auf einmal, Wischen zwischen Sessions, die Tastenleiste und Compose.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-connecting">
                 <h2 id="g-connecting">Verbinden</h2>
                 <ul>
-                    <li><a href="keys.html"><b>Schlüssel und Face ID</b><span>Einen vorhandenen Schlüssel importieren, einen neuen erzeugen und vor der Nutzung nach Face ID fragen lassen.</span></a></li>
+                    <li><a href="keys.html"><b>Schlüssel und Face ID</b><span>Einen vorhandenen Schlüssel importieren, einen neuen erzeugen, vor der Nutzung nach Face ID fragen lassen und wählen, welche Schlüssel synchronisiert werden.</span></a></li>
                     <li><a href="host-keys.html"><b>Host-Schlüssel</b><span>Was ein Host-Schlüssel ist, warum ein geänderter die Verbindung stoppt und wie du einem neuen Schlüssel vertraust, nachdem du ihn geprüft hast.</span></a></li>
-                    <li><a href="mosh.html"><b>Mosh</b><span>Verbunden bleiben, wenn das Netz wechselt oder das iPad schläft: was Mosh auf dem Server braucht und was ohne passiert.</span></a></li>
+                    <li><a href="mosh.html"><b>Mosh</b><span>Verbunden bleiben, wenn das Netz wechselt oder das Gerät schläft: was Mosh auf dem Server braucht und was ohne passiert.</span></a></li>
+                    <li><a href="tailscale.html"><b>Tailscale</b><span>Die Maschinen deines Tailnets in der Seitenleiste sehen, dich mit Tailscale SSH anmelden und was zu tun ist, wenn ein Token abläuft.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-terminal">
@@ -74,17 +76,30 @@
                     <li><a href="files.html"><b>Dateien</b><span>Die Dateien eines Servers in der App oder in der Dateien-App durchsuchen, in anderen Apps bearbeiten und per Drag-and-drop hochladen.</span></a></li>
                 </ul>
             </section>
+            <section class="hg" aria-labelledby="g-cloud">
+                <h2 id="g-cloud">Cloud &amp; Cluster</h2>
+                <ul>
+                    <li><a href="cloud.html"><b>Cloud-Konten</b><span>Hol deine Maschinen aus AWS, Azure, Google Cloud, Hetzner, DigitalOcean und Proxmox und entscheide, welche Konten sie starten, stoppen und neu starten dürfen.</span></a></li>
+                    <li><a href="kubernetes.html"><b>Kubernetes</b><span>Eine kubeconfig importieren, Pods und Deployments ansehen, Logs lesen, eine Shell in einem Pod öffnen und einen Port weiterleiten.</span></a></li>
+                </ul>
+            </section>
             <section class="hg" aria-labelledby="g-ai">
                 <h2 id="g-ai">KI &amp; Agenten</h2>
                 <ul>
-                    <li><a href="ask-ai.html"><b>KI fragen</b><span>Markier eine Zeile, frag, was sie bedeutet, und bekomm eine Antwort von Apple Intelligence auf deinem iPad.</span></a></li>
-                    <li><a href="agents.html"><b>Coding-Agenten</b><span>Erfahre, wenn ein Agent auf dich wartet, und verfolge lange Befehle auf dem Sperrbildschirm.</span></a></li>
+                    <li><a href="ask-ai.html"><b>KI fragen</b><span>Markier eine Zeile, frag, was sie bedeutet, und bekomm eine Antwort von Apple Intelligence auf deinem Gerät.</span></a></li>
+                    <li><a href="agents.html"><b>Coding-Agenten</b><span>Erfahre, wenn ein Agent auf dich wartet, verfolge lange Befehle auf dem Sperrbildschirm und beantworte eine Rückfrage direkt aus der Mitteilung.</span></a></li>
+                </ul>
+            </section>
+            <section class="hg" aria-labelledby="g-pro">
+                <h2 id="g-pro">Pro &amp; Konto</h2>
+                <ul>
+                    <li><a href="pro.html"><b>Pro und Preise</b><span>Was kostenlos ist, was Pro dazu bringt, der Gratismonat, die Einmalzahlung, Familienfreigabe, Käufe wiederherstellen und Erstattungen.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-privacy">
                 <h2 id="g-privacy">Datenschutz &amp; Sicherheit</h2>
                 <ul>
-                    <li><a href="privacy.html"><b>Datenschutz und Sicherheit</b><span>Deine Schlüssel bleiben auf deinem iPad. Kein Konto, kein Tracking und nichts zwischen dir und deinen Servern.</span></a></li>
+                    <li><a href="privacy.html"><b>Datenschutz und Sicherheit</b><span>Deine Schlüssel bleiben auf deinem Gerät, außer du synchronisierst sie. Kein Konto, kein Tracking und nichts zwischen dir und deinen Servern.</span></a></li>
                 </ul>
             </section>
             <section class="hg" aria-labelledby="g-trouble">
@@ -111,7 +126,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
     </div>
 </footer>
 

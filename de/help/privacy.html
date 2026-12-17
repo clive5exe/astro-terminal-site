@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz und Sicherheit · Hilfe · Astro Terminal</title>
-<meta name="claude:search" content="German version. Help article for Astro Terminal, an iPad SSH terminal: Datenschutz und Sicherheit. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Deine Schlüssel bleiben auf deinem iPad. Kein Konto, kein Tracking und nichts zwischen dir und deinen Servern.">
+<meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Datenschutz und Sicherheit. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
+<meta name="description" content="Deine Schlüssel bleiben auf deinem Gerät, außer du synchronisierst sie. Kein Konto, kein Tracking und nichts zwischen dir und deinen Servern.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://astroterminal.app/de/help/privacy.html">
@@ -32,7 +32,7 @@
             <a href="./" aria-current="page">Hilfe</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../../help/privacy.html" hreflang="en" lang="en">EN</a><a href="privacy.html" aria-current="page">DE</a></div>
-        <a class="btn primary small" href="#" data-app-store>Für iPad laden</a>
+        <a class="btn primary small" href="#" data-app-store>App laden</a>
     </div>
 </header>
 
@@ -54,17 +54,24 @@
             <a class="home" href="./">Alle Themen</a>
             <p>Erste Schritte</p>
             <a href="first-server.html">Deinen ersten Server hinzufügen</a>
+            <a href="iphone.html">Astro Terminal auf dem iPhone</a>
             <p>Verbinden</p>
             <a href="keys.html">Schlüssel und Face ID</a>
             <a href="host-keys.html">Host-Schlüssel</a>
             <a href="mosh.html">Mosh</a>
+            <a href="tailscale.html">Tailscale</a>
             <p>Sessions &amp; Terminal</p>
             <a href="sessions.html">Sessions, die weiterlaufen</a>
             <a href="key-bar.html">Die Tastenleiste und Kurzbefehle</a>
             <a href="files.html">Dateien</a>
+            <p>Cloud &amp; Cluster</p>
+            <a href="cloud.html">Cloud-Konten</a>
+            <a href="kubernetes.html">Kubernetes</a>
             <p>KI &amp; Agenten</p>
             <a href="ask-ai.html">KI fragen</a>
             <a href="agents.html">Coding-Agenten</a>
+            <p>Pro &amp; Konto</p>
+            <a href="pro.html">Pro und Preise</a>
             <p>Datenschutz &amp; Sicherheit</p>
             <a href="privacy.html" aria-current="page">Datenschutz und Sicherheit</a>
             <p>Fehlerbehebung</p>
@@ -80,7 +87,7 @@
     <nav class="toc" aria-label="Auf dieser Seite">
         <p>Auf dieser Seite</p>
         <ul>
-            <li><a href="#keys">Deine Schlüssel bleiben auf deinem iPad</a></li>
+            <li><a href="#keys">Deine Schlüssel bleiben auf deinem Gerät</a></li>
             <li><a href="#account">Kein Konto</a></li>
             <li><a href="#tracking">Kein Tracking</a></li>
             <li><a href="#direct">Eine direkte Verbindung</a></li>
@@ -90,20 +97,21 @@
     <article class="help-body" aria-labelledby="art-title">
         <h2 class="sr" id="art-title">Datenschutz und Sicherheit</h2>
         <section id="keys" aria-labelledby="keys-h">
-            <h2 id="keys-h">Deine Schlüssel bleiben auf deinem iPad</h2>
-            <p>Private Schlüssel, auf dem iPad erzeugt oder importiert, liegen in seinem Schlüsselbund. Ein in der Secure Enclave erzeugter Schlüssel lässt sich überhaupt nicht exportieren, auch nicht von der App.</p>
+            <h2 id="keys-h">Deine Schlüssel bleiben auf deinem Gerät</h2>
+            <p>Private Schlüssel, auf deinem Gerät erzeugt oder importiert, liegen in seinem Schlüsselbund. Ein in der Secure Enclave erzeugter Schlüssel lässt sich überhaupt nicht exportieren, auch nicht von der App.</p>
+            <p>Ein Schlüssel verlässt das Gerät nur, wenn du für ihn <b>Sync with iCloud Keychain</b> einschaltest. Apple bringt ihn dann Ende-zu-Ende-verschlüsselt auf deine anderen Geräte. Secure-Enclave-Schlüssel werden nie synchronisiert.</p>
         </section>
         <section id="account" aria-labelledby="account-h">
             <h2 id="account-h">Kein Konto</h2>
-            <p>Es gibt nichts, wofür du dich anmelden musst. Keine E-Mail-Adresse, kein Passwort, kein Profil.</p>
+            <p>Es gibt nichts, wofür du dich anmelden musst. Keine E-Mail-Adresse, kein Passwort, kein Profil. Kaufst du Pro, wickelt Apple die Zahlung ab, und wir erfahren nicht, wer du bist.</p>
         </section>
         <section id="tracking" aria-labelledby="tracking-h">
             <h2 id="tracking-h">Kein Tracking</h2>
-            <p>Die App hat keine Analyse, kein Tracking und keine Werbung. Uns erreichen nur Absturzberichte, und nur, wenn du in den Analyse-Einstellungen deines iPad „Mit App-Entwicklern teilen“ eingeschaltet hast. Die sammelt Apple, nicht die App.</p>
+            <p>Die App hat keine Analyse, kein Tracking und keine Werbung. Uns erreichen nur Absturzberichte, und nur, wenn du in den Analyse-Einstellungen deines Geräts „Mit App-Entwicklern teilen“ eingeschaltet hast. Die sammelt Apple, nicht die App.</p>
         </section>
         <section id="direct" aria-labelledby="direct-h">
             <h2 id="direct-h">Eine direkte Verbindung</h2>
-            <p>Dein iPad spricht direkt mit deinen Servern. Nichts läuft über einen Server von uns, denn es gibt keinen.</p>
+            <p>Die App spricht direkt mit deinen Servern und Cloud-Anbietern. Nichts läuft über einen Server von uns, denn es gibt keinen.</p>
             <p>Alle Einzelheiten stehen in der <a href="../privacy.html">Datenschutzerklärung</a>.</p>
         </section>
         <section id="report" aria-labelledby="report-h">
@@ -135,7 +143,7 @@
         </nav>
     </div>
     <div class="foot-legal">
-        <p>iPad und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
+        <p>iPad, iPhone und Apple Intelligence sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Andere Produktnamen und Logos gehören ihren jeweiligen Inhabern.</p>
     </div>
 </footer>
 
