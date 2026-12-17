@@ -95,6 +95,7 @@
             <li><a href="#open">Öffnen</a></li>
             <li><a href="#prompt">Der Prompt</a></li>
             <li><a href="#commands">Alle Befehle (112)</a></li>
+            <li><a href="#python">Python</a></li>
             <li><a href="#folders">Wo sie arbeitet</a></li>
             <li><a href="#ssh">Einen Server vom Prompt aus öffnen</a></li>
             <li><a href="#limits">Was sie nicht kann</a></li>
@@ -133,6 +134,12 @@
             <p><b>Weitere</b></p>
             <ul><li><code>python</code></li><li><code>python3</code></li></ul>
             <p>Ein paar davon, darunter <code>jq</code>, <code>sqlite3</code>, <code>lua</code>, <code>diff</code> und <code>printf</code>, sind WebAssembly-Programme, die in der App stecken. Sie sehen nur Documents und den Ordner, in dem du gerade bist. <code>curl</code> folgt Weiterleitungen immer.</p>
+        </section>
+        <section id="python" aria-labelledby="python-h">
+            <h2 id="python-h">Python</h2>
+            <p><code>python3</code> (oder <code>python</code>) ist Python 3.15 mit dem Großteil seiner Standardbibliothek: json, re, csv, datetime, decimal, hashlib, statistics, dataclasses, pathlib, argparse, xml, tomllib, random und mehr.</p>
+            <ul><li><code>python3</code> allein öffnet den interaktiven Prompt. <kbd>⌃D</kbd> verlässt ihn; <kbd>⌃C</kbd> beendet Python.</li><li><code>python3 script.py</code>, <code>python3 -c "…"</code> und <code>python3 -m modul</code> funktionieren, und ein Skript kann deine eigenen Dateien aus dem aktuellen Ordner importieren.</li><li>Skripte lesen und schreiben Dateien in Documents und im aktuellen Ordner und geben ihren Exit-Code an die Shell weiter, also funktionieren <code>&amp;&amp;</code> und Pipes.</li></ul>
+            <p>Es kann keine Pakete installieren (kein pip, kein venv), nicht ins Netz, keine Threads oder anderen Programme starten und keine C-Erweiterungen laden. Komprimierte Dateien (gzip, zip mit Kompression) und Pythons eigenes Modul <code>sqlite3</code> fehlen; der Befehl <code>sqlite3</code> ist da. Zeitzonen gibt es nur als UTC und feste Abstände. Für alles Größere: auf einem Server ausführen.</p>
         </section>
         <section id="folders" aria-labelledby="folders-h">
             <h2 id="folders-h">Wo sie arbeitet</h2>

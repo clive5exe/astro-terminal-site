@@ -95,6 +95,7 @@
             <li><a href="#open">Open it</a></li>
             <li><a href="#prompt">The prompt</a></li>
             <li><a href="#commands">Every command (112)</a></li>
+            <li><a href="#python">Python</a></li>
             <li><a href="#folders">Where it works</a></li>
             <li><a href="#ssh">Open a server from the prompt</a></li>
             <li><a href="#limits">What it can’t do</a></li>
@@ -133,6 +134,12 @@
             <p><b>Other</b></p>
             <ul><li><code>python</code></li><li><code>python3</code></li></ul>
             <p>Some of them, <code>jq</code>, <code>sqlite3</code>, <code>lua</code>, <code>diff</code> and <code>printf</code> among them, are WebAssembly programs that ship inside the app. They see only Documents and the folder you’re in. <code>curl</code> always follows redirects.</p>
+        </section>
+        <section id="python" aria-labelledby="python-h">
+            <h2 id="python-h">Python</h2>
+            <p><code>python3</code> (or <code>python</code>) is Python 3.15 with most of its standard library: json, re, csv, datetime, decimal, hashlib, statistics, dataclasses, pathlib, argparse, xml, tomllib, random and more.</p>
+            <ul><li><code>python3</code> on its own opens the interactive prompt. <kbd>⌃D</kbd> leaves it; <kbd>⌃C</kbd> ends Python.</li><li><code>python3 script.py</code>, <code>python3 -c "…"</code> and <code>python3 -m module</code> work, and a script can import your own files from the folder you’re in.</li><li>Scripts read and write files in Documents and the folder you’re in, and pass their exit code to the shell, so <code>&amp;&amp;</code> and pipes work.</li></ul>
+            <p>It can’t install packages (no pip or venv), reach the network, start threads or other programs, or load C extensions. Compressed files (gzip, zip with compression) and Python’s own <code>sqlite3</code> module aren’t there; the <code>sqlite3</code> command is. Time zones are UTC and fixed offsets only. For anything bigger, run it on a server.</p>
         </section>
         <section id="folders" aria-labelledby="folders-h">
             <h2 id="folders-h">Where it works</h2>
