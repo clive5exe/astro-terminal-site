@@ -533,8 +533,9 @@
         $('[data-tab="agent"] .h').textContent = "staging";
         push(L, span("t-dg", "  ⎿  ") + span("t-G", "✔ 128 passed") + span("t-dg", " (14.2s)"));
     });
-    scene(44400);
-    ev(0, () => app.classList.add("fade"));
+    // No fade: the loop ends with a tap on the first tab, and the next pass starts there.
+    scene(44300);
+    ev(0, () => press($('[data-tab="deploy"]')));
     scene(45000);
     ev(0, () => {});
     const LOOP = 45000;

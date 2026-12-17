@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astro Terminal – SSH-Terminal für iPad und iPhone</title>
-<meta name="claude:search" content="German version. Product landing page for Astro Terminal, an SSH terminal for iPad and iPhone, on a black page. Covers on-prem and cloud servers in one sidebar (Proxmox VE, Hetzner Cloud, Azure, AWS, Google Cloud, DigitalOcean, Tailscale), tmux sessions that keep running, on-device AI that explains a selected line, everyday terminal features, security, what’s free and what Pro adds as two short lists, and a note from the developer. App screens sit on black star-field cards; the hero is an iPad Pro.">
+<meta name="claude:search" content="German version. Product landing page for Astro Terminal, an SSH terminal for iPad and iPhone, on a black page. Covers on-prem and cloud servers in one sidebar (Proxmox VE, Hetzner Cloud, Azure, AWS, Google Cloud, DigitalOcean, Tailscale), tmux sessions that keep running, on-device AI that explains a selected line, agent alerts with Approve or Deny on the Lock Screen, server health and Kubernetes pods, running one command on many servers, everyday terminal features, Mosh, Eternal Terminal, Telnet and Tailscale, a local shell on the iPad, security, iPad and iPhone, what’s free and what Pro adds as two short lists, and a note from the developer. App screens sit on black star-field cards; the hero is an iPad Pro.">
 <meta name="description" content="Verwalte deine On-Prem- und Cloud-Server von iPad und iPhone aus. Verbinde dich per SSH, nimm tmux-Sessions wieder auf, übertrage Dateien und frag Apple Intelligence, was eine Terminalausgabe bedeutet.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ein Terminal für alles, was bei dir läuft.">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://astroterminal.app/">
 <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=54">
-<link rel="stylesheet" href="../hero.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=55">
+<link rel="stylesheet" href="../hero.css?v=3">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -32,6 +32,7 @@
         <nav aria-label="Bereiche">
             <a href="#servers">Server</a>
             <a href="#sessions">Sessions</a>
+            <a href="#local">Shell</a>
             <a href="#ai">KI fragen</a>
             <a href="#features">Funktionen</a>
             <a href="#security">Sicherheit</a>
@@ -62,8 +63,9 @@
         <div class="pillars-in">
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Deine Server, beim Namen</h3><p>Importiere deine SSH-Konfiguration oder verbinde ein Cloud-Konto. Finde die richtige Maschine, ohne ihre IP nachzuschlagen.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-stack"></use></svg><h3>Sessions, die offen bleiben</h3><p>Sperr den Bildschirm oder verlier das WLAN. Deine tmux-Session läuft auf dem Server weiter.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Antworten direkt am Fehler</h3><p>Markiere eine Zeile der Ausgabe und frag, was sie bedeutet. Die Antwort erscheint direkt daneben.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel unter deiner Kontrolle</h3><p>Erstelle einen Schlüssel auf deinem Gerät oder bring deinen eigenen mit. Du entscheidest, welche Schlüssel synchronisiert werden.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-terminal"></use></svg><h3>Eine Shell ohne Server</h3><p>Über 100 Befehle eingebaut, von <code>grep</code> bis <code>jq</code>, <code>sqlite3</code> und Python, direkt auf dem Gerät.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg><h3>Fehler, erklärt</h3><p>Markiere eine Zeile der Ausgabe und frag, was sie bedeutet. Die Antwort erscheint direkt daneben.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Deine Schlüssel</h3><p>Erstelle einen Schlüssel auf deinem Gerät oder bring deinen eigenen mit. Du entscheidest, welche Schlüssel synchronisiert werden.</p></div>
         </div>
     </section>
 
@@ -111,6 +113,28 @@
         </div>
     </section>
 
+    <!-- The pictures in #agents, #health and #many are stills from the hero animation, stand-ins until the real screenshots (19–22 Dec). -->
+    <section class="story" id="agents" aria-labelledby="agents-title">
+        <header class="story-head reveal">
+            <p class="kicker">Agenten</p>
+            <h2 id="agents-title">Deine Agenten, wo immer du bist.</h2>
+            <p>Lass Claude Code, Codex oder ein ähnliches Tool in einem Tab laufen und mach etwas anderes. Wenn es dich etwas fragen muss, erfährst du es.</p>
+        </header>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="../img/screens/agent-1.1.webp" alt="Claude Code fragt im Tab agent auf staging, ob rm -rf build laufen darf, 1. Yes ist ausgewählt. Der Tab und seine Session in der Seitenleiste zeigen eine erhobene Hand, und in der Seitenleiste steht Claude asks · rm -rf build." width="1180" height="1040" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Eine Mitteilung, wenn er dich braucht.</h3>
+                <p>Du bekommst eine Mitteilung, und ein Tippen öffnet die Session. Ein Befehl, der länger als 10 Sekunden läuft, bekommt eine Live-Aktivität auf dem Sperrbildschirm, mit Timer und am Ende seinem Exit-Status.</p>
+                <h3>Approve oder Deny vom Sperrbildschirm aus.</h3>
+                <p>Mit Pro zeigt eine Berechtigungsabfrage Approve und Deny direkt in der Mitteilung. Approve fragt zuerst nach Face ID und beantwortet nur die Abfrage, die noch auf dem Bildschirm steht.</p>
+                <p class="note">Agent-Hinweise und die Live-Aktivität sind kostenlos.</p>
+            </div>
+        </div>
+    </section>
+
     <section class="story" id="sessions" aria-labelledby="sessions-title">
         <header class="story-head reveal">
             <p class="kicker">Sessions</p>
@@ -136,6 +160,44 @@
                 <h3>Am Laptop anfangen. Am iPad oder iPhone weitermachen.</h3>
                 <p>Astro Terminal findet auch tmux-Sessions, die schon auf deinem Server laufen, etwa eine, die du am Laptop gestartet hast. Öffne sie und mach da weiter, wo du aufgehört hast.</p>
                 <p class="note">Dauerhafte Sessions nutzen tmux auf dem Server. Du kannst auch eine normale SSH-Shell öffnen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story" id="local" aria-labelledby="local-title">
+        <header class="story-head reveal">
+            <p class="kicker">Eingebaute Shell</p>
+            <h2 id="local-title">Eine Shell, die keinen Server braucht.</h2>
+            <p>Öffne einen Tab „This iPad“, und du hast eine echte Kommandozeile auf dem Gerät selbst, mit Python. Kein Server, keine Einrichtung, nichts zu installieren.</p>
+        </header>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s3.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <div class="tshell" role="img" aria-label="Ein Tab „This iPad“: ls zeigt vier Dateien, jq holt die Servernamen aus deploy.json, sqlite3 zählt die Zeilen in einer Datenbankdatei, grep zählt die TODOs in notes.md, python3 addiert 1 bis 100, und am Prompt steht ssh api-1.">
+                    <div class="tsh-bar"><span class="tsh-tab">This iPad</span></div>
+<pre><span class="tp">ipad <span class="td">~</span> ❯</span> ls
+backups/  deploy.json  notes.md  shop.db
+<span class="tp">ipad <span class="td">~</span> ❯</span> jq -r '.servers[].name' deploy.json
+api-1
+api-2
+pg-primary
+<span class="tp">ipad <span class="td">~</span> ❯</span> sqlite3 shop.db "select count(*) from orders"
+1284
+<span class="tp">ipad <span class="td">~</span> ❯</span> grep -c TODO notes.md
+7
+<span class="tp">ipad <span class="td">~</span> ❯</span> tar czf backups/notes.tgz notes.md
+<span class="tp">ipad <span class="td">~</span> ❯</span> python3 -c "print(sum(range(101)))"
+5050
+<span class="tp">ipad <span class="td">~</span> ❯</span> ssh api-1<span class="tc"></span></pre>
+                </div>
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Über 100 Befehle, eingebaut.</h3>
+                <p><code>ls</code>, <code>grep</code>, <code>awk</code>, <code>sed</code>, <code>find</code>, <code>tar</code>, <code>curl</code>, <code>diff</code>, <code>sha256sum</code> und die übrigen Alltagswerkzeuge, mit Pipes, Umleitungen, Verlauf und Tab-Vervollständigung.</p>
+                <h3>Auch Python, jq, sqlite3 und Lua.</h3>
+                <p>Führ ein Python-Skript mit der Standardbibliothek aus, zerlege eine JSON-Datei, frag eine Datenbank ab oder führ ein Skript aus. Die Shell arbeitet mit den Dateien im Ordner von Astro Terminal und mit jedem Ordner, den du aus der Dateien-App verknüpfst.</p>
+                <h3>Dann weiter auf einen Server.</h3>
+                <p>Tippe <code>ssh</code> und den Namen eines gespeicherten Servers, und er öffnet sich in einem eigenen Tab.</p>
             </div>
         </div>
     </section>
@@ -167,6 +229,56 @@
         </div>
     </section>
 
+    <section class="story" id="health" aria-labelledby="health-title">
+        <header class="story-head reveal">
+            <p class="kicker">Zustand</p>
+            <h2 id="health-title">Probleme früh erkennen.</h2>
+            <p>Eine volllaufende Platte oder ein abstürzender Pod zeigt sich direkt neben seinem Namen, bevor dich jemand darauf hinweisen muss.</p>
+        </header>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s4.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/health-1.1.webp" alt="Die Seitenleiste zeigt api-1 und api-2 grün mit healthy, worker-1 orange mit load 5.2 und pg-primary rot mit disk 93%. Neben htop auf pg-primary listet das Infofeld Benutzer, Host, Host-Schlüssel, 7 ms Latenz, die tmux-Session und den Zustand: load 1.85, mem 88%, disk 93%, up 40 Tage." width="2060" height="870" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Der Zustand neben jedem Server.</h3>
+                <p>Last, Arbeitsspeicher und Platte stehen neben dem Namen des Servers: grün, wenn alles in Ordnung ist, orange, wenn etwas hoch liegt, rot, wenn es kritisch wird. Die Platte wird bei 80 % orange und bei 90 % rot, der Arbeitsspeicher bei 85 % und 95 %, die Last bei der Zahl der Kerne und beim Doppelten davon.</p>
+            </div>
+        </div>
+        <div class="row flip">
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/k8s-1.1.webp" alt="Die Pods des Clusters shop-prod im Namespace shop: Zahlen für 14 pods, 2 failing, 2 starting, 1 not ready, 1 terminating, 7 running und 1 done, darunter oben in Rot cart in CrashLoopBackOff mit 14 Neustarts und image-resizer in ImagePullBackOff, Pending und Init in Orange und die laufenden Pods in Grün." width="1640" height="972" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Fehlerhafte Pods zuerst.</h3>
+                <p>Jeder Pod-Status hat seine Farbe, und die fehlerhaften Pods stehen oben. Tippe auf eine Zahl wie 2 failing, um nur diese zu sehen. Lies die Logs eines Pods, öffne eine Shell darin oder starte sein Deployment neu, alles aus derselben Liste.</p>
+                <p class="note">Server-Zustand und Kubernetes sind Teil von Pro.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story" id="many" aria-labelledby="many-title">
+        <header class="story-head reveal">
+            <p class="kicker">Viele Server</p>
+            <h2 id="many-title">Ein Befehl, viele Server.</h2>
+            <p>Prüfe einen Dienst auf jedem Webserver oder beantworte dieselbe Frage auf fünf Maschinen, ohne Tab für Tab durchzugehen.</p>
+        </header>
+        <div class="row">
+            <figure class="shot reveal">
+                <img class="space" src="../img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
+                <img class="screen snip" src="../img/screens/run-1.1.webp" alt="Run on servers mit systemctl status nginx --no-pager -n 0: api-1 exit 0 in 840 ms, api-2 exit 0 in 910 ms, worker-1 in Rot exit 4 in 620 ms mit Unit nginx.service could not be found, und pg-primary übersprungen, weil es Face ID braucht. Unten 2 succeeded, 1 failed, 1 skipped und Copy all output." width="964" height="658" loading="lazy" decoding="async">
+            </figure>
+            <div class="row-copy reveal">
+                <h3>Einmal ausführen. Jedes Ergebnis sehen.</h3>
+                <p>Wähle Server oder eine ganze Gruppe, tippe den Befehl und führ ihn aus. Jeder Server meldet seinen Exit-Code und wie lange er gebraucht hat, und bei einem Fehler siehst du die Ausgabe. Ein Server, der Face ID braucht, wird übersprungen und sagt das, damit du den Befehl in seinem Tab ausführen kannst.</p>
+                <h3>Oder tippe in mehrere Tabs.</h3>
+                <p>Wähle die Tabs, und jede Taste, die du drückst, geht an jeden davon. Praktisch, wenn jede Maschine dieselben Fragen stellt.</p>
+                <p class="note">Run on servers und das Tippen in mehrere Tabs sind Teil von Pro.</p>
+            </div>
+        </div>
+    </section>
+
     <section class="feats" id="features" aria-labelledby="features-title">
         <header class="story-head reveal">
             <p class="kicker">Funktionen</p>
@@ -192,6 +304,20 @@
         </div>
     </section>
 
+    <section class="story" id="connect" aria-labelledby="connect-title">
+        <header class="story-head reveal">
+            <p class="kicker">Verbindungen</p>
+            <h2 id="connect-title">Verbinde dich, wie du willst.</h2>
+            <p>Bei den meisten Servern fängt es mit SSH an. Wenn das Netz wackelt oder das Gerät alt ist, wähle für diesen Server einen anderen Weg.</p>
+        </header>
+        <div class="sec-list">
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-return"></use></svg><h3>Mosh</h3><p>Bleibt verbunden, wenn du das Netz wechselst oder dein Gerät schläft, und zeigt dein Tippen auf einer langsamen Verbindung sofort.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-link"></use></svg><h3>Eternal Terminal</h3><p>Eine Session, die nach einem Abbruch von selbst zurückkommt, über TCP, für Netze, die Mosh blockieren.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-terminal"></use></svg><h3>Telnet</h3><p>Für den Switch, den Router oder den Konsolenserver, der nie SSH gelernt hat.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-server"></use></svg><h3>Tailscale</h3><p>Verbinde dein Tailnet, und seine Maschinen erscheinen mit Namen in der Seitenleiste. Die Verbindung selbst übernimmt die Tailscale-App.</p></div>
+        </div>
+    </section>
+
     <section class="sec" id="security" aria-labelledby="sec-title">
         <header class="story-head reveal">
             <p class="kicker">Sicherheit</p>
@@ -199,7 +325,7 @@
         </header>
         <div class="sec-list">
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-shield-check"></use></svg><h3>Ein Fingerabdruck zum Prüfen</h3><p>Prüfe den Host-Schlüssel eines Servers bei der ersten Verbindung. Ändert er sich, stoppt Astro Terminal die Verbindung, damit du herausfinden kannst, warum.</p></div>
-            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel, die auf dem Gerät bleiben</h3><p>Erzeuge einen P-256-Schlüssel in der Secure Enclave, und der private Schlüssel verlässt dieses Gerät nie. Du kannst auch Ed25519- oder ECDSA-Schlüssel importieren.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-key"></use></svg><h3>Schlüssel, die auf dem Gerät bleiben</h3><p>Erzeuge einen P-256-Schlüssel in der Secure Enclave, und der private Schlüssel verlässt dieses Gerät nie. Du kannst auch Ed25519-, ECDSA- oder RSA-Schlüssel importieren, den Schlüssel auf einem YubiKey nutzen oder dich mit einem SSH-Zertifikat anmelden.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-cloud"></use></svg><h3>Sync nach deiner Wahl</h3><p>Schlüssel bleiben standardmäßig auf dem Gerät. Schalte den iCloud-Schlüsselbund für die ein, die du auf deinen anderen Geräten willst. Secure-Enclave-Schlüssel verlassen nie das Gerät, auf dem sie entstanden sind.</p></div>
             <div class="pl reveal"><svg aria-hidden="true"><use href="#i-lock"></use></svg><h3>Eine direkte Verbindung</h3><p>Die App spricht direkt mit deinen Servern und Cloud-Anbietern. Nichts läuft über einen Astro-Terminal-Server, und über dich wird nichts gesammelt.</p></div>
         </div>
@@ -216,6 +342,21 @@
     </section>
 
 
+    <section class="story" id="iphone" aria-labelledby="iphone-title">
+        <header class="story-head reveal">
+            <p class="kicker">iPad und iPhone</p>
+            <h2 id="iphone-title">Dieselbe App in deiner Tasche.</h2>
+            <p>Astro Terminal läuft auf iPad und iPhone, mit denselben Servern, Schlüsseln und Prüfungen der Host-Schlüssel. Eine Session, die du auf dem iPad gestartet hast, wartet auch auf dem iPhone. Ein Kauf von Pro gilt für beide.</p>
+        </header>
+        <!-- TODO(1.1): an iPhone screenshot belongs here once real ones exist. Don't mock one up. -->
+        <div class="sec-list">
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-sidebar"></use></svg><h3>Eine Liste</h3><p>Deine Server in ihren Gruppen, mit ihren Sessions darunter. Tippe auf eine Session, um sie zu öffnen.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-hand"></use></svg><h3>Ein Terminal nach dem anderen</h3><p>Das Terminal füllt den Bildschirm. Wische nach links oder rechts zur nächsten Session; jede bleibt verbunden.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-terminal"></use></svg><h3>Die Tastenleiste</h3><p>esc, ctrl, tab und die Pfeile über der Tastatur, in derselben Reihenfolge wie auf dem iPad.</p></div>
+            <div class="pl reveal"><svg aria-hidden="true"><use href="#i-alert"></use></svg><h3>Agenten auf dem Sperrbildschirm</h3><p>Hinweise und die Live-Aktivität, wenn ein Agent dich braucht. Mit Pro Approve oder Deny direkt dort.</p></div>
+        </div>
+    </section>
+
     <section class="pricing" id="pricing" aria-labelledby="pricing-title">
         <header class="story-head reveal">
             <p class="kicker">Preise</p>
@@ -224,31 +365,38 @@
         </header>
         <div class="tiers reveal">
             <div class="tier">
-                <h3>Was kostenlos ist</h3>
+                <h3>Kostenlos</h3>
                 <ul>
-                    <li>SSH, mit tmux-Sessions, die weiterlaufen</li>
+                    <li>SSH und tmux</li>
                     <li>Mosh</li>
+                    <li>Eingebaute Shell mit Python</li>
                     <li>Die Tastenleiste</li>
-                    <li>Schlüssel, entsperrt mit Face ID</li>
+                    <li>Schlüssel mit Face ID</li>
                     <li>Prüfung der Host-Schlüssel</li>
                     <li>Themes</li>
-                    <li>iCloud-Sync zwischen deinen Geräten</li>
-                    <li>Agent-Hinweise und eine Live-Aktivität</li>
+                    <li>iCloud-Sync</li>
+                    <li>Agent-Hinweise</li>
+                    <li>Live-Aktivität</li>
                 </ul>
             </div>
-            <div class="tier">
-                <h3>Was Pro dazu bringt</h3>
+            <div class="tier tier-pro">
+                <h3>Pro bringt dazu</h3>
                 <ul>
-                    <li>Cloud-Konten, mit Starten, Stoppen und Neustarten</li>
+                    <li>Cloud-Konten</li>
+                    <li>Starten, Stoppen, Neustarten</li>
                     <li>Kubernetes</li>
                     <li>Codespaces</li>
-                    <li>Einem Agenten vom Sperrbildschirm aus zustimmen oder ablehnen</li>
-                    <li>Einen Befehl auf vielen Servern ausführen oder in mehrere Tabs gleichzeitig tippen</li>
+                    <li>Zustimmen vom Sperrbildschirm</li>
+                    <li>Auf vielen Servern ausführen</li>
+                    <li>In mehrere Tabs tippen</li>
                     <li>Server-Zustand</li>
                 </ul>
             </div>
         </div>
-        <p class="tiers-price reveal">Pro kostet 19,99 $ im Jahr, der erste Monat ist kostenlos, oder einmalig 49,99 $.</p>
+        <div class="tiers-price reveal">
+            <p><b>19,99 $</b> im Jahr, der erste Monat kostenlos</p>
+            <p>oder einmalig <b>49,99 $</b></p>
+        </div>
         <p class="note">Mit Familienfreigabe. Ein Kauf gilt für iPad und iPhone. Kein Konto und kein Tracking.</p>
     </section>
 
@@ -284,7 +432,7 @@
     </div>
 </footer>
 
-<script src="../hero-live.js?v=11" defer></script>
+<script src="../hero-live.js?v=12" defer></script>
 <script src="../ask-live.js?v=2" defer></script>
 <script src="../site.js?v=8" defer></script>
 </body>
