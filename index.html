@@ -56,7 +56,7 @@
         </div>
         <p class="avail">Free, with an optional Pro · No account · Nothing collected</p>
         <figure class="device reveal" data-clip="hero">
-            <img class="device-img" src="img/screens/hero-ipad.webp" alt="Astro Terminal on an iPad: servers grouped by cloud account in the sidebar, each with its OS logo, tabs for deploy, htop and logs, and an Ansible run, in the Plain theme and IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
+            <img class="device-img" src="img/screens/hero-ipad.webp?v=2" alt="Astro Terminal on an iPad: servers grouped by cloud account in the sidebar (AWS acme-prod and acme-staging, Azure, DigitalOcean, Google Cloud, Hetzner, Proxmox), a tab on stage-web and an Ansible run, in the Plain theme and IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
         </figure>
     </section>
 
@@ -84,7 +84,7 @@
         <div class="row">
             <figure class="shot reveal">
                 <img class="space" src="img/space/s4.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen tall" src="img/screens/cloud-sidebar.webp?v=3" alt="The sidebar with servers grouped by cloud account: AWS shop-prod, Azure shop-staging, Google Cloud analytics, Hetzner tools, DigitalOcean edge and Proxmox office, each machine with its OS logo or a state: api-2 Starting with a spinner, staging-db and build-vm Stopped, edge-nyc Gone." width="568" height="1600" loading="lazy" decoding="async">
+                <img class="screen tall" src="img/screens/cloud-sidebar.webp?v=4" alt="The sidebar with servers grouped by cloud account: AWS acme-prod and acme-staging, Azure Staging, DigitalOcean Acme, Google Cloud Acme Web Prod and Hetzner acme-eu, each machine with its state: batch-01 Stopped, old-api Gone, build-agent Starting, web-vmss-2 Failed." width="568" height="1600" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Bring in the machines you use.</h3>
@@ -94,7 +94,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="img/screens/connect-ssh.webp?v=2" alt="Connecting to api-2 in AWS shop-prod after starting it: Account and Start are ticked, it is waiting for SSH on port 22 at 203.0.113.24, and the line at the bottom says 0:52 of up to 3:00, with Stop waiting." width="1280" height="800" loading="lazy" decoding="async">
+                <img class="screen snip" src="img/screens/connect-ssh.webp?v=3" alt="Connecting to batch-01 in AWS acme after starting it: Account is ticked, AWS is starting the instance, and the sidebar shows batch-01 as Starting." width="1900" height="1180" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>From a stopped VM to a live shell.</h3>
@@ -155,7 +155,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen tall" src="img/screens/sessions.webp?v=3" alt="The sidebar: servers expanded to their tmux sessions, such as deploy open on api-1, nvim detached, logs with new output on worker-1, a work session from your own tmux on pg-primary, and migrate reconnecting on staging." width="568" height="1288" loading="lazy" decoding="async">
+                <img class="screen tall" src="img/screens/sessions.webp?v=4" alt="The sidebar: servers expanded to their tmux sessions, such as review and deploy on web-01, an agent asking to edit refresh.ts on api-01, worker detached, migrate finished on db-01, and queue reconnecting on cache-01." width="568" height="1288" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Start on your laptop. Pick up on your iPad or iPhone.</h3>
@@ -294,8 +294,8 @@ pg-primary
                 <details name="feat" data-icon="i-search" data-img="img/screens/shortcuts.webp?v=3" data-alt="Holding ⌘ over Astro Terminal lists its shortcuts, among them New Session ⌘T, Search ⌘K, Add Server ⇧⌘N, Ask About Selection ⌘L, Toggle Sidebar ⌘\ and Tab 1 to Tab 9 on ⌘1 to ⌘9."><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Keyboard shortcuts</summary><p>Press <kbd>⌘T</kbd> to find a server, <kbd>⌘K</kbd> for the command palette, and <kbd>⌘1</kbd> to <kbd>⌘9</kbd> to switch tabs.</p></details>
                 <details name="feat" data-icon="i-arrow-up" data-img="img/screens/upload.webp?v=3" data-alt="The infra folder from iCloud Drive in the Files app, with inventory.ini selected to drag onto a terminal tab."><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Upload by drag and drop</summary><p>Drag a file from the Files app onto the terminal to upload it to the server. Check where it goes and confirm. If a file with that name already exists, replace it or keep both.</p></details>
                 <details name="feat" data-icon="i-folder" data-img="img/screens/files.webp" data-alt="The Files app with a location for each saved server: api-1 is open at its app folder, listing config, deploy, public, scripts, src and tests, plus docker-compose.yml, Dockerfile and other files."><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Remote folders in Files</summary><p>Open a saved server in the Files app. Browse a folder, edit a file in another app, and save it back to the server over SFTP.</p></details>
-                <details name="feat" data-icon="i-link" data-img="img/screens/jump.webp?v=3" data-alt="Edit worker-1: the address admin@10.0.2.15 goes via the jump host ubuntu@bastion.example.net, and under Details one port forward, local port 8080 to localhost:8080, which listens on the iPad while a tab is connected."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump hosts and port forwarding</summary><p>Reach a private server through a jump host. Forward a remote port to your device and open the service in Safari.</p></details>
-                <details name="feat" data-icon="i-server" data-img="img/screens/windows.webp?v=4" data-alt="The sidebar with a Windows host, staging-win, in Azure shop-staging next to the Linux machines, and its tab open at a PowerShell prompt showing the IIS services running and the files in C:\inetpub\wwwroot."><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server over SSH</summary><p>With OpenSSH Server turned on, save a Windows host alongside your Linux machines and open a command line from the same sidebar.</p></details>
+                <details name="feat" data-icon="i-link" data-img="img/screens/jump.webp?v=4" data-alt="Edit db-02: the address postgres@db-02.production.example goes via the jump host ops@bastion.acme.example, with SSH, Telnet or Eternal Terminal, a key to sign in and a switch for Mosh."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump hosts and port forwarding</summary><p>Reach a private server through a jump host. Forward a remote port to your device and open the service in Safari.</p></details>
+                <details name="feat" data-icon="i-server" data-img="img/screens/windows.webp?v=5" data-alt="A Windows host, win-01, next to the Linux servers in the sidebar, and its tab at a PowerShell prompt showing W3SVC, MSSQLSERVER and WinRM running and the files in C:\inetpub\shop."><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server over SSH</summary><p>With OpenSSH Server turned on, save a Windows host alongside your Linux machines and open a command line from the same sidebar.</p></details>
                 <details name="feat" data-icon="i-textformat" data-img="img/screens/themes.webp?v=3" data-alt="Settings, Appearance: a live preview of terminal output in IBM Plex Mono at 14 pt, and the twelve terminal themes with Plain picked."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Fonts and colours</summary><p>Choose a font, size and colour scheme. Preview each change against real terminal output.</p></details>
             </div>
             <figure class="shot feat-shot reveal">
@@ -338,7 +338,7 @@ pg-primary
             </figure>
             <figure class="shot reveal">
                 <img class="space" src="img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip wide" src="img/screens/keys.webp" alt="Settings, Security, Keys: a Secure Enclave P-256 key made on this iPad that can’t leave it, and an imported Ed25519 key with Sync with iCloud Keychain turned on." width="1488" height="1400" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="img/screens/keys.webp?v=2" alt="Settings, Security, Keys: a Secure Enclave P-256 key made on this iPad that can’t leave it, and an Ed25519 key called Deploy with Require Face ID on." width="1530" height="1500" loading="lazy" decoding="async">
             </figure>
         </div>
     </section>

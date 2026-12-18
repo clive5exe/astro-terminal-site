@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The built-in shell · Help · Astro Terminal</title>
 <meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: The built-in shell. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="A shell that runs on the iPad itself, with no server: 112 commands, from grep, awk and tar to curl, jq and sqlite3, on the files in Documents and your linked folders.">
+<meta name="description" content="A shell that runs on the iPad itself, with no server: 117 commands, from grep, awk and tar to curl, jq and sqlite3, on the files in Documents and your linked folders.">
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6846768120">
 <meta name="theme-color" content="#000000">
@@ -95,7 +95,7 @@
         <ul>
             <li><a href="#open">Open it</a></li>
             <li><a href="#prompt">The prompt</a></li>
-            <li><a href="#commands">Every command (112)</a></li>
+            <li><a href="#commands">Every command (117)</a></li>
             <li><a href="#python">Python</a></li>
             <li><a href="#folders">Where it works</a></li>
             <li><a href="#ssh">Open a server from the prompt</a></li>
@@ -114,8 +114,8 @@
             <ul><li>Up and down arrows bring back earlier lines. They’re kept between launches, and <code>history</code> lists them.</li><li>Tab completes command names, file names, linked folders and, after <code>ssh</code>, your saved servers. Press it twice to list the matches.</li><li>Pipes (<code>|</code>), redirection (<code>&gt;</code> <code>&gt;&gt;</code> <code>&lt;</code> <code>2&gt;</code>), <code>;</code> <code>&amp;&amp;</code> <code>||</code>, <code>$VAR</code> and wildcards work.</li><li><b>ctrl</b> C stops a command, <b>ctrl</b> L clears the screen, and <b>ctrl</b> A, E, K, U and W edit the line as in other shells. <code>exit</code>, or <b>ctrl</b> D on an empty line, ends the shell.</li></ul>
         </section>
         <section id="commands" aria-labelledby="commands-h">
-            <h2 id="commands-h">Every command (112)</h2>
-            <p>The shell has 112 commands. Type <code>help</code> at the prompt for the same list, in groups.</p>
+            <h2 id="commands-h">Every command (117)</h2>
+            <p>The shell has 117 commands. Type <code>help</code> at the prompt for the same list, in groups.</p>
             <div><p><b>Python</b></p>
             <ul><li><code>python3</code>: Python 3 with the standard library</li><li><code>python</code>: python3</li></ul></div>
             <p><b>Files and folders</b></p>
@@ -133,7 +133,7 @@
             <p><b>Shell</b></p>
             <ul><li><code>echo</code></li><li><code>printf</code></li><li><code>env</code></li><li><code>printenv</code></li><li><code>export</code></li><li><code>setenv</code>: set a variable</li><li><code>unsetenv</code>: remove a variable</li><li><code>alias</code></li><li><code>unalias</code></li><li><code>type</code>: what a name is</li><li><code>sh</code></li><li><code>test</code></li><li><code>[</code>: test</li><li><code>true</code></li><li><code>false</code></li><li><code>expr</code>: arithmetic and string tests</li><li><code>seq</code>: a run of numbers</li><li><code>yes</code></li><li><code>shuf</code>: shuffle lines</li><li><code>factor</code>: prime factors</li><li><code>date</code></li><li><code>sleep</code></li><li><code>uname</code>: the device and OS</li><li><code>whoami</code></li><li><code>id</code></li><li><code>history</code>: earlier lines</li><li><code>folders</code>: your linked folders</li><li><code>clear</code></li><li><code>help</code>: this list, by group</li><li><code>exit</code></li></ul>
             <p><b>Other</b></p>
-            <ul><li><code>python</code></li><li><code>python3</code></li></ul>
+            <ul><li><code>edit</code></li><li><code>pbcopy</code></li><li><code>pbpaste</code></li><li><code>python</code></li><li><code>python3</code></li><li><code>scp</code></li><li><code>share</code></li></ul>
             <p>Some of them, <code>jq</code>, <code>sqlite3</code>, <code>lua</code>, <code>diff</code> and <code>printf</code> among them, are WebAssembly programs that ship inside the app. They see only Documents and the folder you’re in. <code>curl</code> always follows redirects.</p>
         </section>
         <section id="python" aria-labelledby="python-h">

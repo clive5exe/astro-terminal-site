@@ -56,7 +56,7 @@
         </div>
         <p class="avail">Kostenlos, mit optionalem Pro · Kein Konto · Keine Datensammlung</p>
         <figure class="device reveal" data-clip="hero">
-            <img class="device-img" src="../img/screens/hero-ipad.webp" alt="Astro Terminal auf einem iPad: Server nach Cloud-Konto gruppiert in der Seitenleiste, jeweils mit OS-Logo, Tabs für deploy, htop und logs und ein Ansible-Lauf, im Theme Plain und in IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
+            <img class="device-img" src="../img/screens/hero-ipad.webp?v=2" alt="Astro Terminal auf einem iPad: Server nach Cloud-Konto gruppiert in der Seitenleiste (AWS acme-prod und acme-staging, Azure, DigitalOcean, Google Cloud, Hetzner, Proxmox), ein Tab auf stage-web und ein Ansible-Lauf, im Theme Plain und in IBM Plex Mono." width="2400" height="1840" decoding="async" fetchpriority="high">
         </figure>
     </section>
 
@@ -84,7 +84,7 @@
         <div class="row">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s4.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen tall" src="../img/screens/cloud-sidebar.webp?v=3" alt="Die Seitenleiste mit Servern nach Cloud-Konto gruppiert: AWS shop-prod, Azure shop-staging, Google Cloud analytics, Hetzner tools, DigitalOcean edge und Proxmox office, jede Maschine mit OS-Logo oder Status: api-2 Starting mit Spinner, staging-db und build-vm Stopped, edge-nyc Gone." width="568" height="1600" loading="lazy" decoding="async">
+                <img class="screen tall" src="../img/screens/cloud-sidebar.webp?v=4" alt="Die Seitenleiste mit Servern nach Cloud-Konto gruppiert: AWS acme-prod und acme-staging, Azure Staging, DigitalOcean Acme, Google Cloud Acme Web Prod und Hetzner acme-eu, jede Maschine mit ihrem Status: batch-01 Stopped, old-api Gone, build-agent Starting, web-vmss-2 Failed." width="568" height="1600" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Hol dir die Maschinen, die du nutzt.</h3>
@@ -94,7 +94,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s2.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip" src="../img/screens/connect-ssh.webp?v=2" alt="Verbindung zu api-2 in AWS shop-prod nach dem Starten: Account und Start sind abgehakt, Astro Terminal wartet auf SSH an Port 22 unter 203.0.113.24, und die Zeile unten zeigt 0:52 von bis zu 3:00, mit Stop waiting." width="1280" height="800" loading="lazy" decoding="async">
+                <img class="screen snip" src="../img/screens/connect-ssh.webp?v=3" alt="Verbindung zu batch-01 in AWS acme nach dem Starten: Account ist abgehakt, AWS startet die Instanz, und die Seitenleiste zeigt batch-01 als Starting." width="1900" height="1180" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Von der gestoppten VM zur laufenden Shell.</h3>
@@ -155,7 +155,7 @@
         <div class="row flip">
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen tall" src="../img/screens/sessions.webp?v=3" alt="Die Seitenleiste: Server aufgeklappt mit ihren tmux-Sessions, etwa deploy offen auf api-1, nvim getrennt, logs mit neuer Ausgabe auf worker-1, eine Session work aus deinem eigenen tmux auf pg-primary und migrate beim Wiederverbinden auf staging." width="568" height="1288" loading="lazy" decoding="async">
+                <img class="screen tall" src="../img/screens/sessions.webp?v=4" alt="Die Seitenleiste: Server aufgeklappt mit ihren tmux-Sessions, etwa review und deploy auf web-01, ein Agent auf api-01, der refresh.ts bearbeiten möchte, worker getrennt, migrate fertig auf db-01 und queue beim Wiederverbinden auf cache-01." width="568" height="1288" loading="lazy" decoding="async">
             </figure>
             <div class="row-copy reveal">
                 <h3>Am Laptop anfangen. Am iPad oder iPhone weitermachen.</h3>
@@ -294,8 +294,8 @@ pg-primary
                 <details name="feat" data-icon="i-search" data-img="../img/screens/shortcuts.webp?v=3" data-alt="Hältst du ⌘ gedrückt, zeigt Astro Terminal seine Kurzbefehle, darunter New Session ⌘T, Search ⌘K, Add Server ⇧⌘N, Ask About Selection ⌘L, Toggle Sidebar ⌘\ und Tab 1 bis Tab 9 auf ⌘1 bis ⌘9."><summary><svg aria-hidden="true"><use href="#i-search"></use></svg>Tastaturkürzel</summary><p><kbd>⌘T</kbd> sucht einen Server, <kbd>⌘K</kbd> öffnet die Befehlspalette, und <kbd>⌘1</kbd> bis <kbd>⌘9</kbd> wechseln die Tabs.</p></details>
                 <details name="feat" data-icon="i-arrow-up" data-img="../img/screens/upload.webp?v=3" data-alt="Der Ordner infra aus iCloud Drive in der Dateien-App, inventory.ini ist ausgewählt, um sie auf einen Terminal-Tab zu ziehen."><summary><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>Hochladen per Drag-and-drop</summary><p>Zieh eine Datei aus der Dateien-App aufs Terminal, um sie auf den Server hochzuladen. Prüf das Ziel und bestätige. Gibt es schon eine Datei mit dem Namen, ersetzt du sie oder behältst beide.</p></details>
                 <details name="feat" data-icon="i-folder" data-img="../img/screens/files.webp" data-alt="Die Dateien-App mit einem Ort für jeden gespeicherten Server: api-1 ist im Ordner app geöffnet und zeigt config, deploy, public, scripts, src und tests sowie docker-compose.yml, Dockerfile und weitere Dateien."><summary><svg aria-hidden="true"><use href="#i-folder"></use></svg>Server-Ordner in der Dateien-App</summary><p>Öffne einen gespeicherten Server in der Dateien-App. Durchsuche einen Ordner, bearbeite eine Datei in einer anderen App und sichere sie per SFTP zurück auf den Server.</p></details>
-                <details name="feat" data-icon="i-link" data-img="../img/screens/jump.webp?v=3" data-alt="worker-1 bearbeiten: Die Adresse admin@10.0.2.15 läuft über den Jump-Host ubuntu@bastion.example.net, und unter Details steht eine Port-Weiterleitung von lokalem Port 8080 auf localhost:8080, die auf dem iPad lauscht, solange ein Tab verbunden ist."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein Gerät weiter und öffne den Dienst in Safari.</p></details>
-                <details name="feat" data-icon="i-server" data-img="../img/screens/windows.webp?v=4" data-alt="Die Seitenleiste mit einem Windows-Host, staging-win, in Azure shop-staging neben den Linux-Maschinen, und sein Tab mit einer PowerShell-Eingabe, die die laufenden IIS-Dienste und die Dateien in C:\inetpub\wwwroot zeigt."><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
+                <details name="feat" data-icon="i-link" data-img="../img/screens/jump.webp?v=4" data-alt="db-02 bearbeiten: Die Adresse postgres@db-02.production.example läuft über den Jump-Host ops@bastion.acme.example, mit SSH, Telnet oder Eternal Terminal, einem Schlüssel zur Anmeldung und einem Schalter für Mosh."><summary><svg aria-hidden="true"><use href="#i-link"></use></svg>Jump-Hosts und Port-Weiterleitung</summary><p>Erreiche einen privaten Server über einen Jump-Host. Leite einen entfernten Port auf dein Gerät weiter und öffne den Dienst in Safari.</p></details>
+                <details name="feat" data-icon="i-server" data-img="../img/screens/windows.webp?v=5" data-alt="Ein Windows-Host, win-01, neben den Linux-Servern in der Seitenleiste, und sein Tab mit einer PowerShell-Eingabe, die W3SVC, MSSQLSERVER und WinRM als laufend und die Dateien in C:\inetpub\shop zeigt."><summary><svg aria-hidden="true"><use href="#i-server"></use></svg>Windows Server per SSH</summary><p>Mit eingeschaltetem OpenSSH-Server speicherst du einen Windows-Host neben deinen Linux-Maschinen und öffnest eine Kommandozeile aus derselben Seitenleiste.</p></details>
                 <details name="feat" data-icon="i-textformat" data-img="../img/screens/themes.webp?v=3" data-alt="Einstellungen, Darstellung: eine Live-Vorschau von Terminal-Ausgabe in IBM Plex Mono mit 14 pt und die zwölf Terminal-Themes, Plain ist ausgewählt."><summary><svg aria-hidden="true"><use href="#i-textformat"></use></svg>Schriften und Farben</summary><p>Wähle Schrift, Größe und Farbschema. Jede Änderung siehst du sofort an echter Terminalausgabe.</p></details>
             </div>
             <figure class="shot feat-shot reveal">
@@ -338,7 +338,7 @@ pg-primary
             </figure>
             <figure class="shot reveal">
                 <img class="space" src="../img/space/s6.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async">
-                <img class="screen snip wide" src="../img/screens/keys.webp" alt="Einstellungen, Sicherheit, Schlüssel: ein auf diesem iPad erzeugter Secure-Enclave-Schlüssel (P-256), der es nicht verlassen kann, und ein importierter Ed25519-Schlüssel mit eingeschalteter Synchronisierung über den iCloud-Schlüsselbund." width="1488" height="1400" loading="lazy" decoding="async">
+                <img class="screen snip wide" src="../img/screens/keys.webp?v=2" alt="Einstellungen, Sicherheit, Schlüssel: ein auf diesem iPad erzeugter Secure-Enclave-Schlüssel (P-256), der es nicht verlassen kann, und ein Ed25519-Schlüssel namens Deploy mit eingeschaltetem Face ID." width="1530" height="1500" loading="lazy" decoding="async">
             </figure>
         </div>
     </section>
