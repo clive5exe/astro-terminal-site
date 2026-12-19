@@ -533,3 +533,8 @@
         radial-gradient(circle 16px at 0 100%, transparent 15.4px, #0a0a0a 16px) right top / 16px 16px no-repeat,
         radial-gradient(circle 16px at 100% 0, transparent 15.4px, #0a0a0a 16px) left bottom / 16px 16px no-repeat,
         radial-gradient(circle 16px at 0 0, transparent 15.4px, #0a0a0a 16px) right bottom / 16px 16px no-repeat; }
+
+/* Top bar: the German nav is longer; keep links and the button on one line. */
+.bar nav a, .bar .btn.small { white-space: nowrap; }
+.bar .btn.small { flex-shrink: 0; }
+@media (max-width: 1180px) { .bar nav { gap: 16px; } }
