@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://astroterminal.app/privacy.html">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=61">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,13 +24,9 @@
     <div class="bar-in">
         <a class="brand" href="./" aria-label="Astro Terminal, home"><img class="wordmark" src="img/wordmark.svg?v=4" alt="" width="304" height="18"></a>
         <nav aria-label="Sections">
-            <a href="./#servers">Servers</a>
-            <a href="./#sessions">Sessions</a>
-            <a href="./#local">Shell</a>
-            <a href="./#ai">Ask AI</a>
-            <a href="./#features">Features</a>
-            <a href="./#security">Security</a>
-            <a href="compare.html">Compare</a>
+            <a href="./#servers">Features</a>
+            <a href="./#specs">Specs</a>
+            <a href="./#pricing">Pricing</a>
             <a href="help/">Help</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><a href="privacy.html" aria-current="page">EN</a><a href="de/privacy.html" hreflang="de" lang="de">DE</a></div>
@@ -41,7 +37,7 @@
 <main id="main" class="page">
     <h1>Privacy</h1>
     <p class="lead">Astro Terminal has no account, no analytics and no tracking. What you add to it stays on your device, and your private keys stay in its Keychain.</p>
-    <p class="meta">Last updated 17 December 2026.</p>
+    <p class="meta">Last updated 22 December 2026.</p>
 
     <div class="doc">
         <h2>What stays on your device</h2>
@@ -54,7 +50,7 @@
             <li>The sign-in details for any cloud account, Tailscale or GitHub you connect, kept in the device’s Keychain.</li>
         </ul>
 
-        <h2>What leaves it, and only when</h2>
+        <h2>What leaves it, and when</h2>
         <ul>
             <li>Your SSH traffic, to the servers you add. What you type goes to your server, and what it prints comes back. No service of ours sits in between.</li>
             <li>Requests to the cloud providers you connect (AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE or Tailscale): the list of your machines, and a start, stop or reboot only when you’ve allowed it for that account. The app talks to each provider directly.</li>
@@ -64,6 +60,11 @@
             <li>Crash reports, if you’ve turned on Share With App Developers in your device’s analytics settings. Apple collects those and may pass them on to us; the app itself sends nothing.</li>
         </ul>
 
+        <h2>Google Cloud</h2>
+        <p>If you connect Google Cloud, you sign in on Google’s own page. The app asks for your email address, so the account has a name in your list, and for read access to your projects and their virtual machines, so it can show them. It asks for more only when you turn something on: starting and stopping machines, or connecting through Google’s tunnel to a machine with no open SSH port.</p>
+        <p>What Google sends goes straight to your device. We never receive it, so we can’t read, sell or share it. The sign-in stays in this device’s Keychain. When you disconnect the account, the app deletes the sign-in, your email address and your projects; machines you added stay in your server list until you remove them. Your own device backups can include this information, but not the sign-in. To withdraw the access itself, use your Google Account.</p>
+        <p>Astro Terminal’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
         <h2>Ask AI</h2>
         <p>Ask uses Apple’s on-device model. Your question and the output you selected are processed on your device and aren’t sent to us or to anyone else.</p>
 
@@ -72,7 +73,7 @@
         <p>If you buy Pro, the App Store handles the purchase. Apple processes the payment, and we never see your card or any other payment details.</p>
 
         <h2>This website</h2>
-        <p>This site sets no cookies, runs no analytics and loads nothing from other servers; even its fonts are served from here. It’s hosted on GitHub Pages, and GitHub logs visitors’ IP addresses for security, as <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> explains.</p>
+        <p>This site sets no cookies, runs no analytics and loads nothing from other servers; even its fonts are served from here. It’s hosted by Cloudflare, which sees visitors’ IP addresses to deliver and protect the site, as <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> explains.</p>
 
         <h2>Changes</h2>
         <p>If this policy changes, the new version goes on this page with its date.</p>

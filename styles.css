@@ -987,3 +987,8 @@ html:not(.black) .ask-step:focus-visible, html:not(.black) .ask-step h3 button:f
 /* Help: the left nav scrolls on its own without showing a scroll bar (owner, 17 Dec). */
 .help-nav { scrollbar-width: none; -ms-overflow-style: none; }
 .help-nav::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Compare: when another app is the better pick */
+.other { max-width: 900px; margin: 40px 0 0; padding: 0; list-style: none; } .other li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .09); } .other li:first-child { border-top: 0; }
+.other b { font: 600 18px/1.35 var(--sans); letter-spacing: -.012em; } .other span { font-size: 15px; line-height: 1.6; color: rgba(245, 245, 245, .7); }
+@media (max-width: 760px) { .other li { grid-template-columns: minmax(0, 1fr); } }

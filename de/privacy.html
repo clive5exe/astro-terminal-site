@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://astroterminal.app/privacy.html">
 <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=60">
+<link rel="stylesheet" href="../styles.css?v=61">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -24,13 +24,9 @@
     <div class="bar-in">
         <a class="brand" href="./" aria-label="Astro Terminal, Startseite"><img class="wordmark" src="../img/wordmark.svg?v=4" alt="" width="304" height="18"></a>
         <nav aria-label="Bereiche">
-            <a href="./#servers">Server</a>
-            <a href="./#sessions">Sessions</a>
-            <a href="./#local">Shell</a>
-            <a href="./#ai">KI fragen</a>
-            <a href="./#features">Funktionen</a>
-            <a href="./#security">Sicherheit</a>
-            <a href="compare.html">Vergleich</a>
+            <a href="./#servers">Funktionen</a>
+            <a href="./#specs">Technik</a>
+            <a href="./#pricing">Preise</a>
             <a href="help/">Hilfe</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprache"><a href="../privacy.html" hreflang="en" lang="en">EN</a><a href="privacy.html" aria-current="page">DE</a></div>
@@ -41,7 +37,7 @@
 <main id="main" class="page">
     <h1>Datenschutz</h1>
     <p class="lead">Astro Terminal hat kein Konto, keine Analyse und kein Tracking. Was du hinzufügst, bleibt auf deinem Gerät, und deine privaten Schlüssel bleiben in seinem Schlüsselbund.</p>
-    <p class="meta">Zuletzt aktualisiert am 17. Dezember 2026.</p>
+    <p class="meta">Zuletzt aktualisiert am 22. Dezember 2026.</p>
 
     <div class="doc">
         <h2>Was auf deinem Gerät bleibt</h2>
@@ -54,7 +50,7 @@
             <li>Die Anmeldedaten für Cloud-Konten, Tailscale oder GitHub, die du verbindest, im Schlüsselbund des Geräts.</li>
         </ul>
 
-        <h2>Was dein Gerät verlässt, und nur dann</h2>
+        <h2>Was dein Gerät verlässt, und wann</h2>
         <ul>
             <li>Dein SSH-Verkehr zu den Servern, die du hinzufügst. Was du tippst, geht an deinen Server, und was er ausgibt, kommt zurück. Kein Dienst von uns sitzt dazwischen.</li>
             <li>Anfragen an die Cloud-Anbieter, die du verbindest (AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE oder Tailscale): die Liste deiner Maschinen, und ein Start, Stopp oder Neustart nur, wenn du das für dieses Konto erlaubt hast. Die App spricht direkt mit jedem Anbieter.</li>
@@ -64,6 +60,11 @@
             <li>Absturzberichte, wenn du in den Analyse-Einstellungen deines Geräts „Mit App-Entwicklern teilen“ eingeschaltet hast. Apple sammelt sie und gibt sie eventuell an uns weiter; die App selbst sendet nichts.</li>
         </ul>
 
+        <h2>Google Cloud</h2>
+        <p>Verbindest du Google Cloud, meldest du dich auf Googles eigener Seite an. Die App fragt nach deiner E-Mail-Adresse, damit das Konto in deiner Liste einen Namen hat, und nach Lesezugriff auf deine Projekte und deren virtuelle Maschinen, damit sie sie anzeigen kann. Mehr fragt sie nur, wenn du etwas einschaltest: Maschinen starten und stoppen, oder dich über Googles Tunnel mit einer Maschine verbinden, die keinen offenen SSH-Port hat.</p>
+        <p>Was Google sendet, geht direkt auf dein Gerät. Wir bekommen es nie und können es deshalb weder lesen noch verkaufen oder weitergeben. Die Anmeldung bleibt im Schlüsselbund dieses Geräts. Trennst du das Konto, löscht die App die Anmeldung, deine E-Mail-Adresse und deine Projekte; Maschinen, die du hinzugefügt hast, bleiben in deiner Serverliste, bis du sie entfernst. Deine eigenen Gerätebackups können diese Angaben enthalten, aber nicht die Anmeldung. Den Zugriff selbst entziehst du in deinem Google-Konto.</p>
+        <p>Astro Terminal verwendet und überträgt Informationen aus Google-APIs nach der <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung („Limited Use“).</p>
+
         <h2>KI fragen</h2>
         <p>„Ask“ nutzt Apples On-Device-Modell. Deine Frage und die markierte Ausgabe werden auf deinem Gerät verarbeitet und weder an uns noch an sonst jemanden gesendet.</p>
 
@@ -72,7 +73,7 @@
         <p>Kaufst du Pro, wickelt der App Store den Kauf ab. Apple verarbeitet die Zahlung, und wir sehen weder deine Karte noch andere Zahlungsdaten.</p>
 
         <h2>Diese Website</h2>
-        <p>Diese Website setzt keine Cookies, nutzt keine Analyse und lädt nichts von anderen Servern; selbst die Schriften kommen von hier. Sie liegt auf GitHub Pages, und GitHub speichert die IP-Adressen der Besucher aus Sicherheitsgründen, wie die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a> erklärt.</p>
+        <p>Diese Website setzt keine Cookies, nutzt keine Analyse und lädt nichts von anderen Servern; selbst die Schriften kommen von hier. Sie liegt bei Cloudflare. Cloudflare sieht die IP-Adressen der Besucher, um die Seite auszuliefern und zu schützen, wie die <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a> erklärt.</p>
 
         <h2>Änderungen</h2>
         <p>Ändert sich diese Erklärung, steht die neue Fassung mit Datum auf dieser Seite.</p>
