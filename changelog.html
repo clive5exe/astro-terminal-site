@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" class="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · Astro Terminal</title>
+<meta name="claude:search" content="Changelog of Astro Terminal, an SSH terminal for iPad and iPhone: every version with its date and what’s new, better and fixed. A plain text page in the site’s black style.">
+<meta name="description" content="What’s new, better and fixed in each version of Astro Terminal, the SSH terminal for iPad and iPhone.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6846768120">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://astroterminal.app/changelog.html">
+<link rel="alternate" hreflang="en" href="https://astroterminal.app/changelog.html">
+<link rel="alternate" hreflang="de" href="https://astroterminal.app/de/changelog.html">
+<link rel="alternate" hreflang="x-default" href="https://astroterminal.app/changelog.html">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=62">
+</head>
+<body><!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-in">
+        <a class="brand" href="./" aria-label="Astro Terminal, home"><img class="wordmark" src="img/wordmark.svg?v=4" alt="" width="304" height="18"></a>
+        <nav aria-label="Sections">
+            <a href="./#servers">Features</a>
+            <a href="./#specs">Specs</a>
+            <a href="./#pricing">Pricing</a>
+            <a href="help/">Help</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language"><a href="changelog.html" aria-current="page">EN</a><a href="de/changelog.html" hreflang="de" lang="de">DE</a></div>
+        <a class="btn primary small" href="https://apps.apple.com/app/id6846768120" data-app-store>Download</a>
+    </div>
+</header>
+
+<main id="main" class="page log">
+    <h1>Changelog</h1>
+    <p class="lead">What’s new in Astro Terminal, newest version first.</p>
+
+    <div class="doc">
+        <section aria-labelledby="v1-1-2">
+            <div>
+                <h2 id="v1-1-2">Version 1.1.2</h2>
+                <p class="meta"><time datetime="2026-12-22">22 December 2026</time></p>
+            </div>
+            <div>
+                <h3>Better</h3>
+                <ul>
+                    <li>When a connection drops, a small floating bar shows what’s happening and when the next try is. tmux keeps your work running on the server.</li>
+                    <li>The top bar is calmer. The sidebar and tabs line up, and a tab’s name lights up when it has new output.</li>
+                    <li>On iPad, Search grows into ⌘K.</li>
+                    <li>A connection’s details show its latency live.</li>
+                    <li>Settings resizes to fit each page, has clearer controls and follows your App colours. Text size has − and + buttons.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section aria-labelledby="v1-1-1">
+            <div>
+                <h2 id="v1-1-1">Version 1.1.1</h2>
+                <p class="meta"><time datetime="2026-12-21">21 December 2026</time></p>
+            </div>
+            <div>
+                <h3>New</h3>
+                <ul>
+                    <li>A new first launch on iPhone, with the same setup steps as on iPad.</li>
+                </ul>
+                <h3>Changed</h3>
+                <ul>
+                    <li>The built-in demo is gone. Add your own server to get started.</li>
+                </ul>
+                <h3>Fixed</h3>
+                <ul>
+                    <li>Sessions no longer drop when the network reports a change that isn’t real, such as a VPN like Tailscale updating its routes.</li>
+                    <li>Server health no longer makes the sidebar flicker. If a reading fails, the last value stays.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section aria-labelledby="v1-1">
+            <div>
+                <h2 id="v1-1">Version 1.1</h2>
+                <p class="meta"><time datetime="2026-12-20">20 December 2026</time></p>
+            </div>
+            <div>
+                <h3>New</h3>
+                <ul>
+                    <li>Astro Terminal runs on iPhone, with its own Servers list, server page and Settings.</li>
+                    <li>Astro Terminal Pro, if you want it: cloud accounts with Start and Stop, Kubernetes, a code editor, Run on servers and server health. The first month is free.</li>
+                    <li>Python in the built-in shell on your device.</li>
+                    <li>Select a line and ask what it means. The answer is made on your device.</li>
+                    <li>A new first launch on iPad.</li>
+                </ul>
+                <h3>Fixed</h3>
+                <ul>
+                    <li>Esc and Return work in lists and menus.</li>
+                    <li>The keyboard stays away from screens that don’t need it.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section aria-labelledby="v1-0">
+            <div>
+                <h2 id="v1-0">Version 1.0</h2>
+                <p class="meta"><time datetime="2026-12-18">18 December 2026</time></p>
+            </div>
+            <div>
+                <p>The first version, for iPad.</p>
+                <h3>New</h3>
+                <ul>
+                    <li>SSH with sessions in tmux on your server. They survive sleep, network changes and closing the app.</li>
+                    <li>Paste an address, user@host or a whole ssh line to connect.</li>
+                    <li>Mosh for bad networks, plus Eternal Terminal and Telnet.</li>
+                    <li>SSH keys on your iPad, behind Face ID if you like. If a server’s host key changes, the app stops and tells you.</li>
+                    <li>A one-row key bar, split panes and windows, files over SFTP, and themes.</li>
+                    <li>A notification when a long command finishes or an agent is waiting for you.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="foot">
+    <div class="foot-in">
+        <span class="brand" aria-hidden="true"><img class="wordmark" src="img/wordmark.svg?v=4" alt="" width="203" height="12"></span>
+        <span>© 2026 Astro Terminal</span>
+        <nav aria-label="Footer">
+            <a href="help/">Help</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="./#security">Security</a>
+            <a href="compare.html">Compare</a>
+            <a href="changelog.html" aria-current="page">Changelog</a>
+            <a href="developer.html">Developer</a>
+        </nav>
+    </div>
+    <div class="foot-legal">
+        <p>iPad, iPhone and Apple Intelligence are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names and logos belong to their owners.</p>
+    </div>
+</footer>
+<!--/email_off--></body>
+</html>

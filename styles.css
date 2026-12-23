@@ -462,6 +462,15 @@ html.black .app-icon.big { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6); }
 h1, h2, h3, .kicker, .lead { text-wrap: balance; }
 p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .story-head p, .row-copy > p, .note, .lead, .sub, .avail, .cta-card p { text-wrap: balance; }
+/* the changelog: as wide as the bar and the footer, version and date on the left, the changes beside them */
+.page.log { max-width: var(--wide); }
+.log section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 56px; align-items: baseline; margin-top: 64px; }
+.log section h2, .log section h3:first-child, .log section div > p:first-child { margin-top: 0; }
+.log li { max-width: 800px; }
+/* opened in place from the home page: plain black behind it, no stars, so no credit for them either */
+body:has(#view:not([hidden]) .log) #sky { opacity: 0; }
+body:has(#view:not([hidden]) .log) .foot-legal p:not(:last-child) { display: none; } /* the credit for the stars */
+@media (max-width: 760px) { .log section { grid-template-columns: minmax(0, 1fr); row-gap: 26px; margin-top: 48px; } }
 .page.dev h1 { margin-top: 12px; line-height: 1.1; }
 .page.dev .why-body { margin-top: 0; }
 

@@ -86,7 +86,7 @@ let rz = 0, lw = innerWidth, lh = innerHeight; addEventListener("resize", () => 
 
 /* ---------- one page: Help, Compare, Privacy and Developer open in place, and the sky flies on ---------- */
 /* Each one is also a real page at its own address, so links, search engines and no-JavaScript still work. */
-const home = $("#main"), view = document.createElement("div"), PAGE = /^(help(\/[\w-]+)?|compare|privacy|developer)$/, cache = new Map(), wait = ms => new Promise(r => setTimeout(r, ms)), twoFrames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+const home = $("#main"), view = document.createElement("div"), PAGE = /^(help(\/[\w-]+)?|compare|changelog|privacy|developer)$/, cache = new Map(), wait = ms => new Promise(r => setTimeout(r, ms)), twoFrames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 view.id = "view"; view.hidden = true; home.after(view); const homeTitle = document.title; let homeY = 0, turn = 0, stopHelp = null, TOPS = {};
 const file = p => p === "help" ? "help/index.html" : p + ".html", at = (href, from) => new URL(href.startsWith(SITE) ? "https://here/" + href.slice(SITE.length) : href, "https://here/" + (DE ? "de/" : "") + (from ? file(from) : "index.html"));
 const routeOf = (href, from) => { const u = at(href, from); if (u.host !== "here") return null; let p = u.pathname.slice(1); if (DE !== p.startsWith("de/")) return null; if (DE) p = p.slice(3); return { page: p.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "").replace(/^support$/, "help/contact"), hash: decodeURIComponent(u.hash.slice(1)) }; };
