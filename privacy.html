@@ -37,7 +37,7 @@
 <main id="main" class="page">
     <h1>Privacy</h1>
     <p class="lead">Astro Terminal has no account, no analytics and no tracking. What you add to it stays on your device, and your private keys stay in its Keychain.</p>
-    <p class="meta">Last updated 24 December 2026.</p>
+    <p class="meta">Last updated 30 December 2026.</p>
 
     <div class="doc">
         <h2>What stays on your device</h2>
@@ -53,10 +53,10 @@
         <h2>What leaves it, and when</h2>
         <ul>
             <li>Your SSH traffic, to the servers you add. What you type goes to your server, and what it prints comes back. No service of ours sits in between.</li>
-            <li>Requests to the cloud providers you connect (AWS, Azure, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE or Tailscale): the list of your machines, and a start, stop or reboot only when you’ve allowed it for that account. The app talks to each provider directly.</li>
+            <li>Requests to the cloud providers you connect (AWS, Google Cloud, DigitalOcean, Hetzner Cloud, Proxmox VE or Tailscale): the list of your machines, and a start, stop or reboot only when you’ve allowed it for that account. The app talks to each provider directly.</li>
             <li>A public key, if you add it to GitHub. You approve the sign-in on GitHub; the private key stays on your device.</li>
             <li>A key, if you opt that key into iCloud Keychain sync. Apple’s iCloud Keychain then carries it to your other devices, end-to-end encrypted. Secure Enclave keys never sync.</li>
-            <li>Your servers and settings, if you turn on iCloud sync. They’re stored in your own iCloud account, where we can’t read them.</li>
+            <li>Your servers, the host keys you’ve trusted, the names and public keys of your SSH keys, your snippets and most settings, if you turn on iCloud sync. They’re stored in your own iCloud account, where we can’t read them. No private key or password is among them.</li>
             <li>Crash reports, if you’ve turned on Share With App Developers in your device’s analytics settings. Apple collects those and may pass them on to us; the app itself sends nothing.</li>
         </ul>
 

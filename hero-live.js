@@ -69,7 +69,7 @@
             <div class="hb-top"><div class="hb-search"><span class="hb-ic">${ic.search}</span>Search<kbd>⌘K</kbd></div><span class="hb-ic hb-tool">${ic.plus}</span><span class="hb-ic hb-tool">${ic.side}</span></div>
             <div class="hb-list">
                 <div class="hb-h">Clusters<span class="hb-ic">${ic.plus}</span></div>
-                ${krow("shop-prod", "EKS")}${krow("analytics", "GKE")}
+                ${krow("shop-prod", "EKS")}
                 <div class="hb-h hb-gap">Servers<span class="hb-ic">${ic.plus}</span></div>
                 ${srv("10.0.4.12", { os: "ubuntu", open: true, later: true }, ses("shell", "ubuntu", "main", { later: true }))}
                 <div class="hb-grp" data-grp="shop-prod"><span class="hb-ic hb-chev">${ic.chev}</span><i>AWS</i>shop-prod</div>
@@ -77,14 +77,12 @@
                 ${srv("api-2", { os: "ubuntu", off: true }, ses("release", "ubuntu", "api", { later: true }))}
                 ${srv("worker-1", { os: "arch" })}
                 ${srv("pg-primary", { os: "redhat", open: true }, ses("htop", "redhat", "db"))}
-                <div class="hb-grp"><span class="hb-ic hb-chev">${ic.chev}</span><i>Azure</i>shop-staging</div>
                 ${srv("staging", { os: "ubuntu", open: true }, ses("agent", "ubuntu", "qa"))}
                 ${srv("staging-db", { os: "rocky", off: true })}
-                <div class="hb-grp fold"><span class="hb-ic hb-chev">${ic.chev}</span><i>Google Cloud</i>analytics<span class="hb-n">1</span></div>
                 <div class="hb-grp fold"><span class="hb-ic hb-chev">${ic.chev}</span><i>Hetzner</i>tools<span class="hb-n">2</span></div>
                 <div class="hb-grp fold"><span class="hb-ic hb-chev">${ic.chev}</span><i>Proxmox</i>office<span class="hb-n">3</span></div>
                 <div class="hb-h hb-gap">Files<span class="hb-ic">${ic.plus}</span></div>
-                <div class="hb-file"><span class="hb-tile">${ic.cloud}</span>iCloud Drive<span>Astro Terminal</span></div>
+                <div class="hb-file"><span class="hb-tile">${ic.plus}</span><b style="font-weight:500;color:#a8a8a8">Link a folder…</b></div>
             </div>
             <div class="hb-foot"><span class="hb-ic hb-r">${ic.gear}</span></div>
         </div>
@@ -366,7 +364,7 @@
         });
         set(L, out);
     };
-    const P3 = prompt("azureuser", "staging", "~/shop");
+    const P3 = prompt("ubuntu", "staging", "~/shop");
     const agentHist = [P3 + esc("docker compose logs --tail 6 api"),
         ...["GET /healthz 200 1ms", "POST /cart/items 201 18ms", "GET /products?page=2 200 42ms", "POST /checkout 200 211ms", "GET /orders/20466 200 9ms", "POST /checkout 409 31ms"]
             .map((l, i) => span("t-c", "api-1  | ") + span("t-dg", `09:1${4 + (i >> 1)}:0${i}Z `) + (l.includes(" 409 ") ? span("t-y", l) : l)),

@@ -8,39 +8,38 @@
         const { ev, scene, press, setTab, set, L, $, span, esc, PB, P1, steps, reset, ic } = k, TOTAL = 1280, W = 34;
         const line = (n) => { const f = Math.round(W * n / TOTAL); return "    [" + "#".repeat(f) + ".".repeat(W - f) + "] " + String(Math.floor(n / TOTAL * 100)).padStart(3) + "%  " + n.toLocaleString("en-US") + " of 1,280 files"; };
         const top = [PB + esc("./backup.sh"), span("t-W", "==> ") + "Dumping shop to /srv/backups/shop.sql.gz", span("t-dg", "    2.1 GB in 48 s"), span("t-W", "==> ") + "Uploading to the backup server"];
-        const ses = (sub, mark, on) => { const e = $('[data-ses="backup"]'); e.querySelector(".hb-tx span").textContent = sub; e.querySelector(".hb-os").innerHTML = mark; e.classList.toggle("lit", !!on); };
+        const ses = (sub, mark, dim) => { const e = $('[data-ses="backup"]'); e.querySelector(".hb-tx span").textContent = sub; e.querySelector(".hb-os").innerHTML = mark; e.classList.toggle("dim", !!dim); };
         const deployed = () => { setTab("deploy"); set(L, [P1 + "./deploy.sh v1.8.3", ...steps.map((x) => x[1])], P1); };
         scene(0); ev(0, () => {
             reset(); if (!$('[data-tab="backup"]')) {
                 const t = $('[data-tab="deploy"]').cloneNode(true), r = $('[data-ses="deploy"]').cloneNode(true); t.dataset.tab = "backup"; t.querySelector("b").textContent = "backup"; r.dataset.ses = "backup"; r.querySelector(".hb-tx b").textContent = "backup"; $('[data-tab="deploy"]').after(t); $('[data-ses="deploy"]').after(r);
             }
-            $('[data-tab="backup"]').style.display = ""; ses("shell · ./backup.sh", ic.lines); setTab("backup"); set(L, [...top, line(310)]);
+            $('[data-tab="backup"]').style.display = ""; ses("shell · ./backup.sh", ic.work); setTab("backup"); set(L, [...top, line(310)]);
         });
         for (let i = 1; i <= 15; i++) { scene(200 * i); ev(0, () => { if ($('[data-tab="backup"]').style.display !== "none") set(L, [...top, line(310 + i * 27)]); }); }
         scene(3200); ev(0, () => press($('[data-tab="backup"] .hb-x')));
-        scene(3500); ev(0, () => { $('[data-tab="backup"]').style.display = "none"; deployed(); ses("shell · ./backup.sh · 3 min", ic.lines, true); });
-        scene(6200); ev(0, () => ses("shell · exit 0 · 4 min 12 s", ic.done, true));
-        scene(7800); ev(0, () => press($('[data-ses="backup"]')));
-        scene(8100); ev(0, () => { $('[data-tab="backup"]').style.display = ""; setTab("backup"); set(L, [...top, line(TOTAL), span("t-W", "==> ") + span("t-G", "Done") + " in 4 min 12 s"], PB); });
-        scene(10600); ev(0, () => {});
+        scene(3500); ev(0, () => { $('[data-tab="backup"]').style.display = "none"; deployed(); ses("detached · 1 window", ic.pause, true); });
+        scene(5900); ev(0, () => press($('[data-ses="backup"]')));
+        scene(6200); ev(0, () => { $('[data-tab="backup"]').style.display = ""; setTab("backup"); ses("shell", $('[data-ses="deploy"] .hb-os').innerHTML); set(L, [...top, line(TOTAL), span("t-W", "==> ") + span("t-G", "Done") + " in 4 min 12 s"], PB); });
+        scene(8700); ev(0, () => {});
     };
     const SCENES = {
         // ⌘K, a pasted command, the fingerprint, the shell
         paste: { size: [980, 700], from: 9600, to: 14900, rest: 2200, lead: 500, holds: [[10100, 900], [11500, 2000]], small: { size: [640, 690], full: true, from: 11060, holds: [[11500, 2400]] } },
         // a press on the error, the answer beside it, the command at the prompt
-        ask: { size: [1240, 700], from: 5650, to: 9560, rest: 2600, lead: 500, holds: [[6500, 3600]], small: { size: [640, 560], full: true } },
+        ask: { size: [1240, 700], from: 5650, to: 9560, rest: 2600, lead: 500, holds: [[6500, 3600]], small: { size: [640, 640], full: true } },
         // the tab is closed, the job stays in the list, one tap brings it back
-        close: { size: [980, 640], from: 1, to: 10600, rest: 2200, script: closing, small: { size: [640, 560] } },
+        close: { size: [980, 640], from: 1, to: 8700, rest: 2200, script: closing, small: { size: [640, 560] } },
         // the line drops, the last screen stays, the tests go on
-        drop: { size: [980, 610], scroll: 372, from: 37300, to: 41500, rest: 2000, small: { size: [600, 470], full: true, scroll: 0, short: true } },
+        drop: { size: [980, 610], scroll: 580, foot: 3, from: 37300, to: 42600, rest: 2000, small: { size: [600, 470], full: true, scroll: 0 } },
         // amber, red, and the numbers behind it
-        health: { size: [1240, 720], from: 19750, to: 23650, rest: 2600, lead: 700, pre: quiet, small: { size: [640, 520], full: true } },
+        health: { size: [1240, 720], scroll: 284, from: 19750, to: 23650, rest: 2600, lead: 700, pre: quiet, small: { size: [640, 520], full: true } },
         // one command on a group, exit codes as they come in
         run: { size: [980, 640], from: 25180, to: 28640, rest: 3200, lead: 300, pre: quiet, small: { size: [690, 590], full: true } },
         // a pod crashes and goes to the top
         k8s: { size: [1376, 800], from: 29230, to: 33750, rest: 2200, lead: 900, holds: [[30500, 900]], small: { size: [700, 620], full: true } },
         // Claude asks, you say yes, it goes on
-        agent: { size: [980, 640], scroll: 352, from: 35030, to: 37950, rest: 2000, holds: [[35060, 2600]], small: { size: [640, 520], full: true, scroll: 0 } }
+        agent: { size: [980, 640], scroll: 580, from: 35030, to: 37950, rest: 2000, holds: [[35060, 2600]], small: { size: [640, 520], full: true, scroll: 0 } }
     };
     // built again when the page changes between phone and desktop size: some apps open a page small and then grow it
     const mq = window.matchMedia("(max-width: 759px)"), dev = document.querySelector(".hero .device"), pic = dev && dev.querySelector(".device-img");
@@ -56,11 +55,11 @@
     };
     mount(); mq.addEventListener("change", mount);
 
-    // Six consoles: the list, as it stands in the app
+    // Four consoles: the list, as it stands in the app
     const list = document.querySelector("#servers .list");
     if (list) {
         const M = { ...(window.OSMARKS || {}), arch: "M12 1.2 2 22.6c2.4-1.6 4.7-2.6 7-3-.2-.6-.2-1.2-.2-1.9 0-2.4 1.4-4.3 3.2-4.3s3.2 1.9 3.2 4.3c0 .7-.1 1.3-.2 1.9 2.2.4 4.5 1.4 7 3z" }, chev = '<svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg>', more = '<svg viewBox="0 0 20 20"><path d="m8 6 4 4-4 4"/></svg>', rack = '<svg viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="5.5" rx="1.6"/><rect x="3" y="11" width="14" height="5.5" rx="1.6"/></svg>', power = '<svg viewBox="0 0 20 20"><path d="M10 3.2v6.6"/><path d="M6.1 5.6a6.2 6.2 0 1 0 7.8 0"/></svg>';
-        const G = [["AWS", "shop-prod", [["api-1", "ubuntu", "healthy", "g"], ["api-2", "ubuntu", "Stopped", "off"], ["pg-primary", "redhat", "disk 93%", "r"]]], ["Azure", "shop-staging", [["staging", "ubuntu", "healthy", "g"]]], ["Google Cloud", "analytics", [["airflow", "debian", "healthy", "g"]]], ["Hetzner", "tools", [["ci-runner", "alpinelinux", "load 5.2", "a"], ["grafana", "debian", "healthy", "g"]]], ["DigitalOcean", "edge", [["edge-nyc", "ubuntu", "healthy", "g"]]], ["Proxmox", "office", [["gitlab", "debian", "healthy", "g"]]], ["", "Server room", [["backup-01", "debian", "healthy", "g"], ["core-switch", "", "", ""]]]];
+        const G = [["AWS", "shop-prod", [["api-1", "ubuntu", "healthy", "g"], ["api-2", "ubuntu", "Stopped", "off"], ["pg-primary", "redhat", "disk 93%", "r"], ["staging", "ubuntu", "healthy", "g"]]], ["Hetzner", "tools", [["ci-runner", "alpinelinux", "load 5.2", "a"], ["grafana", "debian", "healthy", "g"]]], ["DigitalOcean", "edge", [["edge-nyc", "ubuntu", "healthy", "g"]]], ["Proxmox", "office", [["gitlab", "debian", "healthy", "g"]]], ["", "Server room", [["backup-01", "debian", "healthy", "g"], ["core-switch", "", "", ""]]]];
         list.innerHTML = G.map(([t, n, R]) => `<div class="hb-grp"><span class="hb-ic hb-chev">${chev}</span>${t ? `<i>${t}</i>` : ""}${n}</div>` + R.map(([s, o, h, c]) => `<div class="hb-srv in${c === "off" ? " off" : ""}">${c === "off" ? `<span class="hb-st">${power}</span>` : M[o] ? `<span class="hb-os"><svg viewBox="0 0 24 24"><path d="${M[o]}"/></svg></span>` : `<span class="hb-tile">${rack}</span>`}<b>${s}</b>${h ? `<span class="hb-state ${c === "off" ? "chip done" : c}">${h}</span>` : ""}<span class="hb-ic hb-more">${more}</span></div>`).join("")).join("");
     }
 

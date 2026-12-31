@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cloud accounts · Help · Astro Terminal</title>
 <meta name="claude:search" content="Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Cloud accounts. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Bring in your machines from AWS, Azure, Google Cloud, Hetzner, DigitalOcean and Proxmox, and choose which accounts may start, stop and reboot them.">
+<meta name="description" content="Bring in your machines from AWS, Hetzner, DigitalOcean and Proxmox, and choose which accounts may start, stop and reboot them.">
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6846768120">
 <meta name="theme-color" content="#000000">
@@ -84,7 +84,7 @@
     <header class="help-head">
         <p class="crumbs"><a href="./">Help</a> / Cloud &amp; clusters</p>
         <h1>Cloud accounts</h1>
-        <p class="lede">Your servers live in six consoles with six logins. Now they share one sidebar.</p>
+        <p class="lede">Your servers live in four consoles with four logins. Now they share one sidebar.</p>
     </header>
     <nav class="toc" aria-label="On this page">
         <p>On this page</p>
@@ -102,12 +102,12 @@
         <section id="add" aria-labelledby="add-h">
             <h2 id="add-h">Connect an account</h2>
             <p>Open <b>Settings › Cloud accounts › Add account</b> and choose a provider. Each signs in its own way:</p>
-            <ul><li><b>AWS</b>: IAM Identity Center, in Safari.</li><li><b>Azure</b>: Microsoft Entra ID, in Safari.</li><li><b>Google Cloud</b>: your Google account, in Safari.</li><li><b>Hetzner Cloud</b>: a project API token. A read-only token works.</li><li><b>DigitalOcean</b>: a personal access token.</li><li><b>Proxmox VE</b>, on-prem: your server’s address and an API token.</li></ul>
+            <ul><li><b>AWS</b>: IAM Identity Center, in Safari.</li><li><b>Hetzner Cloud</b>: a project API token. A read-only token works.</li><li><b>DigitalOcean</b>: a personal access token.</li><li><b>Proxmox VE</b>, on-prem: your server’s address and an API token.</li></ul>
             <p>Choose the machines you want, and they appear in the sidebar, grouped by account. When a public IP changes, the address follows.</p>
         </section>
         <section id="read-only" aria-labelledby="read-only-h">
             <h2 id="read-only-h">Read-only until you say otherwise</h2>
-            <p>Every account starts read-only. To let one start, stop and reboot machines, turn it on under <b>What Astro Terminal may do</b> for that account. Even then, each start, stop or reboot asks first, and your role or token at the provider must allow it too. For Google Cloud, Astro Terminal asks Google for that permission separately.</p>
+            <p>Every account starts read-only. To let one start, stop and reboot machines, turn it on under <b>What Astro Terminal may do</b> for that account. Even then, each start, stop or reboot asks first, and your role or token at the provider must allow it too.</p>
         </section>
         <section id="start" aria-labelledby="start-h">
             <h2 id="start-h">Open a stopped machine</h2>
@@ -115,7 +115,7 @@
         </section>
         <section id="tunnels" aria-labelledby="tunnels-h">
             <h2 id="tunnels-h">Machines without a public address</h2>
-            <p>In <b>Edit server › Cloud › Connect through</b>, you can reach a private machine through <b>Session Manager</b> or <b>EC2 Instance Connect Endpoint</b> on AWS, or <b>Identity-Aware Proxy</b> on Google Cloud.</p>
+            <p>In <b>Edit server › Cloud › Connect through</b>, you can reach a private machine through <b>Session Manager</b> or <b>EC2 Instance Connect Endpoint</b> on AWS.</p>
         </section>
         <section id="proxmox" aria-labelledby="proxmox-h">
             <h2 id="proxmox-h">Proxmox and its certificate</h2>

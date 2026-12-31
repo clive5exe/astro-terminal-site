@@ -7,7 +7,7 @@
 // 11.6  Claude asks before rm -rf build
 // 15.6  the phone locks; the Live Activity on the Lock Screen: Deny, Approve
 // 18.6  Approve, Face ID in the island; unlock, back in deploy: Removed build/
-// 23.6  Wi-Fi drops: the frame freezes, one line, and it comes back
+// 23.6  Wi-Fi drops: the frame freezes, the small bar says Reconnecting, and it comes back
 // 27.4  back to the list, where the loop starts again
 // Everything is made up. Reduce Motion shows one still. The clock only runs while the phone is on screen.
 (() => {
@@ -43,8 +43,8 @@
         compose: S('<path d="M9.2 3.6H5a2 2 0 0 0-2 2V15a2 2 0 0 0 2 2h9.4a2 2 0 0 0 2-2v-4.2"/><path d="m14.6 2.8 2.6 2.6-7 7-3.3.7.7-3.3z"/>'),
         bars: '<svg class="f" viewBox="0 0 20 20"><rect x="3" y="12" width="3" height="5" rx="1"/><rect x="8.5" y="8" width="3" height="9" rx="1"/><rect x="14" y="4" width="3" height="13" rx="1"/></svg>',
         power: S('<path d="M10 3.2v6.6"/><path d="M6.1 5.6a6.2 6.2 0 1 0 7.8 0"/>'),
-        spin: S('<path d="M10 3.6a6.4 6.4 0 1 1-6.4 6.4"/>'),
-        gear: S('<circle cx="10" cy="10" r="2.6"/><path d="M10 2.8v2M10 15.2v2M2.8 10h2M15.2 10h2M4.9 4.9l1.4 1.4M13.7 13.7l1.4 1.4M4.9 15.1l1.4-1.4M13.7 6.3l1.4-1.4"/>'),
+        spin: window.AstroDots.svg, retry: window.AstroDots.retry, work: window.AstroDots.work,
+        gear: '<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
         hand: '<svg class="f" viewBox="0 0 20 20"><path d="M8.2 3.2a1.1 1.1 0 0 1 2.2 0v5.4h.5V4.1a1.1 1.1 0 0 1 2.2 0v4.6h.5V5.6a1.1 1.1 0 0 1 2.2 0v6.2c0 3.3-2.2 5.6-5.3 5.6-2 0-3.3-.9-4.4-2.6L3.6 11a1.2 1.2 0 0 1 1.9-1.4l1.3 1.6V5a1.1 1.1 0 0 1 2.2 0v3.6h.2z"/></svg>',
         lines: S('<path d="M4 6h12M4 10h12M4 14h8"/>'),
         check: S('<path d="m5 10.5 3.2 3.1L15 6.8"/>'),
@@ -63,7 +63,7 @@
 
     // ---------- the server list (board 1, d-ph-home) ----------
     const ag = (k) => k === "hand" ? `<span class="ag hand">${ic.hand}</span>` : k === "fail" ? `<span class="ag fail">${ic.x}</span>`
-        : k === "done" ? `<span class="ag done">${ic.check}</span>` : `<span class="ag work">${ic.lines}</span>`;
+        : k === "done" ? `<span class="ag done">${ic.check}</span>` : `<span class="ag atwork">${ic.work}</span>`;
     const ses = (srvOs, x) => `<div class="ph-ses${x.lit ? " lit" : ""}${x.st === "fail" ? " fail" : ""}" data-ses="${x.id}"><span class="g">${x.st ? ag(x.st) : `<span class="o">${os(srvOs)}</span>`}</span><span class="tx"><b>${x.id}</b><span>${x.sub}</span></span></div>`;
     const srv = (s) => {
         const has = !!(s.sessions && s.sessions.length);
@@ -78,20 +78,17 @@
             { id: "api-2", os: "ubuntu", sessions: [{ id: "backup", sub: "nightly · new output", lit: true }] },
             { id: "worker-1", os: "arch", sessions: [{ id: "migrate", sub: "failed · exit 1", st: "fail" }] },
             { id: "pg-primary", os: "redhat", crit: "disk 93%", sessions: [{ id: "htop", sub: "db" }] },
-        ] },
-        { tag: "Azure", name: "shop-staging", servers: [
             { id: "staging", os: "ubuntu", sessions: [{ id: "review", sub: "Codex · working · 6 min", st: "work" }] },
             { id: "staging-db", os: "rocky", state: "Stopped", off: true },
         ] },
-        { tag: "Google Cloud", name: "analytics", n: 1, closed: true },
         { tag: "Hetzner", name: "tools", n: 2, closed: true },
     ];
     const grp = (g, i) => `<div class="ph-grp${i === 0 ? " first" : ""}${g.closed ? " closed" : ""}"><span class="cv">${ic.chev}</span><i>${g.tag}</i>${g.name}<span class="n">${g.n || ""}</span></div>`;
     const home = `<div class="hp-home">
         <div class="ph-top"><div class="ph-search">${ic.search}Search</div></div>
-        <div class="ph-list"><div class="ph-h">Servers<span class="ic">${ic.plus}</span></div>
+        <div class="ph-list"><div class="ph-h">Servers<span class="cv">${ic.chev}</span><span class="ic">${ic.plus}</span></div>
             ${groups.map((g, i) => grp(g, i) + (g.closed ? "" : g.servers.map(srv).join(""))).join("")}</div>
-        <div class="ph-foot"><span class="gear">${ic.gear}</span></div>
+        <div class="ph-foot"><span class="gear">${ic.gear}</span>Settings</div>
     </div>`;
 
     // ---------- a terminal page (board 2, d-ph-term): the bar, the terminal, its state line ----------
@@ -99,7 +96,7 @@
         <div class="ph-bar"><span class="bk">${ic.back}</span><div class="tt"><span class="og">${os("ubuntu")}</span><span class="og sp">${ic.spin}</span><b>${id}</b><span>${host}</span></div>
             <span class="cmp">${ic.compose}</span><div class="ph-pill"><span class="pi">${ic.bars}</span><b>${ms} ms</b></div></div>
         <div class="ph-tw"><div class="ph-term"></div>
-            <div class="ph-line"><span class="si">${ic.spin}</span><div class="st"><b>Reconnecting to ${host}</b><span>Wi-Fi changed. tmux kept the session running; what you type is sent when it’s back.</span></div></div></div>
+            <div class="ph-line"><span class="g">${ic.spin}</span><b>Reconnecting</b><span class="r">${ic.retry}</span></div></div>
     </div>`;
     // The key bar, docked (keyboard hidden): return takes the place of "-" (KeyBarView, phone size).
     const KEYS = [["esc", 40], ["ctrl", 42], ["⌥", 32], ["tab", 40], ["pad", 50], ["~", 29, "mono"], ["/", 29, "mono"], ["|", 29, "mono"], ["ret", 29], ["kb", 38]];
@@ -232,7 +229,7 @@
     const pageEl = (id) => hp.querySelector(`[data-page="${id}"]`);
     const reconnect = (on) => {
         const p = pageEl("deploy");
-        p.classList.toggle("re", on);
+        p.classList.toggle("re", on); if (!on) p.classList.remove("open", "full");
         p.querySelector(".ph-pill").classList.toggle("busy", on);
         p.querySelector(".ph-pill").innerHTML = on ? "reconnecting" : `<span class="pi">${ic.bars}</span><b>6 ms</b>`;
     };
@@ -301,7 +298,9 @@
     // 7 (23.6–27.4 s): Wi-Fi drops: the frame freezes, one line; it comes back.
     scene(23600);
     ev(0, () => reconnect(true));
-    ev(2300, () => {
+    ev(260, () => pageEl("deploy").classList.add("open"));
+    ev(1700, () => pageEl("deploy").classList.add("full"));
+    ev(400, () => {
         reconnect(false);
         D.lines.pop();
         push(D, sub + "PLAY RECAP  api-1 " + sp("t-g", "ok=5") + " " + sp("t-y", "changed=3") + " failed=0");
@@ -329,7 +328,7 @@
         restart();
         // For checking frames: ?phone-t=<ms> jumps the script to that moment and holds it.
         const q = /[?&]phone-t=(\d+)/.exec(location.search);
-        if (q) { hp.classList.add("snap"); const T = +q[1]; while (next < events.length && events[next].t <= T) { events[next++].fn(); render(); } still = true; }
+        if (q) { hp.classList.add("snap"); const T = +q[1]; while (next < events.length && events[next].t <= T) { events[next++].fn(); render(); } window.AstroDots.run(hp.querySelectorAll(".re .dm"), 350); still = true; }
     }
     const tick = (now) => {
         raf = 0;
@@ -338,7 +337,7 @@
         last = now;
         while (next < events.length && events[next].t <= clock) events[next++].fn();
         if (clock >= LOOP) { clock = 0; next = 0; }
-        render();
+        render(); window.AstroDots.run(hp.querySelectorAll(".re .dm"), now);
         raf = requestAnimationFrame(tick);
     };
     const go = () => { if (!raf && onScreen && !document.hidden && !still) { last = 0; raf = requestAnimationFrame(tick); } };

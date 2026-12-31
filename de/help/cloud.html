@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cloud-Konten · Hilfe · Astro Terminal</title>
 <meta name="claude:search" content="German version. Help article for Astro Terminal, an SSH terminal for iPad and iPhone: Cloud-Konten. Topics and search on the left, the answer in the middle, On this page on the right. Black page in the site’s style.">
-<meta name="description" content="Hol deine Maschinen aus AWS, Azure, Google Cloud, Hetzner, DigitalOcean und Proxmox und entscheide, welche Konten sie starten, stoppen und neu starten dürfen.">
+<meta name="description" content="Hol deine Maschinen aus AWS, Hetzner, DigitalOcean und Proxmox und entscheide, welche Konten sie starten, stoppen und neu starten dürfen.">
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6846768120">
 <meta name="theme-color" content="#000000">
@@ -84,7 +84,7 @@
     <header class="help-head">
         <p class="crumbs"><a href="./">Hilfe</a> / Cloud &amp; Cluster</p>
         <h1>Cloud-Konten</h1>
-        <p class="lede">Deine Server wohnen in sechs Konsolen mit sechs Logins. Jetzt teilen sie sich eine Seitenleiste.</p>
+        <p class="lede">Deine Server wohnen in vier Konsolen mit vier Logins. Jetzt teilen sie sich eine Seitenleiste.</p>
     </header>
     <nav class="toc" aria-label="Auf dieser Seite">
         <p>Auf dieser Seite</p>
@@ -102,12 +102,12 @@
         <section id="add" aria-labelledby="add-h">
             <h2 id="add-h">Ein Konto verbinden</h2>
             <p>Öffne <b>Settings › Cloud accounts › Add account</b> und wähl einen Anbieter. Jeder meldet sich auf seine Art an:</p>
-            <ul><li><b>AWS</b>: IAM Identity Center, in Safari.</li><li><b>Azure</b>: Microsoft Entra ID, in Safari.</li><li><b>Google Cloud</b>: dein Google-Konto, in Safari.</li><li><b>Hetzner Cloud</b>: ein Projekt-API-Token. Ein Token mit reinem Lesezugriff reicht.</li><li><b>DigitalOcean</b>: ein Personal Access Token.</li><li><b>Proxmox VE</b>, on-prem: die Adresse deines Servers und ein API-Token.</li></ul>
+            <ul><li><b>AWS</b>: IAM Identity Center, in Safari.</li><li><b>Hetzner Cloud</b>: ein Projekt-API-Token. Ein Token mit reinem Lesezugriff reicht.</li><li><b>DigitalOcean</b>: ein Personal Access Token.</li><li><b>Proxmox VE</b>, on-prem: die Adresse deines Servers und ein API-Token.</li></ul>
             <p>Wähl die Maschinen aus, die du willst, und sie erscheinen in der Seitenleiste, nach Konto gruppiert. Ändert sich eine öffentliche IP, zieht die Adresse mit.</p>
         </section>
         <section id="read-only" aria-labelledby="read-only-h">
             <h2 id="read-only-h">Nur Lesezugriff, bis du es anders willst</h2>
-            <p>Jedes Konto startet mit reinem Lesezugriff. Soll eins Maschinen starten, stoppen und neu starten dürfen, schalte das für dieses Konto unter <b>What Astro Terminal may do</b> ein. Auch dann fragt jeder Start, Stopp oder Neustart vorher nach, und deine Rolle oder dein Token beim Anbieter muss es ebenfalls erlauben. Bei Google Cloud fragt Astro Terminal Google dafür noch einmal eigens um Erlaubnis.</p>
+            <p>Jedes Konto startet mit reinem Lesezugriff. Soll eins Maschinen starten, stoppen und neu starten dürfen, schalte das für dieses Konto unter <b>What Astro Terminal may do</b> ein. Auch dann fragt jeder Start, Stopp oder Neustart vorher nach, und deine Rolle oder dein Token beim Anbieter muss es ebenfalls erlauben.</p>
         </section>
         <section id="start" aria-labelledby="start-h">
             <h2 id="start-h">Eine gestoppte Maschine öffnen</h2>
@@ -115,7 +115,7 @@
         </section>
         <section id="tunnels" aria-labelledby="tunnels-h">
             <h2 id="tunnels-h">Maschinen ohne öffentliche Adresse</h2>
-            <p>Unter <b>Edit server › Cloud › Connect through</b> erreichst du eine private Maschine über <b>Session Manager</b> oder <b>EC2 Instance Connect Endpoint</b> bei AWS oder über <b>Identity-Aware Proxy</b> bei Google Cloud.</p>
+            <p>Unter <b>Edit server › Cloud › Connect through</b> erreichst du eine private Maschine über <b>Session Manager</b> oder <b>EC2 Instance Connect Endpoint</b> bei AWS.</p>
         </section>
         <section id="proxmox" aria-labelledby="proxmox-h">
             <h2 id="proxmox-h">Proxmox und sein Zertifikat</h2>
